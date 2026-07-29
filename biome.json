@@ -1,0 +1,139 @@
+{
+  "$schema": "https://biomejs.dev/schemas/2.5.6/schema.json",
+  "vcs": {
+    "enabled": false,
+    "clientKind": "git",
+    "useIgnoreFile": false
+  },
+  "files": {
+    "includes": [
+      "**",
+      "!**/node_modules",
+      "!**/.next",
+      "!**/out",
+      "!**/next-env.d.ts",
+      "!**/bun.lock",
+      "!src/scripts/IconsList.tsx",
+      "!src/app/globals.css",
+      "!public"
+    ]
+  },
+  "formatter": {
+    "enabled": true,
+    "indentStyle": "space",
+    "indentWidth": 2,
+    "lineWidth": 90
+  },
+  "javascript": {
+    "formatter": {
+      "quoteStyle": "double",
+      "semicolons": "always",
+      "trailingCommas": "es5"
+    }
+  },
+  "linter": {
+    "enabled": true,
+    "rules": {
+      "suspicious": {
+        "noExplicitAny": "warn",
+        "noArrayIndexKey": "off"
+      },
+      "style": {
+        "useConst": "error",
+        "noNonNullAssertion": "warn"
+      },
+      "correctness": {
+        "useExhaustiveDependencies": "warn"
+      }
+    }
+  },
+  "assist": {
+    "actions": {
+      "source": {
+        "organizeImports": "off"
+      }
+    }
+  },
+  "overrides": [
+    {
+      "includes": [
+        "**/*.css"
+      ],
+      "linter": {
+        "rules": {
+          "suspicious": {
+            "noUnknownAtRules": "off"
+          },
+          "complexity": {
+            "noImportantStyles": "off"
+          }
+        }
+      }
+    },
+    {
+      "includes": [
+        "**/*.json"
+      ],
+      "formatter": {
+        "enabled": false
+      }
+    },
+    {
+      "includes": [
+        "src/lib/utils.ts",
+        "src/scripts/Icon.tsx",
+        "src/scripts/generateIcons.js",
+        "src/components/ui/Button.tsx",
+        "src/components/ui/Badge.tsx",
+        "src/components/ui/Container.tsx",
+        "src/components/ui/accordion.tsx",
+        "src/components/ui/accordion-primitive.tsx",
+        "src/components/ui/FloatingLabelInput.tsx",
+        "src/components/ui/DropInput.tsx",
+        "src/components/ui/Dropdown.tsx",
+        "src/components/ui/LoadingState.tsx",
+        "src/components/ui/ErrorState.tsx",
+        "src/components/ui/Alerts.tsx",
+        "src/components/ui/BackButton.tsx",
+        "src/components/ui/Breadcrumbs.tsx",
+        "src/components/ui/FaqItem.tsx",
+        "src/components/ui/RadioButton.tsx",
+        "src/hooks/shared/useModalControl.ts",
+        "src/hooks/shared/useAccordionControl.ts",
+        "src/hooks/shared/useResponsiveControl.ts",
+        "src/hooks/useMediaQuery.ts",
+        "src/hooks/useBodyScrollLock.ts"
+      ],
+      "formatter": {
+        "enabled": false
+      },
+      "linter": {
+        "rules": {
+          "style": {
+            "useImportType": "off",
+            "useNodejsImportProtocol": "off",
+            "useConst": "off"
+          },
+          "suspicious": {
+            "noPrototypeBuiltins": "off",
+            "noExplicitAny": "off",
+            "useIterableCallbackReturn": "off"
+          },
+          "correctness": {
+            "useExhaustiveDependencies": "off",
+            "noUnusedVariables": "off",
+            "noUnusedImports": "off"
+          },
+          "a11y": {
+            "noStaticElementInteractions": "off",
+            "useKeyWithClickEvents": "off",
+            "noLabelWithoutControl": "off",
+            "useSemanticElements": "off",
+            "useButtonType": "off",
+            "noSvgWithoutTitle": "off"
+          }
+        }
+      }
+    }
+  ]
+}
