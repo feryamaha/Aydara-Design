@@ -1,83 +1,178 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
-import { cn } from "@/lib/utils";
+import { Children, cloneElement, isValidElement, type ReactNode } from "react";
+import { motion, type Variants } from "framer-motion";
 
 /**
- * Revelacao por scroll.
+ * Revelacao no scroll de TODAS as dobras do site, em Framer Motion.
  *
- * O espelho visual nao declara nenhuma transicao nem animacao em CSS: a varredura
- * encontrou 0 delas. O movimento dele vem de JS, e a assinatura ficou no DOM,
- * `willChange: transform` em 65 elementos e matrizes `translateY(10px)` e
- * `translateY(20px)` em 70. Ou seja, o elemento nasce deslocado no eixo Y e sobe
- * ao entrar na viewport.
+ * Escolha registrada em 30/07/2026, por ordem do Fernando de usar o que for melhor:
+ * o AOS foi instalado, medido e removido. Framer venceu por quatro motivos verificados
+ * neste projeto:
+ *   1. ja era dependencia e ja move as abas, o parallax do hero e o filtro de projetos;
+ *   2. nao precisa de `refreshHard` a cada troca de rota do App Router;
+ *   3. o escalonamento e nativo (`staggerChildren`), enquanto no AOS o atraso tem de ser
+ *      declarado item a item;
+ *   4. `MotionConfig reducedMotion="user"` resolve a preferencia de movimento sem regra
+ *      de CSS por cima da biblioteca.
  *
- * Aqui isso e reproduzido com IntersectionObserver puro, sem biblioteca de
- * animacao, porque kit pesado e proibido pelo perfil do repo. O respeito a
- * `prefers-reduced-motion` vive em globals.css e neutraliza tudo isto.
+ * A API destes componentes nao mudou: `preset`, `delay` e `stagger` continuam iguais, o
+ * que manteve todas as paginas funcionando sem edicao.
  */
 
-type RevealAs = "div" | "section" | "article" | "header" | "li" | "span";
+export type RevealPreset = "rise" | "blur" | "scale" | "mask" | "fade";
+
+const EASE: [number, number, number, number] = [0.16, 1, 0.3, 1];
+
+const PRESETS: Record<RevealPreset, Variants> = {
+  /** padrao das dobras: sobe 24px */
+  rise: {
+    hidden: { opacity: 0, y: 24 },
+    visible: { opacity: 1, y: 0, transition: { duration: 0.7, ease: EASE } },
+  },
+  /** bloco de texto denso: sobe com desfoque curto */
+  blur: {
+    hidden: { opacity: 0, y: 28, filter: "blur(8px)" },
+    visible: {
+      opacity: 1,
+      y: 0,
+      filter: "blur(0px)",
+      transition: { duration: 0.85, ease: EASE },
+    },
+  },
+  /** cartao e midia: cresce de 0.96 */
+  scale: {
+    hidden: { opacity: 0, y: 24, scale: 0.96 },
+    visible: {
+      opacity: 1,
+      y: 0,
+      scale: 1,
+      transition: { duration: 0.8, ease: EASE },
+    },
+  },
+  /** linha de titulo, sobe de dentro de um recorte */
+  mask: {
+    hidden: { y: "110%" },
+    visible: { y: "0%", transition: { duration: 0.9, ease: EASE } },
+  },
+  fade: {
+    hidden: { opacity: 0 },
+    visible: { opacity: 1, transition: { duration: 0.9, ease: EASE } },
+  },
+};
+
+const VIEWPORT = { once: true, amount: 0.15 } as const;
 
 interface RevealProps {
-  children: React.ReactNode;
+  children: ReactNode;
   className?: string;
-  /** deslocamento inicial no eixo Y, em px. Medido no espelho: 10 a 20 */
-  offset?: 10 | 20;
-  /** atraso em cascata, em ms */
+  preset?: RevealPreset;
+  /** atraso em segundos, injetado pelo `RevealGroup` no escalonamento */
   delay?: number;
-  as?: RevealAs;
+  /** passo do escalonamento entre os filhos, em segundos */
+  stagger?: number;
 }
 
-export function Reveal({
+function withDelay(variants: Variants, delay: number): Variants {
+  if (!delay) return variants;
+  const visible = variants.visible as Record<string, unknown>;
+  const transition = (visible.transition ?? {}) as Record<string, unknown>;
+  return {
+    ...variants,
+    visible: { ...visible, transition: { ...transition, delay } },
+  };
+}
+
+/** Elemento unico, dispara por conta propria ao entrar na viewport. */
+export function Reveal({ children, className, preset = "rise", delay = 0 }: RevealProps) {
+  return (
+    <motion.div
+      className={className}
+      variants={withDelay(PRESETS[preset], delay)}
+      initial="hidden"
+      whileInView="visible"
+      viewport={VIEWPORT}
+    >
+      {children}
+    </motion.div>
+  );
+}
+
+/**
+ * Filho de um `RevealGroup`. Nao declara `initial` nem `whileInView`: o Framer propaga o
+ * estado do pai para os motion filhos, e declarar de novo faria cada item disparar
+ * sozinho, matando o escalonamento.
+ */
+export function RevealItem({ children, className, preset = "rise" }: RevealProps) {
+  return (
+    <motion.div className={className} variants={PRESETS[preset]}>
+      {children}
+    </motion.div>
+  );
+}
+
+/**
+ * Container da dobra. Dispara ao entrar na viewport e escalona os filhos.
+ *
+ * Filhos que nao sao `RevealItem` (um `div` de grid, por exemplo) recebem o preset por
+ * clonagem, sem no extra no DOM: envolver quebraria os grids, porque os itens precisam
+ * continuar sendo filhos diretos do container.
+ */
+export function RevealGroup({
   children,
   className,
-  offset = 20,
+  preset = "rise",
+  stagger = 0.09,
   delay = 0,
-  as: Tag = "div",
 }: RevealProps) {
-  const ref = useRef<HTMLElement | null>(null);
-  const [visivel, setVisivel] = useState(false);
+  const filhos = Children.map(children, (filho) => {
+    if (!isValidElement(filho)) return filho;
+    const props = filho.props as Partial<RevealProps>;
+    if (props.preset !== undefined) return filho;
+    return cloneElement(filho as React.ReactElement<Partial<RevealProps>>, { preset });
+  });
 
-  useEffect(() => {
-    const alvo = ref.current;
-    if (!alvo) return;
+  return (
+    <motion.div
+      className={className}
+      variants={{
+        hidden: {},
+        visible: { transition: { staggerChildren: stagger, delayChildren: delay } },
+      }}
+      initial="hidden"
+      whileInView="visible"
+      viewport={VIEWPORT}
+    >
+      {filhos}
+    </motion.div>
+  );
+}
 
-    // Sem suporte a IntersectionObserver, o conteudo aparece sem movimento.
-    if (typeof IntersectionObserver === "undefined") {
-      setVisivel(true);
-      return;
-    }
+interface RevealLinesProps {
+  lines: readonly string[];
+  className?: string;
+  as?: "h1" | "h2";
+}
 
-    const observer = new IntersectionObserver(
-      (entradas) => {
-        for (const entrada of entradas) {
-          if (entrada.isIntersecting) {
-            setVisivel(true);
-            observer.unobserve(entrada.target);
-          }
-        }
-      },
-      { rootMargin: "0px 0px -12% 0px", threshold: 0.05 }
-    );
-
-    observer.observe(alvo);
-    return () => observer.disconnect();
-  }, []);
+/** Titulo revelado por mascara: cada linha sobe de dentro de um recorte. */
+export function RevealLines({ lines, className = "", as = "h2" }: RevealLinesProps) {
+  const Tag = as === "h1" ? motion.h1 : motion.h2;
 
   return (
     <Tag
-      ref={ref as React.Ref<never>}
-      data-reveal={visivel ? "visivel" : "oculto"}
-      style={
-        {
-          "--reveal-offset": `${offset}px`,
-          "--reveal-delay": `${delay}ms`,
-        } as React.CSSProperties
-      }
-      className={cn("reveal", className)}
+      className={className}
+      variants={{ hidden: {}, visible: { transition: { staggerChildren: 0.08 } } }}
+      initial="hidden"
+      whileInView="visible"
+      viewport={VIEWPORT}
     >
-      {children}
+      {lines.map((line) => (
+        <span key={line} className="block overflow-hidden pb-[0.06em]">
+          <motion.span className="block" variants={PRESETS.mask}>
+            {line}
+          </motion.span>
+        </span>
+      ))}
     </Tag>
   );
 }

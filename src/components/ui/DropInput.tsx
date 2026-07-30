@@ -1,224 +1,138 @@
-import { useState, useEffect, useRef } from "react";
-import {
-  UseFormRegister,
-  FieldErrors,
-  useWatch,
-  Control,
-  FieldValues,
-  Path,
-  UseFormSetValue,
-} from "react-hook-form";
+"use client"
+import type { FieldValues } from "react-hook-form";
 import { Icon } from "@/scripts/Icon";
-
-interface DropInputOption {
-  value: string;
-  label: string;
-}
-
-interface DropInputProps<TFieldValues extends FieldValues = FieldValues> {
-  label: string;
-  name: Path<TFieldValues>;
-  placeholder?: string;
-  options: DropInputOption[];
-  register?: UseFormRegister<TFieldValues>;
-  errors?: FieldErrors<TFieldValues>;
-  control?: Control<TFieldValues>;
-  setValue?: UseFormSetValue<TFieldValues>;
-  className?: string;
-  disabled?: boolean;
-}
+import type { DropInputProps } from "@/types/components/drop-input.types";
+import { useDropInput } from "@/hooks/shared/useDropInput.hook";
 
 export function DropInput<TFieldValues extends FieldValues = FieldValues>({
   label,
   name,
-  placeholder = "Selecione uma opção",
+  placeholder = "",
   options,
   register,
   errors,
   control,
   setValue,
   className = "",
+  triggerClassName = "",
+  size = "sm",
   disabled = false,
+  value,
+  onChange,
 }: DropInputProps<TFieldValues>) {
-  const [isOpen, setIsOpen] = useState(false);
-  const [isFocused, setIsFocused] = useState(false);
-  const dropdownRef = useRef<HTMLDivElement>(null);
+  const hasLabel = label.trim().length > 0;
+  const {
+    isOpen,
+    dropdownRef,
+    dropdownListRef,
+    registerProps,
+    currentValue,
+    displayValue,
+    hasValue,
+    shouldShowLabel,
+    handleSelect,
+    handleToggle,
+    errorMessage,
+    hasError,
+    inputValue,
+    filteredOptions,
+    highlightedIndex,
+    hasExactMatch,
+    highlightedOption,
+    isTyping,
+    handleInputChange,
+    handleKeyDown,
+    handleFocus,
+  } = useDropInput<TFieldValues>({
+    label,
+    name,
+    placeholder,
+    options,
+    register,
+    errors,
+    control,
+    setValue,
+    disabled,
+    value,
+    onChange,
+  });
 
-  // Watch do valor atual via RHF
-  const watchedValue = useWatch({ control, name }) as string;
-
-  // Registra o campo no RHF
-  const registerProps = register ? register(name) : null;
-
-  // Label do valor selecionado
-  const selectedOption = options.find((opt) => opt.value === watchedValue);
-  const displayValue = selectedOption?.label || "";
-
-  const hasValue = !!watchedValue;
-  const shouldShowLabel = isFocused || hasValue || isOpen;
-
-  // Click outside to close
-  useEffect(() => {
-    function handleClickOutside(event: MouseEvent) {
-      if (
-        dropdownRef.current &&
-        !dropdownRef.current.contains(event.target as Node)
-      ) {
-        setIsOpen(false);
-        setIsFocused(false);
-      }
-    }
-
-    if (isOpen) {
-      document.addEventListener("mousedown", handleClickOutside);
-    }
-
-    return () => {
-      document.removeEventListener("mousedown", handleClickOutside);
-    };
-  }, [isOpen]);
-
-  // Keyboard navigation
-  useEffect(() => {
-    const handleKeyDown = (e: KeyboardEvent) => {
-      if (!isOpen) return;
-
-      if (e.key === "Escape") {
-        setIsOpen(false);
-        setIsFocused(false);
-      }
-    };
-
-    document.addEventListener("keydown", handleKeyDown);
-    return () => document.removeEventListener("keydown", handleKeyDown);
-  }, [isOpen]);
-
-  const handleSelect = (optionValue: string) => {
-    if (setValue) {
-      setValue(name, optionValue as TFieldValues[typeof name], {
-        shouldValidate: true,
-      });
-    }
-    setIsOpen(false);
-    setIsFocused(false);
-  };
-
-  const handleToggle = () => {
-    if (!disabled) {
-      setIsOpen(!isOpen);
-      setIsFocused(!isOpen);
-    }
-  };
-
-  // Função para obter mensagem de erro (mesma lógica do FloatingLabelInput)
-  const getErrorMessage = (): string | null => {
-    if (!errors || !name) return null;
-
-    const nameParts = name.split(".");
-    let currentError: unknown = errors;
-
-    for (const part of nameParts) {
-      if (
-        currentError &&
-        typeof currentError === "object" &&
-        part in (currentError as Record<string, unknown>)
-      ) {
-        currentError = (currentError as Record<string, unknown>)[part];
-      } else {
-        return null;
-      }
-    }
-
-    if (!currentError) return null;
-
-    if (typeof currentError === "object" && currentError !== null) {
-      if (
-        "message" in currentError &&
-        typeof (currentError as { message?: unknown }).message === "string"
-      ) {
-        return (currentError as { message: string }).message;
-      }
-      if (
-        "type" in currentError &&
-        (currentError as { type?: unknown }).type === "required"
-      ) {
-        return `${label.replace("*", "").trim()} é obrigatório`;
-      }
-    }
-
-    return null;
-  };
-
-  const errorMessage = getErrorMessage();
-  const hasError = !!errorMessage;
+  const sizeClass = size === "sm" ? "h-[32px]" : size === "md" ? "h-[36px]" : "h-12";
 
   return (
-    <div className={`relative ${className}`} ref={dropdownRef}>
+    <div className={`relative ${className}`} ref={dropdownRef}
+    >
       {/* Input hidden para RHF */}
       {registerProps && (
-        <input type="hidden" {...registerProps} value={watchedValue || ""} />
+        <input type="hidden" {...registerProps} value={currentValue || ""} />
       )}
 
-      {/* Campo visual (não é input real) */}
-      <button
-        type="button"
-        onClick={handleToggle}
+      {/* Campo visual (agora é um input editável) */}
+      <input
+        type="text"
+        value={displayValue}
+        onChange={(e) => handleInputChange(e.target.value)}
+        onKeyDown={handleKeyDown}
+        onFocus={handleFocus}
         disabled={disabled}
-        className={`w-full h-12 border rounded-lg px-4 pt-2 pb-2 transition-colors text-left flex items-center justify-between ${
-          hasError
-            ? "border-primary-500 ring-primary-400 focus:outline-none focus:ring-1 focus:border-primary-500"
-            : "border-line ring-neutral-950 focus:outline-none focus:ring-1 focus:border-neutral-950"
-        } ${disabled ? "cursor-not-allowed opacity-50" : "cursor-pointer hover:border-neutral-950"}`}
-      >
-        <span className={`${!hasValue ? "text-neutral-400" : "text-neutral-900"}`}>
-          {displayValue || (isFocused || isOpen ? placeholder : "")}
-        </span>
+        placeholder={placeholder}
+        className={`w-full ${sizeClass} px-3 py-2 flex items-center gap-[8px] text-sm font-medium rounded-md border border-stroke-100 transition-colors focus:outline-none ${disabled ? "bg-neutral-50 text-neutral-500 cursor-not-allowed hover:bg-neutral-50" : "bg-white text-neutral-700 hover:bg-neutral-50"} ${triggerClassName ?? ""} ${className}`}
+      />
+
+      {/* Ícone da seta (posicionado absolutamente) */}
+      <div className="absolute right-4 top-1/2 -translate-y-1/2 pointer-events-none">
         <Icon
-          name="iconArrrow2Down"
+          name="iconArrow2Down"
           className={`transition-transform ${isOpen ? "rotate-180" : ""}`}
         />
-      </button>
+      </div>
 
       {/* Floating Label */}
-      <label
-        className={`absolute left-4 pointer-events-none transition-all duration-200 font-normal ${
-          shouldShowLabel
-            ? `top-[-10px] text-sm bg-white px-2 rounded-lg ${
-                hasError ? "text-primary-500" : "text-neutral-500"
-              }`
-            : `top-6 -translate-y-1/2 text-base ${
-                hasError ? "text-primary-500" : "text-neutral-500"
-              }`
-        }`}
-      >
-        {label}
-      </label>
+      {hasLabel && (
+        <label
+          className={`absolute left-6 pointer-events-none transition-all duration-200 font-normal pb-2 -z-1 ${shouldShowLabel
+            ? `top-[-12px] text-sm bg-white px-2 rounded-lg ${hasError ? "text-accent-default" : "text-secondary-500"
+            }`
+            : `top-6 -translate-y-1/2 text-base ${hasError ? "text-accent-default" : "text-secondary-500"
+            }`
+            }`}
+        >
+          {label}
+        </label>
+      )}
 
       {/* Dropdown Menu */}
       {isOpen && (
-        <div className="absolute z-50 w-full mt-2 bg-white rounded-lg border border-line shadow-[0_1px_2px_0_rgba(0,0,0,0.08),0_1px_2px_0_rgba(25,25,25,0.08)] max-h-[240px] overflow-y-auto">
-          <div className="p-[4px] flex flex-col gap-[4px]">
-            {options.map((option) => (
-              <button
-                key={option.value}
-                type="button"
-                onClick={() => handleSelect(option.value)}
-                className={`w-full text-left flex items-center gap-[8px] p-[6px_8px] transition-colors TypographyBodyStrong hover:text-ink hover:bg-surface rounded-lg ${
-                  watchedValue === option.value
-                    ? "bg-surface text-ink"
-                    : ""
-                }`}
-              >
-                {option.label}
-              </button>
-            ))}
+        <div className="absolute z-50 w-full mt-2 bg-white rounded-lg border border-stroke-100 shadow-[0_1px_2px_0_rgba(0,0,0,0.08),0_1px_2px_0_rgba(25,25,25,0.08)] max-h-[240px] overflow-y-auto">
+          <div ref={dropdownListRef} className="p-[4px] flex flex-col gap-[4px]">
+            {filteredOptions.length > 0 ? (
+              filteredOptions.map((option, index) => (
+                <button
+                  key={option.value}
+                  type="button"
+                  onClick={() => handleSelect(option.value)}
+                  className={`w-full text-left flex items-center gap-[8px] p-[6px_8px] transition-colors TypographyPinter16w500g900 hover:text-accent-default hover:bg-primary-25 rounded-lg ${highlightedIndex === index
+                    ? "bg-primary-25 text-accent-default"
+                    : currentValue === option.value
+                      ? "bg-primary-25 text-accent-default"
+                      : ""
+                    }`}
+                >
+                  {option.label}
+                </button>
+              ))
+            ) : (
+              <div className="w-full text-left flex items-center p-[6px_8px] text-secondary-400 TypographyPinter16w500g900">
+                Nenhuma opção encontrada
+              </div>
+            )}
           </div>
         </div>
       )}
 
       {/* Mensagem de erro */}
       {hasError && errorMessage && (
-        <p className="text-primary-500 text-sm mt-1">{errorMessage}</p>
+        <p className="text-accent-default text-sm mt-1">{errorMessage}</p>
       )}
     </div>
   );

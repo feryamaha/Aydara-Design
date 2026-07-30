@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Fragment+Mono&display=swap" rel="stylesheet">
+<style>body{margin:0;background:#FAF8F5;font-family:Inter,sans-serif}a{color:#2547E0}a:hover{color:#1D39C4}::selection{background:#1A1815;color:#FAF8F5}</style>
+</helmet>
+
+<dc-import name="Header" active="Soluções" hint-size="100%,84px"></dc-import>
+
+<main>
+  <section style="padding:100px 5% 72px;max-width:1200px;margin:0 auto">
+    <p style="font-family:'Fragment Mono',monospace;font-size:12px;letter-spacing:0.1em;text-transform:uppercase;color:#5F5850;margin:0 0 20px">Soluções</p>
+    <h1 style="font-size:clamp(2.4rem,5.6vw,4.4rem);font-weight:700;letter-spacing:-0.03em;line-height:1.03;color:#1A1815;margin:0 0 24px;max-width:900px">Quatro frentes de trabalho. Um jeito só de fazer.</h1>
+    <p style="font-size:18px;line-height:1.5;color:#5F5850;margin:0;max-width:58ch">Escolha onde seu projeto trava hoje — cada frente detalha o que entra, o que não entra e os sinais de que é hora de agir.</p>
+  </section>
+
+  <sc-if value="{{ showIndex }}" hint-placeholder-val="{{ true }}">
+    <section style="padding:0 5% 120px;max-width:1200px;margin:0 auto;display:flex;flex-direction:column">
+      <sc-for list="{{ solutions }}" as="s" hint-placeholder-count="4">
+        <button onClick="{{ s.open }}" style="{{ s.rowStyle }};text-align:left;background:none;border:none;cursor:pointer;display:grid;gap:16px;padding:40px 0;border-top:1px solid #E0D9CF;width:100%" onMouseEnter="{{ s.onEnter }}" onMouseLeave="{{ s.onLeave }}">
+          <div style="display:flex;align-items:baseline;justify-content:space-between;gap:16px">
+            <div style="display:flex;align-items:baseline;gap:20px">
+              <span style="font-family:'Fragment Mono',monospace;font-size:14px;color:#2547E0">{{ s.number }}</span>
+              <h2 style="font-size:clamp(1.4rem,2.6vw,2.1rem);font-weight:600;letter-spacing:-0.02em;color:#1A1815;margin:0">{{ s.title }}</h2>
+            </div>
+            <span style="{{ s.arrowStyle }}">↗</span>
+          </div>
+          <p style="font-size:16px;line-height:1.55;color:#5F5850;margin:0;max-width:64ch">{{ s.text }}</p>
+        </button>
+      </sc-for>
+      <div style="border-top:1px solid #E0D9CF"></div>
+    </section>
+  </sc-if>
+
+  <sc-if value="{{ showDetail }}" hint-placeholder-val="{{ false }}">
+    <section style="padding:0 5% 120px;max-width:1000px;margin:0 auto">
+      <button onClick="{{ back }}" style="display:inline-flex;align-items:center;gap:8px;background:none;border:none;color:#5F5850;font-size:14px;font-weight:500;cursor:pointer;padding:0 0 40px" style-hover="color:#1A1815">← Voltar para soluções</button>
+
+      <p style="font-family:'Fragment Mono',monospace;font-size:13px;color:#2547E0;margin:0 0 12px">{{ current.number }}</p>
+      <h2 style="font-size:clamp(2rem,4.4vw,3.2rem);font-weight:700;letter-spacing:-0.03em;color:#1A1815;margin:0 0 24px;max-width:800px">{{ current.title }}</h2>
+      <p style="font-size:18px;line-height:1.55;color:#5F5850;margin:0 0 56px;max-width:64ch">{{ current.text }}</p>
+
+      <div style="display:grid;gap:48px" class="aydara-sol-grid">
+        <div>
+          <h3 style="font-family:'Fragment Mono',monospace;font-size:12px;letter-spacing:0.08em;text-transform:uppercase;color:#5F5850;margin:0 0 20px">Aplicações</h3>
+          <div style="display:flex;flex-wrap:wrap;gap:10px">
+            <sc-for list="{{ current.tags }}" as="tag" hint-placeholder-count="4">
+              <span style="font-size:14px;color:#1A1815;border:1px solid #E0D9CF;border-radius:11px;padding:8px 14px;background:#F0EBE4">{{ tag }}</span>
+            </sc-for>
+          </div>
+        </div>
+        <div>
+          <h3 style="font-family:'Fragment Mono',monospace;font-size:12px;letter-spacing:0.08em;text-transform:uppercase;color:#5F5850;margin:0 0 20px">O que está incluso</h3>
+          <div style="display:flex;flex-direction:column">
+            <sc-for list="{{ current.included }}" as="it" hint-placeholder-count="5">
+              <div style="display:flex;gap:12px;align-items:flex-start;padding:12px 0;border-top:1px solid #E0D9CF">
+                <img src="assets/icons/icon-check.svg" alt="" style="width:16px;height:16px;margin-top:3px;flex-shrink:0" />
+                <p style="font-size:15px;line-height:1.5;color:#1A1815;margin:0">{{ it }}</p>
+              </div>
+            </sc-for>
+          </div>
+        </div>
+        <div>
+          <h3 style="font-family:'Fragment Mono',monospace;font-size:12px;letter-spacing:0.08em;text-transform:uppercase;color:#5F5850;margin:0 0 20px">Sinais de que você precisa disso</h3>
+          <div style="display:flex;flex-direction:column">
+            <sc-for list="{{ current.signals }}" as="it" hint-placeholder-count="4">
+              <div style="padding:12px 0;border-top:1px solid #E0D9CF">
+                <p style="font-size:15px;line-height:1.5;color:#5F5850;margin:0">{{ it }}</p>
+              </div>
+            </sc-for>
+          </div>
+        </div>
+      </div>
+
+      <div style="margin-top:64px;background:#1A1815;border-radius:14px;padding:48px 5%;display:flex;flex-direction:column;gap:20px;align-items:flex-start">
+        <h3 style="font-size:clamp(1.5rem,3vw,2.1rem);font-weight:700;letter-spacing:-0.02em;color:#FAF8F5;margin:0">Entender o melhor caminho para o seu projeto</h3>
+        <a href="Contato.dc.html" onMouseMove="{{ magnetMove }}" onMouseLeave="{{ magnetLeave }}" style="display:inline-flex;align-items:center;gap:8px;background:#FAF8F5;color:#1A1815;font-size:15px;font-weight:600;padding:14px 24px;border-radius:50px;text-decoration:none">Diagnosticar meu projeto →</a>
+      </div>
+    </section>
+    <style>@media(min-width:999px){ .aydara-sol-grid{ grid-template-columns:repeat(3,1fr) !important; } }</style>
+  </sc-if>
+</main>
+
+<dc-import name="Footer" hint-size="100%,400px"></dc-import>
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+class Component extends DCLogic {
+  state = { selected: null, hovered: -1 };
+
+  magnetMove(e) {
+    const r = e.currentTarget.getBoundingClientRect();
+    const x = (e.clientX - r.left - r.width / 2) * 0.25;
+    const y = (e.clientY - r.top - r.height / 2) * 0.35;
+    e.currentTarget.style.transform = `translate(${x}px,${y}px)`;
+  }
+  magnetLeave(e) { e.currentTarget.style.transform = "translate(0,0)"; }
+
+  renderVals() {
+    const data = [
+      {
+        number: "(001)", title: "Sites e hotsites de vendas",
+        text: "Quando o site não comunica ou não converte, reconstruímos a experiência inteira em cima de um objetivo: entender, confiar, avançar.",
+        tags: ["Institucionais", "Landing pages de alta conversão", "One pages", "Hotsites de lançamento", "Páginas de campanha"],
+        included: ["Código-fonte e repositório seus desde o primeiro commit", "Deploy configurado e ambiente de homologação", "Formulário com validação em runtime e e-mail transacional", "Mapa de eventos de conversão rastreados", "SEO técnico: metadados, sitemap, dados estruturados", "Lighthouse acima de 90 nas quatro categorias"],
+        signals: ["Você tem campanha rodando e o tráfego cai numa página genérica", "O site atual não rastreia nenhuma conversão", "O carregamento lento está encarecendo seu custo por lead", "O site não diz, em cinco segundos, o que a empresa faz"],
+      },
+      {
+        number: "(002)", title: "Sistemas, dashboards e portais",
+        text: "Quando a operação roda em planilha ou num sistema que ninguém entende mais, construímos a plataforma que sustenta o processo.",
+        tags: ["Dashboards operacionais", "Portais autenticados multi-perfil", "Sistemas de gestão sob medida", "Plataformas internas", "Aplicações mobile"],
+        included: ["Arquitetura em camadas com contratos explícitos", "Matriz de permissão por perfil, verificada no servidor", "Design System tipado, reaproveitado entre perfis", "Trilha de segurança: CSP, HSTS, limitação de requisição", "Diagrama de arquitetura e modelo de dados", "Runbook de operação"],
+        signals: ["A operação inteira mora numa planilha compartilhada", "Controle de acesso é combinação verbal entre pessoas", "Tipos diferentes de usuário disputam a mesma tela", "O fornecedor anterior sumiu e ninguém mexe no sistema"],
+      },
+      {
+        number: "(003)", title: "Rebrand e modernização de software",
+        text: "Quando ninguém quer mexer no sistema com medo de quebrar, entramos para entender o risco real e modernizar por etapas.",
+        tags: ["Diagnóstico técnico", "Refatoração e reestruturação", "Redesenho de UX e UI", "Design System", "Migração de stack"],
+        included: ["Leitura do código e da arquitetura", "Avaliação de postura de segurança", "Mapeamento de dependências vulneráveis", "Relatório com achados por severidade", "Execução por etapas, cada uma verificada antes da seguinte", "Plano de reversão por etapa"],
+        signals: ["Ninguém quer mexer no sistema com medo de quebrar", "O tempo de entrega de qualquer mudança cresce a cada trimestre", "As dependências não são atualizadas há anos", "Uma auditoria apontou problema e ninguém sabe por onde começar"],
+      },
+      {
+        number: "(004)", title: "Automações inteligentes e integrações de IA",
+        text: "Quando seu time repete a mesma tarefa, automatizamos o que é regra e aplicamos IA só onde regra não resolve.",
+        tags: ["Agentes sobre sua base de conhecimento", "Extração de dados de documentos", "Automação de fluxo operacional", "Busca semântica", "Integração de IA em produto existente"],
+        included: ["Mapeamento do fluxo atual antes de automatizar", "Resposta fundamentada na sua base, com fonte citada", "Ponto de revisão humana antes de ação irreversível", "Registro auditável de cada decisão automática", "Painel de uso, custo e qualidade"],
+        signals: ["Seu time responde a mesma pergunta várias vezes por dia", "Alguém digita à mão dado que já está num documento", "O processo tem mais etapas de conferência que de execução", "Você já tentou uma ferramenta genérica que não conhecia seu negócio"],
+      },
+    ];
+
+    const hovered = this.state.hovered;
+    const solutions = data.map((s, i) => ({
+      ...s,
+      rowStyle: "",
+      arrowStyle: `font-size:20px;color:${hovered === i ? "#2547E0" : "#5F5850"};transform:${hovered === i ? "translate(3px,-3px)" : "translate(0,0)"};transition:transform .25s cubic-bezier(0.16,1,0.3,1),color .25s ease`,
+      open: () => this.setState({ selected: i }),
+      onEnter: () => this.setState({ hovered: i }),
+      onLeave: () => this.setState({ hovered: -1 }),
+    }));
+
+    const selected = this.state.selected;
+    return {
+      solutions,
+      showIndex: selected === null,
+      showDetail: selected !== null,
+      current: selected !== null ? data[selected] : data[0],
+      back: () => this.setState({ selected: null }),
+      magnetMove: (e) => this.magnetMove(e),
+      magnetLeave: (e) => this.magnetLeave(e),
+    };
+  }
+}
+</script>
+</body>
+</html>

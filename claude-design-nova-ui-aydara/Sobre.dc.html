@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Fragment+Mono&display=swap" rel="stylesheet">
+<style>body{margin:0;background:#FAF8F5;font-family:Inter,sans-serif}a{color:#2547E0}a:hover{color:#1D39C4}::selection{background:#1A1815;color:#FAF8F5}</style>
+</helmet>
+
+<dc-import name="Header" active="Sobre" hint-size="100%,84px"></dc-import>
+
+<main>
+  <section style="padding:100px 5% 80px;max-width:900px;margin:0 auto">
+    <p style="font-family:'Fragment Mono',monospace;font-size:12px;letter-spacing:0.1em;text-transform:uppercase;color:#5F5850;margin:0 0 20px">Sobre</p>
+    <h1 style="font-size:clamp(2.6rem,6vw,4.6rem);font-weight:700;letter-spacing:-0.04em;line-height:1;color:#1A1815;margin:0">Aydara</h1>
+    <p style="font-family:'Fragment Mono',monospace;font-size:16px;letter-spacing:0.02em;color:#5F5850;margin:16px 0 0">Design &amp; Tecnologia</p>
+  </section>
+
+  <section style="padding:0 5% 100px;max-width:800px;margin:0 auto;display:flex;flex-direction:column;gap:64px">
+    <div>
+      <h2 style="font-family:'Fragment Mono',monospace;font-size:12px;letter-spacing:0.08em;text-transform:uppercase;color:#2547E0;margin:0 0 16px">O nome</h2>
+      <p style="font-size:19px;line-height:1.6;color:#1A1815;margin:0;max-width:64ch">Aydara é uma palavra que não existia. Vem de Anthonella e Yasmim, minhas filhas, e de Dandara, a Akita Inu que dorme embaixo da mesa enquanto o código é escrito. É um nome de família, e ele fica onde nome de família deve ficar: na origem, não na fachada.</p>
+    </div>
+    <div>
+      <h2 style="font-family:'Fragment Mono',monospace;font-size:12px;letter-spacing:0.08em;text-transform:uppercase;color:#2547E0;margin:0 0 16px">O que fazemos</h2>
+      <p style="font-size:17px;line-height:1.6;color:#5F5850;margin:0;max-width:64ch">Construímos sites, sistemas, portais e automações com IA. Também entramos em software que já existe para modernizar sem parar a operação. Design e engenharia na mesma entrega — separar as duas coisas é o que produz interface bonita que não sustenta produção, e sistema sólido que ninguém consegue usar.</p>
+    </div>
+    <div>
+      <h2 style="font-family:'Fragment Mono',monospace;font-size:12px;letter-spacing:0.08em;text-transform:uppercase;color:#2547E0;margin:0 0 16px">Por que existimos</h2>
+      <p style="font-size:17px;line-height:1.6;color:#5F5850;margin:0 0 16px;max-width:64ch">Hoje é fácil chegar rápido a algo que parece pronto. Qualquer ferramenta entrega um protótipo apresentável em um fim de semana. O difícil continua o mesmo de sempre: fechar a superfície de ataque, tratar o caso raro, manter o dado íntegro e escrever um código que a próxima pessoa consiga entender.</p>
+      <p style="font-size:17px;line-height:1.6;color:#5F5850;margin:0;max-width:64ch">Essa distância entre o protótipo e o software que aguenta produção é onde a gente trabalha. Não é a parte glamourosa. É a parte que decide se o produto está no ar daqui a dois anos.</p>
+    </div>
+    <div>
+      <h2 style="font-family:'Fragment Mono',monospace;font-size:12px;letter-spacing:0.08em;text-transform:uppercase;color:#2547E0;margin:0 0 16px">Como trabalhamos</h2>
+      <p style="font-size:17px;line-height:1.6;color:#5F5850;margin:0;max-width:64ch">Escopo escrito antes de começar, dizendo o que entra e o que não entra. Ambiente de homologação no ar desde a primeira semana. Segurança e performance medidas antes da entrega, não prometidas. E o código é seu desde o primeiro commit, com a documentação junto — continuar conosco depois da entrega precisa ser escolha.</p>
+    </div>
+    <div>
+      <h2 style="font-family:'Fragment Mono',monospace;font-size:12px;letter-spacing:0.08em;text-transform:uppercase;color:#2547E0;margin:0 0 16px">Onde estamos</h2>
+      <p style="font-size:17px;line-height:1.6;color:#5F5850;margin:0;max-width:64ch">Marília, São Paulo. Atendemos remoto, em todo o Brasil e fora dele.</p>
+    </div>
+  </section>
+
+  <section style="padding:0 5% 8px">
+    <div style="background:#1A1815;border-radius:14px;padding:64px 5%;display:flex;flex-direction:column;gap:24px;align-items:flex-start">
+      <h2 style="font-size:clamp(1.8rem,4vw,2.6rem);font-weight:700;letter-spacing:-0.03em;color:#FAF8F5;margin:0;max-width:600px">Vamos conversar sobre o seu projeto</h2>
+      <a href="Contato.dc.html" onMouseMove="{{ magnetMove }}" onMouseLeave="{{ magnetLeave }}" style="display:inline-flex;align-items:center;gap:8px;background:#FAF8F5;color:#1A1815;font-size:15px;font-weight:600;padding:14px 24px;border-radius:50px;text-decoration:none">Diagnosticar meu projeto →</a>
+    </div>
+  </section>
+</main>
+
+<dc-import name="Footer" hint-size="100%,400px"></dc-import>
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+class Component extends DCLogic {
+  magnetMove(e) {
+    const r = e.currentTarget.getBoundingClientRect();
+    const x = (e.clientX - r.left - r.width / 2) * 0.25;
+    const y = (e.clientY - r.top - r.height / 2) * 0.35;
+    e.currentTarget.style.transform = `translate(${x}px,${y}px)`;
+  }
+  magnetLeave(e) { e.currentTarget.style.transform = "translate(0,0)"; }
+  renderVals() {
+    return { magnetMove: (e) => this.magnetMove(e), magnetLeave: (e) => this.magnetLeave(e) };
+  }
+}
+</script>
+</body>
+</html>

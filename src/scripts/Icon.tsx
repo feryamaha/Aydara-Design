@@ -13,8 +13,8 @@ export const Icon = forwardRef<SVGSVGElement, IconProps>(
   ({ name, className = "", size, fill, style, ...props }, ref) => {
     const IconComponent = Object.prototype.hasOwnProperty.call(icons, name)
       ? (icons as Record<string, FC<SVGProps<SVGSVGElement>>>)[
-          name
-        ]
+      name
+      ]
       : undefined;
 
     if (!IconComponent) return null;

@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Fragment+Mono&display=swap" rel="stylesheet">
+<style>body{margin:0;background:#FAF8F5;font-family:Inter,sans-serif}a{color:#2547E0}a:hover{color:#1D39C4}::selection{background:#1A1815;color:#FAF8F5}</style>
+</helmet>
+
+<dc-import name="Header" active="" hint-size="100%,84px"></dc-import>
+
+<main>
+  <section style="padding:100px 5% 40px;max-width:800px;margin:0 auto">
+    <div style="display:flex;gap:8px;margin-bottom:32px">
+      <button onClick="{{ showPrivacy }}" style="{{ tabPrivacyStyle }}">Política de privacidade</button>
+      <button onClick="{{ showTerms }}" style="{{ tabTermsStyle }}">Termos de uso</button>
+    </div>
+
+    <sc-if value="{{ isPrivacy }}" hint-placeholder-val="{{ true }}">
+      <h1 style="font-size:clamp(2rem,4.4vw,2.8rem);font-weight:700;letter-spacing:-0.03em;color:#1A1815;margin:0 0 8px">Política de privacidade</h1>
+      <p style="font-family:'Fragment Mono',monospace;font-size:13px;color:#5F5850;margin:0 0 48px">Atualizado em 28 de julho de 2026</p>
+      <div style="display:flex;flex-direction:column;gap:32px">
+        <sc-for list="{{ privacyBlocks }}" as="b" hint-placeholder-count="8">
+          <div><h2 style="font-size:16px;font-weight:600;color:#1A1815;margin:0 0 8px">{{ b.title }}</h2><p style="font-size:15px;line-height:1.6;color:#5F5850;margin:0">{{ b.text }}</p></div>
+        </sc-for>
+      </div>
+    </sc-if>
+
+    <sc-if value="{{ !isPrivacy }}" hint-placeholder-val="{{ false }}">
+      <h1 style="font-size:clamp(2rem,4.4vw,2.8rem);font-weight:700;letter-spacing:-0.03em;color:#1A1815;margin:0 0 8px">Termos de uso</h1>
+      <p style="font-family:'Fragment Mono',monospace;font-size:13px;color:#5F5850;margin:0 0 48px">Atualizado em 28 de julho de 2026</p>
+      <div style="display:flex;flex-direction:column;gap:32px">
+        <sc-for list="{{ termsBlocks }}" as="b" hint-placeholder-count="5">
+          <div><h2 style="font-size:16px;font-weight:600;color:#1A1815;margin:0 0 8px">{{ b.title }}</h2><p style="font-size:15px;line-height:1.6;color:#5F5850;margin:0">{{ b.text }}</p></div>
+        </sc-for>
+      </div>
+    </sc-if>
+  </section>
+</main>
+
+<dc-import name="Footer" hint-size="100%,400px"></dc-import>
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+class Component extends DCLogic {
+  state = { tab: "privacy" };
+  renderVals() {
+    const isPrivacy = this.state.tab === "privacy";
+    const tabStyle = (active) => `font-family:Inter,sans-serif;font-size:14px;font-weight:600;padding:10px 18px;border-radius:50px;border:1px solid ${active ? "#1A1815" : "#E0D9CF"};background:${active ? "#1A1815" : "transparent"};color:${active ? "#FAF8F5" : "#5F5850"};cursor:pointer;transition:all .2s ease`;
+    return {
+      isPrivacy,
+      tabPrivacyStyle: tabStyle(isPrivacy),
+      tabTermsStyle: tabStyle(!isPrivacy),
+      showPrivacy: () => this.setState({ tab: "privacy" }),
+      showTerms: () => this.setState({ tab: "terms" }),
+      privacyBlocks: [
+        { title: "Quem somos", text: "A Aydara é um estúdio de design e tecnologia sediado em Marília, São Paulo. Contato para assuntos de privacidade: contato.aydara@gmail.com." },
+        { title: "Que dado coletamos", text: "Apenas o que você digita no formulário de contato: nome, e-mail, empresa, telefone quando informado, e as respostas de qualificação sobre o seu projeto." },
+        { title: "Para que usamos", text: "Exclusivamente para responder ao seu contato e conduzir a conversa comercial que você iniciou. Com consentimento, também para enviar conteúdo técnico por e-mail." },
+        { title: "Base legal", text: "Legítimo interesse para responder ao contato que você iniciou. Consentimento específico e separado para comunicação de marketing." },
+        { title: "Por quanto tempo guardamos", text: "Enquanto durar a conversa comercial e por até dois anos depois do último contato. Depois disso, apagamos." },
+        { title: "Com quem compartilhamos", text: "Com ninguém para fins comerciais. Não vendemos e não cedemos dado." },
+        { title: "Seus direitos", text: "Confirmar, acessar, corrigir, pedir anonimização ou exclusão, revogar consentimento e se opor ao tratamento. Escreva para contato.aydara@gmail.com." },
+        { title: "Segurança", text: "Tráfego cifrado, validação estrita na entrada, limitação de requisição e acesso restrito aos dados de contato." },
+      ],
+      termsBlocks: [
+        { title: "Sobre este site", text: "Este site apresenta os serviços da Aydara. O conteúdo tem finalidade informativa e não constitui proposta comercial vinculante." },
+        { title: "Propriedade intelectual", text: "Textos, marca, símbolo, layout e código deste site pertencem à Aydara. Os projetos exibidos são apresentados de forma anonimizada." },
+        { title: "Uso do formulário", text: "Ao enviar o formulário, você declara que os dados informados são seus ou que você tem autorização para informá-los." },
+        { title: "Disponibilidade", text: "Trabalhamos para manter o site no ar, mas não garantimos disponibilidade ininterrupta." },
+        { title: "Foro", text: "Comarca de Marília, São Paulo." },
+      ],
+    };
+  }
+}
+</script>
+</body>
+</html>

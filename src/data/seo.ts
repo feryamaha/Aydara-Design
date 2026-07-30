@@ -13,13 +13,13 @@ export const seoRoutes: readonly SeoRoute[] = [
     path: "/solucoes",
     title: "Soluções | Aydara",
     description:
-      "Quatro frentes de trabalho: sites e hotsites, sistemas e portais, modernização de software, automações com IA.",
+      "Quatro frentes de trabalho: sites e landing pages, sistemas e portais, modernização de software, automações com IA.",
   },
   {
     path: "/solucoes/sites",
-    title: "Sites e hotsites de vendas | Aydara",
+    title: "Sites e landing pages | Aydara",
     description:
-      "Sites institucionais, landing pages de alta conversão e hotsites de campanha, com performance medida na entrega.",
+      "Sites institucionais, landing pages de alta conversão e páginas de campanha, com performance medida na entrega.",
   },
   {
     path: "/solucoes/sistemas",
@@ -43,7 +43,7 @@ export const seoRoutes: readonly SeoRoute[] = [
     path: "/projetos",
     title: "Projetos | Aydara",
     description:
-      "Portais autenticados, hotsites de conversão e produtos próprios. Contextos diferentes, o mesmo padrão.",
+      "Portais autenticados, landing pages de conversão e produtos próprios. Contextos diferentes, o mesmo padrão.",
   },
   {
     path: "/sobre",

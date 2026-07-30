@@ -4,43 +4,34 @@ import { memo } from 'react'
 import { Icon } from "@/scripts/Icon";
 
 interface FAQItemProps {
-  id: string
   question: string
   answer: string
   isOpen: boolean
   onToggle: () => void
 }
 
-function FAQItemComponent({ id, question, answer, isOpen, onToggle }: FAQItemProps) {
+function FAQItemComponent({ question, answer, isOpen, onToggle }: FAQItemProps) {
 
   return (
-    <div className="border-b border-line">
+    <div className="border-b border-stroke-100">
       <button
-        type="button"
-        id={`${id}-trigger`}
-        aria-expanded={isOpen}
-        aria-controls={`${id}-painel`}
         onClick={onToggle}
-        className="w-full flex items-center justify-between gap-6 py-5 text-left hover:text-ink2 transition-colors cursor-pointer"
+        className="w-full flex items-center justify-between py-4 text-left hover:text-accent-default transition-colors cursor-pointer"
       >
-        <span className="TypographyH4 pr-4">{question}</span>
+        <span className="font-medium pr-4">{question}</span>
         <Icon
           name="iconArrow2Down"
-          className={`shrink-0 transition-transform duration-200 ${isOpen ? 'rotate-180' : ''
+          className={`transition-transform duration-200 ${isOpen ? 'rotate-180' : ''
             }`}
         />
       </button>
 
       <div
-        id={`${id}-painel`}
-        role="region"
-        aria-labelledby={`${id}-trigger`}
-        hidden={!isOpen}
         className={`overflow-hidden transition-opacity duration-200 ease-out ${
-          isOpen ? 'opacity-100 pb-6' : 'opacity-0 h-0'
+          isOpen ? 'opacity-100 pb-4' : 'opacity-0 h-0'
         }`}
       >
-        <p className="TypographyBody max-w-prose">{answer}</p>
+        <p className="text-neutral-600">{answer}</p>
       </div>
     </div>
   )

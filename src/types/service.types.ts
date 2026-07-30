@@ -36,6 +36,12 @@ export interface Service {
   shortTitle: string;
   /** paragrafo que abre com "Quando ..." */
   intro: string;
+  /**
+   * Etiquetas curtas da linha da Home (`Home.dc.html:300-303`), 4 por frente.
+   * Sao deliberadamente mais curtas que `applications`, que alimenta a pagina
+   * de detalhe (`Solucoes.dc.html:111,118,125,132`) com 5 itens.
+   */
+  homeTags: readonly string[];
   applications: readonly string[];
   detail: ServiceDetail;
 }

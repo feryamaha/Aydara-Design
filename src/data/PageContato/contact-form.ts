@@ -1,38 +1,41 @@
-import type { SelectOption } from "@/types";
+import type { SectionHeading, SelectOption } from "@/types";
 
-/** Seção 5 de CONTEUDO-SITE.md, literal. */
+/**
+ * Copy literal de `claude-design-nova-ui-aydara/Contato.dc.html:24-84`.
+ * Substituicao de pontuacao da R-C1: item 12 (placeholder da mensagem, travessao para
+ * virgula).
+ *
+ * O conjunto de campos aqui e a fonte: o formulario do prototipo tem nome, e-mail,
+ * empresa, telefone, frente, mensagem, tamanho da operacao, prazo e consentimento.
+ * `src/schemas/contact.schema.ts` foi alinhado a este conjunto (ver R33 e a decisao
+ * registrada no relatorio do ciclo).
+ */
 
-export const contactPageContent = {
-  title: "Vamos conversar",
+export const contactHeading: SectionHeading = {
+  eyebrow: "Vamos conversar",
+  title: "Não precisa ter tudo pronto",
   subtitle:
-    "Não precisa ter tudo pronto. Conta o que está travando e a gente destrava junto. A resposta chega em até um dia útil.",
-  submitLabel: "Enviar",
-  submittingLabel: "Enviando",
-  successMessage:
-    "Recebido. A gente responde em até um dia útil, no e-mail que você informou. Se for urgente, chama no WhatsApp.",
-  errorMessage:
-    "Não conseguimos enviar agora. Tenta de novo em instantes, ou escreve direto para contato.aydara@gmail.com.",
-  consentLabel: "Quero receber conteúdo técnico da Aydara por e-mail, de vez em quando.",
-  messagePlaceholder:
-    "Descreve o problema como você contaria para um colega. Não precisa de termo técnico.",
-} as const;
+    "Conta o que está travando e a gente destrava junto. Resposta em até um dia útil.",
+};
 
-export const contactLabels = {
+export const contactFieldLabels = {
   name: "Nome",
   email: "E-mail",
   company: "Empresa",
   phone: "Telefone ou WhatsApp",
   front: "Qual frente te interessa?",
-  message: "Conta o que está travando",
+  message:
+    "Conta o que está travando. Descreve como você contaria para um colega, não precisa de termo técnico.",
   operationSize: "Tamanho da operação",
   deadline: "Prazo pretendido",
-  decisionStage: "Em que ponto você está?",
-  existingBuild: "Já existe algo construído?",
-  source: "Como você nos encontrou?",
+  newsletter: "Quero receber conteúdo técnico da Aydara por e-mail, de vez em quando.",
+  submit: "Enviar",
+  submitting: "Enviando",
 } as const;
 
 export const frontOptions: readonly SelectOption[] = [
-  { value: "sites", label: "Sites e hotsites de vendas" },
+  { value: "", label: "Qual frente te interessa?" },
+  { value: "sites", label: "Sites e landing pages" },
   { value: "sistemas", label: "Sistemas, dashboards e portais" },
   { value: "modernizacao", label: "Rebrand e modernização de software" },
   { value: "automacoes", label: "Automações inteligentes e integrações de IA" },
@@ -40,6 +43,7 @@ export const frontOptions: readonly SelectOption[] = [
 ] as const;
 
 export const operationSizeOptions: readonly SelectOption[] = [
+  { value: "", label: "Tamanho da operação" },
   { value: "ate-10", label: "Até 10 pessoas" },
   { value: "11-50", label: "De 11 a 50 pessoas" },
   { value: "51-200", label: "De 51 a 200 pessoas" },
@@ -47,29 +51,24 @@ export const operationSizeOptions: readonly SelectOption[] = [
 ] as const;
 
 export const deadlineOptions: readonly SelectOption[] = [
+  { value: "", label: "Prazo pretendido" },
   { value: "agora", label: "Preciso começar agora" },
   { value: "tres-meses", label: "Nos próximos três meses" },
   { value: "semestre", label: "Ainda neste semestre" },
   { value: "sem-data", label: "Sem data definida" },
 ] as const;
 
-export const decisionStageOptions: readonly SelectOption[] = [
-  { value: "levantando", label: "Levantando informação" },
-  { value: "comparando", label: "Comparando fornecedores" },
-  { value: "aprovado", label: "Projeto já aprovado internamente" },
-] as const;
+export const contactSuccess = {
+  title: "Recebido.",
+  body: "A gente responde em até um dia útil, no e-mail que você informou. Se for urgente, chama no WhatsApp.",
+} as const;
 
-export const existingBuildOptions: readonly SelectOption[] = [
-  { value: "zero", label: "Não, começaria do zero" },
-  { value: "evoluir", label: "Sim, e precisa evoluir" },
-  { value: "refazer", label: "Sim, e precisa ser refeito" },
-  { value: "nao-sei", label: "Não sei dizer" },
-] as const;
+export const contactChannels = {
+  heading: "Outro canal",
+  whatsapp: "WhatsApp",
+} as const;
 
-export const sourceOptions: readonly SelectOption[] = [
-  { value: "indicacao", label: "Indicação" },
-  { value: "google", label: "Busca no Google" },
-  { value: "linkedin", label: "LinkedIn" },
-  { value: "conhecia", label: "Já conhecia o trabalho" },
-  { value: "outro", label: "Outro" },
-] as const;
+export const contactPageContent = {
+  successMessage: contactSuccess.body,
+  errorMessage: "Não foi possível enviar agora. Tenta de novo em instantes.",
+} as const;

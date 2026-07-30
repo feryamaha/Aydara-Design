@@ -1,222 +1,270 @@
-import type { Project, SectionHeading } from "@/types";
+import type {
+  Project,
+  ProjectCategory,
+  ProjectCategoryMeta,
+  SectionHeading,
+} from "@/types";
 
 /**
- * Seção 3 de CONTEUDO-SITE.md, literal.
- * Cinco `anonymized` e três `own_product`. Nenhum é `public`, nenhum nomeia
- * cliente e nenhum tem autorização arquivada, portanto `authorizationOnFile`
- * é `false` em todos. A trava de sigilo em `src/lib/project-disclosure.ts`
- * existe mesmo assim, para o cadastro futuro.
+ * Portfolio, **agnostico de setor, de stack e de linguagem**.
+ *
+ * Ordem literal do Fernando em 30/07/2026: a versao anterior classificava cada projeto
+ * pelo setor do cliente ("Saude suplementar odontologica", "Telemetria de frota") e
+ * listava a tecnologia item a item ("Next.js", "Drizzle ORM", "HMAC-SHA256"). Isso
+ * prendia a Aydara a um nicho e a uma stack, quando quem escolhe a tecnologia e o
+ * cliente. Site e site, dashboard e dashboard.
+ *
+ * O tom da copy segue `auclandesign.com/oque-fazemos`: fala do problema que o cliente
+ * tinha e do resultado que passou a ter, na segunda pessoa, sem jargao de implementacao.
+ *
+ * Os `slug` sao os mesmos de antes: sao URL viva e trocar quebraria link publicado.
+ *
+ * Nenhum item tem `authorizationOnFile: true`, logo a trava de sigilo
+ * (`src/lib/project-disclosure.ts`, AGENTS.md invariante 12) descarta marca de cliente em
+ * todos. Nenhum `clientName` e nenhum `clientLogo` e declarado aqui.
  */
 
 export const projectsHeading: SectionHeading = {
-  eyebrow: "(2024-2026)",
-  title: "Projetos.",
-  subtitle: "Contextos diferentes, times diferentes, o mesmo padrão de execução.",
+  eyebrow: "Projetos · 2024 a 2026",
+  title: "Projetos",
+  subtitle:
+    "Ajudamos empresas de portes e mercados diferentes a destravar o que estava parado. Aqui está uma parte do que já entregamos, publicada de forma anonimizada por padrão.",
 };
+
+export const projectDetailLabels = {
+  challenge: "O problema",
+  solution: "O que fizemos",
+  delivery: "O que foi entregue",
+  capabilities: "Competências aplicadas",
+  back: "Voltar para projetos",
+} as const;
+
+/** Filtro da listagem. `todos` e o estado inicial, como o "All" da referencia. */
+export const projectCategories: readonly ProjectCategoryMeta[] = [
+  { slug: "sites", label: "Sites" },
+  { slug: "landing-pages", label: "Landing pages" },
+  { slug: "dashboards", label: "Dashboards" },
+  { slug: "sistemas", label: "Sistemas" },
+  { slug: "software", label: "Software" },
+  { slug: "automacoes", label: "Automações" },
+  { slug: "ia", label: "Aplicações com IA" },
+] as const;
+
+export const projectCategoryLabel: Readonly<Record<ProjectCategory, string>> = {
+  sites: "Sites",
+  "landing-pages": "Landing pages",
+  dashboards: "Dashboards",
+  sistemas: "Sistemas",
+  software: "Software",
+  automacoes: "Automações",
+  ia: "Aplicações com IA",
+};
+
+export const projectFilterAllLabel = "Todos";
 
 export const projects: readonly Project[] = [
   {
     slug: "portal-multiservico-saude-suplementar",
-    title: "Portal multi-serviço com cinco perfis de acesso",
+    title: "Portal com cinco perfis de acesso na mesma plataforma",
     disclosure: "anonymized",
     authorizationOnFile: false,
-    sector: "Saúde suplementar odontológica",
-    scale: "Operadora nacional",
+    category: "sistemas",
     year: 2025,
     front: "sistemas",
     deliveryType: "Portal autenticado",
     challenge:
-      "Cinco tipos de usuário com necessidades incompatíveis dividiam um portal legado: beneficiário, dentista, corretor, empresa e representante. Sem separação de responsabilidade e sem reuso de componente, cada ajuste em um perfil arriscava quebrar os outros quatro.",
+      "Cinco tipos de usuário com necessidades incompatíveis dividiam o mesmo sistema antigo. Cada ajuste feito para um deles arriscava quebrar os outros quatro, e ninguém queria ser o próximo a mexer.",
     solution:
-      "Portal autenticado em Next.js App Router, com arquitetura em camadas e contratos explícitos entre UI, hooks, serviços e tipos. Matriz de permissão verificada no servidor, e um Design System tipado reaproveitado entre os cinco perfis, o que transformou cada novo perfil em composição em vez de reescrita.",
+      "Separamos o que era comum do que era específico de cada perfil, e definimos contratos claros entre as camadas. Cada perfil ganhou a sua jornada sem que uma mudança respingasse nas demais, e a permissão passou a ser verificada no servidor.",
     delivery: [
-      "Protocolos, guias e boletos",
-      "Agendamento",
-      "Gestão de pacientes",
-      "Busca de rede credenciada com geolocalização",
-      "Editor de conteúdo rico para as áreas administrativas",
-      "Telemetria de uso",
-      "Suíte de testes por perfil",
+      "Cinco jornadas de acesso, cada uma com suas regras",
+      "Área administrativa com edição de conteúdo",
+      "Busca com geolocalização",
+      "Design System reaproveitado entre os perfis",
+      "Testes cobrindo cada perfil",
     ],
-    stack: [
-      "Next.js",
-      "React",
-      "TypeScript",
-      "Tailwind",
-      "React Hook Form",
-      "Zod",
-      "Google Maps API",
+    capabilities: [
+      "Arquitetura de informação",
+      "Design de interface",
+      "Design System",
+      "Controle de acesso",
+      "Testes automatizados",
     ],
   },
   {
     slug: "portal-multiservico-segundo-cliente",
-    title: "Mesma arquitetura, segundo cliente",
+    title: "A mesma arquitetura provada em um segundo cliente",
     disclosure: "anonymized",
     authorizationOnFile: false,
-    sector: "Odontologia",
-    scale: "Operadora regional",
+    category: "sistemas",
     year: 2025,
     front: "sistemas",
     deliveryType: "Portal autenticado",
     challenge:
-      "Repetir para outra operadora o portal multi-perfil, sem recomeçar do zero e sem transformar o produto anterior num molde rígido que não servisse ao novo contexto.",
+      "Repetir para outra empresa um portal do mesmo porte, sem recomeçar do zero e sem transformar o produto anterior num molde rígido que não servisse a ninguém.",
     solution:
-      "Reuso da arquitetura em camadas e do Design System tipado, com a camada de regra de negócio substituída. O que era específico do primeiro cliente ficou isolado atrás de contrato, e o que era estrutural virou base compartilhada.",
+      "Reaproveitamos a estrutura e o Design System, e trocamos apenas a camada de regra de negócio. O que era específico do primeiro cliente ficou isolado atrás de um contrato, então nada vazou de um projeto para o outro.",
     delivery: [
-      "Portal com os mesmos cinco perfis, regras próprias do cliente",
+      "Portal completo com as regras próprias do cliente",
       "Design System reaproveitado",
-      "Suíte de testes por perfil",
+      "Testes por perfil de acesso",
+      "Prova de que a arquitetura aguenta reuso real",
     ],
-    whyItMatters:
-      "É a prova de que a arquitetura aguenta reuso real entre clientes diferentes. É isso que sustenta prazo e custo competitivos sem cortar qualidade.",
-    stack: ["Next.js", "React", "TypeScript", "Tailwind", "Zod"],
+    capabilities: [
+      "Reuso de arquitetura",
+      "Design System",
+      "Regra de negócio",
+      "Testes automatizados",
+    ],
   },
   {
-    slug: "hotsite-contratacao-planos",
-    title: "Hotsite de contratação com arquitetura híbrida",
+    slug: "landing-page-contratacao-planos",
+    title: "Página de contratação que carrega antes de o interesse esfriar",
     disclosure: "anonymized",
     authorizationOnFile: false,
-    sector: "Saúde suplementar odontológica",
-    scale: "Operadora nacional",
+    category: "landing-pages",
     year: 2025,
     front: "sites",
-    deliveryType: "Hotsite de vendas",
+    deliveryType: "Landing page de vendas",
     challenge:
-      "Uma página de contratação precisa de duas coisas que brigam entre si: carregar instantaneamente para não queimar o investimento em tráfego, e trabalhar com dado que muda o tempo todo.",
+      "A empresa investia em tráfego e perdia a venda no carregamento. A página precisava abrir instantaneamente e, ao mesmo tempo, trabalhar com informação que mudava o tempo todo.",
     solution:
-      "Separação estratégica entre renderização de servidor e de cliente, decidida campo a campo por critério de performance e criticidade. O conteúdo estável vai estático, o dado crítico vai dinâmico, e o formulário valida em runtime antes de tocar qualquer regra.",
+      "Decidimos campo a campo o que podia ser preparado antes e o que precisava ser buscado na hora. O conteúdo estável passou a chegar pronto, o dado crítico continuou atualizado, e o formulário ganhou validação de verdade.",
     delivery: [
-      "Fluxo de contratação com validação em runtime",
-      "E-mail transacional",
-      "Widget de acessibilidade",
-      "Análise de bundle no processo de entrega",
-      "Eventos de conversão rastreados",
+      "Fluxo de contratação com validação",
+      "E-mail automático a cada envio",
+      "Recursos de acessibilidade",
+      "Conversões rastreadas",
+      "Peso da página controlado a cada entrega",
     ],
-    stack: ["Next.js App Router", "React", "TypeScript", "Tailwind", "Zod", "Nodemailer"],
+    capabilities: [
+      "Performance",
+      "Design de conversão",
+      "Acessibilidade",
+      "Rastreamento de conversão",
+    ],
   },
   {
     slug: "institucional-telemetria-frota",
-    title: "Institucional com verticais por setor",
+    title: "Um institucional que fala com cinco públicos sem ficar genérico",
     disclosure: "anonymized",
     authorizationOnFile: false,
-    sector: "Rastreamento e telemetria de frota",
-    scale: "Empresa nacional, atuação desde 2012",
+    category: "sites",
     year: 2024,
     front: "sites",
     deliveryType: "Site institucional",
     challenge:
-      "Uma empresa que atende telecom, agronegócio, transporte de carga, transporte público e corporativo não pode falar com todos esses públicos na mesma página sem virar genérica para todo mundo.",
+      "A empresa atendia mercados muito diferentes entre si e falava com todos na mesma página. O resultado era um texto que servia para qualquer um e não convencia ninguém.",
     solution:
-      "Arquitetura de informação organizada por vertical, com o mesmo núcleo de produto explicado na linguagem de cada setor. Integração com o portal autenticado existente e com a emissão de fatura, sem duplicar sistema.",
+      "Organizamos a informação por público, mantendo um único núcleo de produto explicado na linguagem de cada um. Quem chega reconhece o próprio problema na primeira tela.",
     delivery: [
-      "Páginas por vertical de mercado",
-      "Integração com portal de cliente",
+      "Uma jornada por público atendido",
+      "Integração com a área de cliente existente",
       "Estrutura de captura de contato qualificado",
     ],
-    stack: ["Next.js", "React", "TypeScript", "Tailwind"],
+    capabilities: [
+      "Arquitetura de informação",
+      "Redação de estrutura",
+      "Design de interface",
+      "Integração",
+    ],
   },
   {
     slug: "institucional-gestora-ativos-saude",
-    title: "Institucional para gestora de investimento",
+    title: "Institucional para um público que não lê página de agência",
     disclosure: "anonymized",
     authorizationOnFile: false,
-    sector: "Investimento em ativos de saúde",
-    scale: "Gestora middle market",
+    category: "sites",
     year: 2024,
     front: "sites",
     deliveryType: "Site institucional",
     challenge:
-      "Público investidor não lê página com linguagem de agência. O site precisava transmitir sobriedade e credibilidade, e converter contato qualificado sem parecer que estava vendendo.",
+      "O público que a empresa precisava atrair desconfia de linguagem publicitária. O site tinha que transmitir sobriedade e credibilidade sem parecer que estava vendendo.",
     solution:
-      "Institucional minimalista, hierarquia tipográfica forte, sem ornamento. Toda a jornada desenhada para um único objetivo: contato qualificado de investidor.",
+      "Tiramos o ornamento e deixamos a hierarquia tipográfica fazer o trabalho. A jornada inteira foi desenhada para um objetivo só: o contato qualificado.",
     delivery: [
-      "Estrutura institucional com foco em credibilidade",
+      "Estrutura institucional focada em credibilidade",
       "Captura de contato",
-      "Performance e SEO técnico",
+      "Performance e encontrabilidade",
     ],
-    stack: ["Next.js", "React", "TypeScript", "Tailwind"],
+    capabilities: ["Direção de arte", "Hierarquia tipográfica", "Design de conversão"],
   },
   {
     slug: "plataforma-cifras-violao",
-    title: "Plataforma de cifras com transposição e detecção de tom",
+    title: "Aplicação completa construída de ponta a ponta",
     disclosure: "own_product",
     authorizationOnFile: false,
-    sector: "Educação musical",
+    category: "software",
     year: 2026,
     front: "sistemas",
-    deliveryType: "Aplicação web completa",
+    deliveryType: "Produto próprio",
     challenge:
-      "Construir uma aplicação completa de ponta a ponta, com autenticação, banco de dados, processamento de arquivo e processamento de áudio, para provar a capacidade de produto fora de projeto de cliente.",
+      "Provar, fora de projeto de cliente, que damos conta de um produto inteiro: contas de usuário, banco de dados, leitura de arquivo e processamento de áudio, tudo na mesma entrega.",
     solution:
-      "Aplicação com autenticação, banco Postgres serverless com ORM, leitura de PDF e DOCX para importação de cifras, motor de transposição com cálculo de capotraste e shapes por afinação, e detecção de tom por análise de áudio.",
+      "Construímos do login ao processamento pesado, com um motor próprio de cálculo e a interface que o torna simples de usar. O que é difícil ficou escondido atrás de uma tela que qualquer pessoa opera.",
     delivery: [
-      "Autenticação e contas",
-      "Importação de cifra a partir de PDF e DOCX",
-      "Motor de transposição e progressões",
-      "Detecção de tom por áudio",
-      "Suíte de testes de motor, parsers, progressões e ponta a ponta",
+      "Contas e autenticação",
+      "Importação a partir de documentos",
+      "Motor de cálculo próprio",
+      "Reconhecimento por áudio",
+      "Testes de ponta a ponta",
     ],
-    stack: [
-      "Next.js",
-      "TypeScript",
-      "Postgres serverless",
-      "Drizzle ORM",
-      "NextAuth",
-      "pdfjs",
-      "Zod",
+    capabilities: [
+      "Produto de ponta a ponta",
+      "Autenticação",
+      "Processamento de arquivo",
+      "Processamento de áudio",
+      "Testes automatizados",
     ],
   },
   {
     slug: "minerador-leads-b2b-regional",
-    title: "Minerador de leads B2B por região",
+    title: "De um mapa a uma lista de prospecção pronta para usar",
     disclosure: "own_product",
     authorizationOnFile: false,
-    sector: "Prospecção e dados",
+    category: "automacoes",
     year: 2026,
     front: "automacoes",
-    deliveryType: "Aplicação com integração de API",
+    deliveryType: "Automação",
     challenge:
-      "Transformar um mapa em uma lista de prospecção qualificada, o que significa lidar com dado externo sujo, incompleto e inconsistente.",
+      "Transformar informação pública, suja e incompleta, em uma lista de prospecção que o time comercial consiga usar no mesmo dia, sem conferir linha por linha.",
     solution:
-      "Integração com API de geolocalização para busca por raio, classificação automática filtrando empresas sem presença digital ou sem operação ativa, e exportação em planilha pronta para uso comercial.",
+      "Automatizamos a busca por região e a qualificação, descartando o que não interessa antes de chegar à mão de alguém. O que sai é uma planilha pronta, não um dado bruto para alguém limpar.",
     delivery: [
       "Busca por localização e raio",
-      "Qualificação automática de empresas",
-      "Exportação em CSV e XLSX",
+      "Qualificação automática",
+      "Exportação pronta para o time comercial",
     ],
-    stack: ["Next.js", "TypeScript", "Google Places API", "Zod"],
+    capabilities: ["Automação de fluxo", "Qualificação de dados", "Integração"],
   },
   {
     slug: "agregador-vagas-motor-matching",
-    title: "Agregador com motor de matching determinístico",
+    title: "Motor que compara dezenas de fontes e declara a própria confiança",
     disclosure: "own_product",
     authorizationOnFile: false,
-    sector: "Recrutamento e dados",
+    category: "ia",
     year: 2026,
     front: "automacoes",
-    deliveryType: "Motor de dados e agregação",
+    deliveryType: "Motor de dados",
     challenge:
-      "Agregar dezenas de fontes públicas com formatos, qualidade e disponibilidade completamente diferentes, e produzir a partir disso uma pontuação de compatibilidade em que dê para confiar.",
+      "Reunir dezenas de fontes com formatos e qualidade completamente diferentes e, mesmo assim, produzir uma pontuação de compatibilidade em que dê para confiar.",
     solution:
-      "Fan-out com tolerância a falha por fonte, deduplicação, e um motor de pontuação determinístico que declara a própria confiança quando o anúncio não trouxe evidência suficiente. Coleta com robots.txt respeitado, limitação por host e cache.",
+      "O motor coleta em paralelo, tolera fonte que falha, remove duplicado e pontua de forma explicável. Quando a informação não dá base para uma nota alta, ele diz isso em vez de inventar confiança.",
     delivery: [
-      "Agregação de dezenas de fontes",
-      "Motor de pontuação com confiança declarada",
-      "Autenticação com token assinado",
-      "Proteção anti-SSRF e limitação de requisição",
-      "Internacionalização em paridade",
+      "Coleta de dezenas de fontes com tolerância a falha",
+      "Pontuação explicável, com confiança declarada",
+      "Acesso protegido por token assinado",
+      "Proteção contra requisição maliciosa",
     ],
-    stack: ["Next.js", "TypeScript", "Zod", "HMAC-SHA256"],
+    capabilities: [
+      "Agregação de dados",
+      "Motor de pontuação",
+      "Segurança de aplicação",
+      "Explicabilidade",
+    ],
   },
 ] as const;
 
-export const featuredProjectSlugs: readonly string[] = [
-  "portal-multiservico-saude-suplementar",
-  "hotsite-contratacao-planos",
-  "institucional-telemetria-frota",
-] as const;
-
-export const projectsIndexLink = {
-  label: "Ver todos os projetos",
-  href: "/projetos",
-} as const;
+export function getProjectBySlug(slug: string): Project | undefined {
+  return projects.find((project) => project.slug === slug);
+}

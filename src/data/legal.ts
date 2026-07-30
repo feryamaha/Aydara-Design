@@ -1,10 +1,14 @@
 import type { LegalPageContent } from "@/types";
 
-/** Seção 6 de CONTEUDO-SITE.md, literal. */
+/**
+ * Copy literal de `claude-design-nova-ui-aydara/Legal.dc.html:61-77`.
+ * O prototipo alterna as duas por aba; aqui cada uma e uma rota real
+ * (R-C6 da SPEC_002), porque a regra 4 do pedido manda manter as rotas atuais.
+ */
 
 export const privacyPolicy: LegalPageContent = {
   title: "Política de privacidade",
-  updatedAt: "28 de julho de 2026",
+  updatedAt: "Atualizado em 28 de julho de 2026",
   sections: [
     {
       heading: "Quem somos",
@@ -16,13 +20,12 @@ export const privacyPolicy: LegalPageContent = {
       heading: "Que dado coletamos",
       body: [
         "Apenas o que você digita no formulário de contato: nome, e-mail, empresa, telefone quando informado, e as respostas de qualificação sobre o seu projeto.",
-        "Coletamos também dado de navegação agregado e anônimo, sem identificar você.",
       ],
     },
     {
       heading: "Para que usamos",
       body: [
-        "Exclusivamente para responder ao seu contato e conduzir a conversa comercial que você iniciou. Se você marcar a caixa de consentimento, também para enviar conteúdo técnico por e-mail, e você pode sair a qualquer momento.",
+        "Exclusivamente para responder ao seu contato e conduzir a conversa comercial que você iniciou. Com consentimento, também para enviar conteúdo técnico por e-mail.",
       ],
     },
     {
@@ -39,20 +42,12 @@ export const privacyPolicy: LegalPageContent = {
     },
     {
       heading: "Com quem compartilhamos",
-      body: [
-        "Com ninguém para fins comerciais. Não vendemos e não cedemos dado. Usamos serviços de e-mail e de hospedagem que processam o dado em nosso nome, sob contrato.",
-      ],
+      body: ["Com ninguém para fins comerciais. Não vendemos e não cedemos dado."],
     },
     {
       heading: "Seus direitos",
       body: [
-        "Confirmar se tratamos dado seu, acessar, corrigir, pedir anonimização ou exclusão, revogar consentimento e se opor ao tratamento. Escreva para contato.aydara@gmail.com e respondemos em até quinze dias.",
-      ],
-    },
-    {
-      heading: "Cookies",
-      body: [
-        "Não usamos cookie de rastreamento de terceiro. A medição de audiência é agregada e não identifica você individualmente.",
+        "Confirmar, acessar, corrigir, pedir anonimização ou exclusão, revogar consentimento e se opor ao tratamento. Escreva para contato.aydara@gmail.com.",
       ],
     },
     {
@@ -66,18 +61,18 @@ export const privacyPolicy: LegalPageContent = {
 
 export const termsOfUse: LegalPageContent = {
   title: "Termos de uso",
-  updatedAt: "28 de julho de 2026",
+  updatedAt: "Atualizado em 28 de julho de 2026",
   sections: [
     {
       heading: "Sobre este site",
       body: [
-        "Este site apresenta os serviços da Aydara. O conteúdo tem finalidade informativa e não constitui proposta comercial vinculante. Proposta é sempre formalizada por documento próprio, com escopo, prazo e valor.",
+        "Este site apresenta os serviços da Aydara. O conteúdo tem finalidade informativa e não constitui proposta comercial vinculante.",
       ],
     },
     {
       heading: "Propriedade intelectual",
       body: [
-        "Textos, marca, símbolo, layout e código deste site pertencem à Aydara. Os projetos exibidos são apresentados de forma anonimizada, sem identificar clientes, e permanecem propriedade dos respectivos contratantes.",
+        "Textos, marca, símbolo, layout e código deste site pertencem à Aydara. Os projetos exibidos são apresentados de forma anonimizada.",
       ],
     },
     {

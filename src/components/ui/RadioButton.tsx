@@ -49,8 +49,8 @@ export function RadioButton({
                     clsx(
                         'w-full flex items-center gap-3 px-3 py-2.5 rounded-md cursor-pointer transition-colors duration-150',
                         isSelected
-                            ? 'bg-primary-50'
-                            : 'bg-transparent hover:bg-primary-50/50'
+                            ? 'bg-accent-light'
+                            : 'bg-transparent hover:bg-accent-light/50'
                     )
                 )
 
@@ -58,7 +58,7 @@ export function RadioButton({
                     clsx(
                         'w-5 h-5 shrink-0 rounded-full border flex items-center justify-center transition-colors duration-150',
                         isSelected
-                            ? 'border-4 border-accent'
+                            ? 'border-4 border-accent-default'
                             : 'border-neutral-200'
                     )
                 )

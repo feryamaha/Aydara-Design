@@ -1,54 +1,46 @@
-import { siteConfig } from "@/data/site-config";
 import { Icon } from "@/scripts/Icon";
-import { mailtoHref, telHref, whatsappHref } from "@/utils/format";
+import { contactChannels, siteConfig } from "@/data";
+
+/**
+ * Coluna lateral de canais alternativos.
+ * Medidas de `claude-design-nova-ui-aydara/Contato.dc.html:68-84`.
+ */
+
+const linkClass =
+  "flex items-center gap-3 text-[15px] font-medium text-ink no-underline transition-colors hover:text-primary-500";
 
 export function ContactChannels() {
-  return (
-    <aside className="flex flex-col gap-8 rounded-card border border-line bg-neutral-25 p-8">
-      <div className="flex flex-col gap-2">
-        <h2 className="TypographyEyebrow">Canal direto</h2>
-        <p className="TypographyBody">{siteConfig.responseTime}</p>
-      </div>
+  const whatsappHref = `https://wa.me/${siteConfig.whatsapp}?text=${encodeURIComponent(
+    siteConfig.whatsappMessage
+  )}`;
 
-      <ul className="flex flex-col gap-4">
-        <li>
-          <a
-            href={whatsappHref()}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="group flex min-h-11 items-center gap-3 text-base font-medium text-ink transition-colors hover:text-ink2"
-          >
-            <Icon name="iconWhatsapp" className="shrink-0" />
-            WhatsApp
-            <Icon
-              name="iconArrowUpRight"
-              className="transition-transform duration-200 group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
-            />
-          </a>
-        </li>
-        <li>
-          <a
-            href={mailtoHref("Contato pelo site da Aydara")}
-            className="flex min-h-11 items-center gap-3 text-base font-medium text-ink transition-colors hover:text-ink2"
-          >
-            <Icon name="iconMail" className="shrink-0" />
-            {siteConfig.email}
-          </a>
-        </li>
-        <li>
-          <a
-            href={telHref()}
-            className="flex min-h-11 items-center gap-3 text-base font-medium text-ink transition-colors hover:text-ink2"
-          >
-            <Icon name="iconPhone" className="shrink-0" />
-            {siteConfig.phone}
-          </a>
-        </li>
-        <li className="flex items-center gap-3 text-base text-ink2">
-          <Icon name="iconPin" className="shrink-0" />
-          {siteConfig.cityFull}
-        </li>
-      </ul>
+  return (
+    <aside className="flex flex-col gap-7">
+      <div className="flex flex-col gap-5 rounded-card bg-surface p-8">
+        <h2 className="font-mono text-[12px] uppercase tracking-[0.08em] text-ink2">
+          {contactChannels.heading}
+        </h2>
+
+        <a href={whatsappHref} target="_blank" rel="noopener" className={linkClass}>
+          <Icon name="iconWhatsapp" size={20} aria-hidden="true" />
+          {contactChannels.whatsapp}
+        </a>
+
+        <a href={`mailto:${siteConfig.email}`} className={linkClass}>
+          <Icon name="iconMail" size={20} aria-hidden="true" />
+          {siteConfig.email}
+        </a>
+
+        <a href={`tel:+${siteConfig.whatsapp}`} className={linkClass}>
+          <Icon name="iconPhone" size={20} aria-hidden="true" />
+          {siteConfig.phone}
+        </a>
+
+        <div className="flex items-center gap-3 text-[15px] text-ink2">
+          <Icon name="iconPin" size={20} aria-hidden="true" />
+          {siteConfig.city}
+        </div>
+      </div>
     </aside>
   );
 }

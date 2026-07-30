@@ -1,93 +1,82 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
-import { Button } from "@/components/ui/Button";
-import { Nav } from "@/components/layout/Nav";
-import { headerCta } from "@/data/nav-config";
-import { uiStrings } from "@/data/ui-strings";
-import { Icon } from "@/scripts/Icon";
+import Image from "next/image";
+import Link from "next/link";
+import type { CtaLink, NavItem } from "@/types";
 
-export function MobileMenu() {
-  const [open, setOpen] = useState(false);
-  const menuRef = useRef<HTMLDivElement>(null);
+/**
+ * Painel de navegacao em tela cheia, abaixo de 999px.
+ * Medidas de `claude-design-nova-ui-aydara/Header.dc.html:40-45`.
+ * Cobertura total (top-0 bottom-0) com bg-white solido e barra superior
+ * com logo e botao de fechar, para nao depender do header transparente.
+ */
 
-  useEffect(() => {
-    document.body.style.overflow = open ? "hidden" : "";
-    return () => {
-      document.body.style.overflow = "";
-    };
-  }, [open]);
+interface MobileMenuProps {
+  items: readonly NavItem[];
+  cta: CtaLink;
+  activeHref: string;
+  onNavigate: () => void;
+  onClose: () => void;
+}
 
-  useEffect(() => {
-    const onKeyDown = (event: KeyboardEvent) => {
-      if (event.key === "Escape") setOpen(false);
-    };
-    document.addEventListener("keydown", onKeyDown);
-    return () => document.removeEventListener("keydown", onKeyDown);
-  }, []);
-
-  useEffect(() => {
-    if (!open) return;
-    const onClickOutside = (e: MouseEvent) => {
-      if (menuRef.current && !menuRef.current.contains(e.target as Node)) {
-        setOpen(false);
-      }
-    };
-    document.addEventListener("mousedown", onClickOutside);
-    return () => document.removeEventListener("mousedown", onClickOutside);
-  }, [open]);
-
+export function MobileMenu({
+  items,
+  cta,
+  activeHref,
+  onNavigate,
+  onClose,
+}: MobileMenuProps) {
   return (
-    <div className="@tablet:hidden">
-      <button
-        type="button"
-        aria-expanded={open}
-        aria-controls="menu-mobile"
-        aria-label={open ? uiStrings.closeMenu : uiStrings.openMenu}
-        onClick={() => setOpen((value) => !value)}
-        className="flex h-11 w-11 items-center justify-center rounded-pill border border-line text-ink transition-colors hover:border-ink"
-      >
-        <Icon name={open ? "iconClose" : "iconMenu"} />
-      </button>
-
-      {open ? (
-        <>
-          <div
-            className="fixed inset-0 z-40 bg-black/40"
-            onClick={() => setOpen(false)}
-            aria-hidden="true"
-          />
-          <div
-            ref={menuRef}
-            id="menu-mobile"
-            className="fixed right-0 top-0 z-50 flex h-screen w-[80vw] flex-col gap-10 overflow-y-auto bg-base px-6 pb-12 pt-6"
+    <div className="fixed inset-0 z-[9999] flex flex-col justify-between bg-white px-[5%] py-4 @tablet:hidden">
+      <div className="flex flex-col gap-2">
+        <div className="flex items-center justify-between">
+          <Link
+            href="/"
+            aria-label="Aydara, início"
+            className="flex items-center"
+            onClick={onNavigate}
           >
-            <div className="flex items-center justify-between">
-              <span className="TypographyEyebrow text-ink/60">Menu</span>
-              <button
-                type="button"
-                aria-label={uiStrings.closeMenu}
-                onClick={() => setOpen(false)}
-                className="flex h-11 w-11 items-center justify-center rounded-pill border border-line text-ink transition-colors hover:border-ink"
-              >
-                <Icon name="iconClose" />
-              </button>
-            </div>
-            <nav aria-label="Navegação principal" className="flex-1">
-              <Nav orientation="vertical" onNavigate={() => setOpen(false)} />
-            </nav>
-            <Button
-              href={headerCta.href}
-              variant="primary"
-              size="lg"
-              className="w-full justify-center"
-              onClick={() => setOpen(false)}
-            >
-              {headerCta.label}
-            </Button>
-          </div>
-        </>
-      ) : null}
+            <Image
+              src="/assets/img/aydara-logo-black.png"
+              alt="Aydara, Design & Tecnologia"
+              width={276}
+              height={64}
+              priority
+              className="h-16 w-auto object-contain"
+            />
+          </Link>
+          <button
+            type="button"
+            aria-label="Fechar menu"
+            onClick={onClose}
+            className="flex h-11 w-11 items-center justify-center rounded-soft border border-line bg-transparent"
+          >
+            <span
+              aria-hidden="true"
+              className="relative block h-0.5 w-5 bg-ink shadow-[0_0_0_#1A1815,0_0_0_#1A1815]"
+            />
+          </button>
+        </div>
+
+        {items.map((item) => (
+          <Link
+            key={item.href}
+            href={item.href}
+            onClick={onNavigate}
+            aria-current={item.href === activeHref ? "page" : undefined}
+            className="border-b border-line py-4 text-[28px] font-semibold tracking-[-0.03em] text-ink no-underline"
+          >
+            {item.label}
+          </Link>
+        ))}
+      </div>
+      <Link
+        href={cta.href}
+        onClick={onNavigate}
+        className="rounded-pill bg-ink px-[22px] py-4 text-center text-[16px] font-semibold text-neutral-50 no-underline"
+      >
+        {cta.label}
+      </Link>
     </div>
   );
 }

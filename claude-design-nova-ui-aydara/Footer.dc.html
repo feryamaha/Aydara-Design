@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Fragment+Mono&display=swap" rel="stylesheet">
+</helmet>
+<footer style="background:#121110;color:#F0EBE4;font-family:Inter,sans-serif">
+  <div style="max-width:1200px;margin:0 auto;padding:80px 5% 40px;display:flex;flex-direction:column;gap:56px">
+    <div style="display:flex;flex-direction:column;gap:40px;justify-content:space-between" class="aydara-footer-top">
+      <div style="display:flex;flex-direction:column;gap:20px;max-width:480px">
+        <img src="assets/aydara-logo-white.png" alt="Aydara" style="height:34px;width:auto" />
+        <p style="font-size:17px;line-height:1.5;letter-spacing:-0.01em;color:#ABA093;margin:0">Protótipo qualquer ferramenta faz. Software que aguenta produção é engenharia.</p>
+      </div>
+
+      <div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:40px" class="aydara-footer-cols">
+        <nav aria-label="Navegação do rodapé">
+          <h2 style="font-family:'Fragment Mono',monospace;font-size:11px;letter-spacing:0.06em;text-transform:uppercase;color:#6E6459;margin:0 0 16px">Navegação</h2>
+          <ul style="list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px">
+            <sc-for list="{{ navItems }}" as="item" hint-placeholder-count="5">
+              <li><a href="{{ item.href }}" style="color:#ABA093;text-decoration:none;font-size:14px;transition:color .2s ease" style-hover="color:#FAF8F5">{{ item.label }}</a></li>
+            </sc-for>
+          </ul>
+        </nav>
+
+        <nav aria-label="Soluções">
+          <h2 style="font-family:'Fragment Mono',monospace;font-size:11px;letter-spacing:0.06em;text-transform:uppercase;color:#6E6459;margin:0 0 16px">Soluções</h2>
+          <ul style="list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px">
+            <sc-for list="{{ solutionItems }}" as="item" hint-placeholder-count="4">
+              <li><a href="{{ item.href }}" style="color:#ABA093;text-decoration:none;font-size:14px;transition:color .2s ease" style-hover="color:#FAF8F5">{{ item.label }}</a></li>
+            </sc-for>
+          </ul>
+        </nav>
+
+        <div>
+          <h2 style="font-family:'Fragment Mono',monospace;font-size:11px;letter-spacing:0.06em;text-transform:uppercase;color:#6E6459;margin:0 0 16px">Contato</h2>
+          <ul style="list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px;font-size:14px">
+            <li><a href="mailto:contato.aydara@gmail.com" style="color:#ABA093;text-decoration:none;transition:color .2s ease" style-hover="color:#FAF8F5">contato.aydara@gmail.com</a></li>
+            <li><a href="tel:+5514996010696" style="color:#ABA093;text-decoration:none;transition:color .2s ease" style-hover="color:#FAF8F5">+55 14 99601-0696</a></li>
+            <li style="color:#6E6459">Marília, SP</li>
+            <li style="display:flex;gap:14px;margin-top:8px">
+              <a href="https://www.linkedin.com/in/feryamaha/" target="_blank" rel="noopener" aria-label="LinkedIn" style="width:36px;height:36px;display:flex;align-items:center;justify-content:center;border:1px solid #3C3830;border-radius:50%;transition:border-color .2s,transform .2s" style-hover="border-color:#2547E0;transform:translateY(-2px)">
+                <img src="assets/icons/icon-linkedin.svg" alt="" style="width:16px;height:16px;filter:invert(1)" />
+              </a>
+              <a href="https://github.com/feryamaha" target="_blank" rel="noopener" aria-label="GitHub" style="width:36px;height:36px;display:flex;align-items:center;justify-content:center;border:1px solid #3C3830;border-radius:50%;transition:border-color .2s,transform .2s" style-hover="border-color:#2547E0;transform:translateY(-2px)">
+                <img src="assets/icons/icon-github.svg" alt="" style="width:16px;height:16px;filter:invert(1)" />
+              </a>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div style="display:flex;flex-direction:column;gap:16px;border-top:1px solid #292520;padding-top:28px" class="aydara-footer-bottom">
+      <ul style="list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px 24px">
+        <li><a href="Legal.dc.html" style="color:#6E6459;text-decoration:none;font-size:13px" style-hover="color:#FAF8F5">Política de privacidade</a></li>
+        <li><a href="Legal.dc.html" style="color:#6E6459;text-decoration:none;font-size:13px" style-hover="color:#FAF8F5">Termos de uso</a></li>
+      </ul>
+      <p style="font-family:'Fragment Mono',monospace;font-size:12px;color:#6E6459;margin:0">© 2026 Aydara. Design &amp; Tecnologia.</p>
+    </div>
+  </div>
+
+  <style>
+    @media (min-width: 999px) {
+      .aydara-footer-top { flex-direction: row !important; align-items: flex-start !important; }
+    }
+    @media (min-width: 640px) {
+      .aydara-footer-bottom { flex-direction: row !important; align-items: center !important; justify-content: space-between !important; }
+    }
+    @media (max-width: 639px) {
+      .aydara-footer-cols { grid-template-columns: 1fr 1fr !important; }
+    }
+  </style>
+</footer>
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+class Component extends DCLogic {
+  renderVals() {
+    return {
+      navItems: [
+        { label: "Início", href: "Home.dc.html" },
+        { label: "Soluções", href: "Solucoes.dc.html" },
+        { label: "Projetos", href: "Projetos.dc.html" },
+        { label: "Sobre", href: "Sobre.dc.html" },
+        { label: "Contato", href: "Contato.dc.html" },
+      ],
+      solutionItems: [
+        { label: "Sites e hotsites de vendas", href: "Solucoes.dc.html" },
+        { label: "Sistemas, dashboards e portais", href: "Solucoes.dc.html" },
+        { label: "Rebrand e modernização", href: "Solucoes.dc.html" },
+        { label: "Automações e IA", href: "Solucoes.dc.html" },
+      ],
+    };
+  }
+}
+</script>
+</body>
+</html>

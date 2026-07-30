@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+@font-face{font-family:'Inter';src:local('Inter');}
+</style>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Fragment+Mono&display=swap" rel="stylesheet">
+<link rel="icon" href="assets/aydara-favicon-black.png" media="(prefers-color-scheme: light)">
+<link rel="icon" href="assets/aydara-favicon-white.png" media="(prefers-color-scheme: dark)">
+</helmet>
+<header style="{{ headerStyle }}">
+  <div style="max-width:1200px;margin:0 auto;padding:0 5%;display:flex;align-items:center;justify-content:space-between;gap:24px;height:{{ headerHeight }}px;transition:height .35s cubic-bezier(0.16,1,0.3,1)">
+    <a href="Home.dc.html" aria-label="Aydara, início" style="display:flex;align-items:center;gap:10px;text-decoration:none">
+      <img src="assets/aydara-logo-black.png" alt="Aydara, Design & Tecnologia" style="height:30px;width:auto;display:block" />
+    </a>
+
+    <nav aria-label="Navegação principal" style="display:flex;align-items:center;gap:36px" class="aydara-nav-desktop">
+      <sc-for list="{{ navItems }}" as="item" hint-placeholder-count="5">
+        <a href="{{ item.href }}" style="{{ item.style }}" style-hover="color:#1A1815">{{ item.label }}</a>
+      </sc-for>
+    </nav>
+
+    <div style="display:flex;align-items:center;gap:16px">
+      <a href="Contato.dc.html" class="aydara-cta-desktop" style="font-family:Inter,sans-serif;font-size:14px;font-weight:600;color:#FAF8F5;background:#1A1815;padding:11px 22px;border-radius:50px;text-decoration:none;white-space:nowrap;transition:background .25s ease" style-hover="background:#2547E0">Diagnosticar meu projeto</a>
+      <button aria-label="{{ menuButtonLabel }}" onClick="{{ toggleMenu }}" style="display:none;width:44px;height:44px;align-items:center;justify-content:center;border:1px solid #E0D9CF;border-radius:12px;background:transparent;cursor:pointer" class="aydara-menu-btn">
+        <span style="{{ burgerLineTop }}"></span>
+      </button>
+    </div>
+  </div>
+
+  <sc-if value="{{ menuOpen }}" hint-placeholder-val="{{ false }}">
+    <div style="position:fixed;inset:0;top:{{ headerHeight }}px;background:#FAF8F5;z-index:60;display:flex;flex-direction:column;padding:32px 5%;gap:8px">
+      <sc-for list="{{ navItems }}" as="item" hint-placeholder-count="5">
+        <a href="{{ item.href }}" onClick="{{ closeMenu }}" style="font-family:Inter,sans-serif;font-size:28px;font-weight:600;letter-spacing:-0.03em;color:#1A1815;text-decoration:none;padding:16px 0;border-bottom:1px solid #E0D9CF">{{ item.label }}</a>
+      </sc-for>
+      <a href="Contato.dc.html" onClick="{{ closeMenu }}" style="margin-top:24px;text-align:center;font-family:Inter,sans-serif;font-size:16px;font-weight:600;color:#FAF8F5;background:#1A1815;padding:16px 22px;border-radius:50px;text-decoration:none">Diagnosticar meu projeto</a>
+    </div>
+  </sc-if>
+
+  <style>
+    @media (max-width: 999px) {
+      .aydara-nav-desktop, .aydara-cta-desktop { display: none !important; }
+      .aydara-menu-btn { display: flex !important; }
+    }
+  </style>
+</header>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;active&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;default&quot;:&quot;Início&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;options&quot;:[&quot;Início&quot;,&quot;Soluções&quot;,&quot;Projetos&quot;,&quot;Sobre&quot;,&quot;Contato&quot;]}}">
+class Component extends DCLogic {
+  state = { scrolled: false, menuOpen: false };
+
+  componentDidMount() {
+    this.onScroll = () => {
+      const scrolled = window.scrollY > 24;
+      if (scrolled !== this.state.scrolled) this.setState({ scrolled });
+    };
+    window.addEventListener("scroll", this.onScroll, { passive: true });
+    this.onScroll();
+  }
+
+  componentWillUnmount() {
+    window.removeEventListener("scroll", this.onScroll);
+  }
+
+  renderVals() {
+    const active = this.props.active || "";
+    const items = [
+      { label: "Início", href: "Home.dc.html" },
+      { label: "Soluções", href: "Solucoes.dc.html" },
+      { label: "Projetos", href: "Projetos.dc.html" },
+      { label: "Sobre", href: "Sobre.dc.html" },
+      { label: "Contato", href: "Contato.dc.html" },
+    ].map((it) => ({
+      ...it,
+      style: `font-family:Inter,sans-serif;font-size:14px;font-weight:500;letter-spacing:-0.01em;text-decoration:none;color:${active === it.label ? "#1A1815" : "#5F5850"};transition:color .2s ease`,
+    }));
+
+    const scrolled = this.state.scrolled;
+    return {
+      navItems: items,
+      menuOpen: this.state.menuOpen,
+      menuButtonLabel: this.state.menuOpen ? "Fechar menu" : "Abrir menu",
+      descriptorDisplay: "block",
+      headerHeight: scrolled ? 64 : 84,
+      headerStyle: `position:sticky;top:0;z-index:70;background:rgba(250,248,245,${scrolled ? 0.92 : 0.85});backdrop-filter:blur(10px);border-bottom:1px solid ${scrolled ? "#E0D9CF" : "rgba(224,217,207,0.6)"};transition:background .3s ease,border-color .3s ease`,
+      burgerLineTop: `display:block;width:20px;height:2px;background:#1A1815;position:relative;transition:background .2s;box-shadow:0 -7px 0 #1A1815,0 7px 0 #1A1815`,
+      toggleMenu: () => this.setState((s) => ({ menuOpen: !s.menuOpen })),
+      closeMenu: () => this.setState({ menuOpen: false }),
+    };
+  }
+}
+</script>
+</body>
+</html>

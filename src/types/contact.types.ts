@@ -1,3 +1,8 @@
+/**
+ * Campos do formulario desenhado em `claude-design-nova-ui-aydara/Contato.dc.html`.
+ * `decisionStage`, `existingBuild` e `source` sairam junto com o formulario antigo;
+ * ver a nota em `src/schemas/contact.schema.ts`.
+ */
 export type ContactFieldName =
   | "name"
   | "email"
@@ -7,9 +12,6 @@ export type ContactFieldName =
   | "message"
   | "operationSize"
   | "deadline"
-  | "decisionStage"
-  | "existingBuild"
-  | "source"
   | "newsletter"
   | "website"
   | "startedAt";
@@ -28,8 +30,5 @@ export interface LongContactPayload extends ShortContactPayload {
   front: string;
   operationSize: string;
   deadline: string;
-  decisionStage: string;
-  existingBuild: string;
-  source?: string;
   newsletter: boolean;
 }

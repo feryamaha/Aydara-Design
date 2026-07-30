@@ -1,16 +1,17 @@
 import type { Metadata } from "next";
-import { LegalPage } from "@/components/PageLegal/LegalSection";
-import { privacyPolicy } from "@/data/legal";
-import { getSeoByPath } from "@/data/seo";
+import { LegalSection } from "@/components/PageLegal/LegalSection";
+import { getSeoByPath, privacyPolicy } from "@/data";
 
 const seo = getSeoByPath("/legal/privacidade");
 
 export const metadata: Metadata = {
-  title: seo?.title ? { absolute: seo.title } : undefined,
+  // `absolute` evita o sufixo duplo: os titulos de `seo.ts` ja terminam em
+  // "| Aydara", e o template do layout raiz acrescentaria outro.
+  title: { absolute: seo?.title ?? "" },
   description: seo?.description,
   alternates: { canonical: "/legal/privacidade" },
 };
 
-export default function PrivacyPage() {
-  return <LegalPage content={privacyPolicy} />;
+export default function PrivacidadePage() {
+  return <LegalSection content={privacyPolicy} currentHref="/legal/privacidade" />;
 }

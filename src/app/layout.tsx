@@ -2,13 +2,17 @@ import type { Metadata } from "next";
 import { Fragment_Mono, Inter } from "next/font/google";
 import { Footer } from "@/components/layout/Footer";
 import { Header } from "@/components/layout/Header";
-import { Preloader } from "@/components/layout/Preloader";
+import { HighlightCursor } from "@/components/layout/HighlightCursor";
+import { MotionProvider } from "@/components/layout/MotionProvider";
 import { SkipLink } from "@/components/layout/SkipLink";
-import { WhatsAppFloat } from "@/components/layout/WhatsAppFloat";
-import { siteConfig } from "@/data/site-config";
-import { getSeoByPath } from "@/data/seo";
-import { uiStrings } from "@/data/ui-strings";
+import { getSeoByPath, siteConfig, uiStrings } from "@/data";
 import "./globals.css";
+
+/**
+ * As duas familias do prototipo: Inter para tudo e Fragment Mono para etiqueta, indice
+ * e metrica. Servidas por `next/font`, sem chamada a fonts.googleapis.com em runtime, o
+ * que mantem a CSP fechada em `self`.
+ */
 
 const inter = Inter({
   subsets: ["latin"],
@@ -34,6 +38,13 @@ export const metadata: Metadata = {
   },
   description: home?.description ?? siteConfig.positioning,
   alternates: { canonical: "/" },
+  // marca nova: losango geometrico. Duas entradas, uma por esquema de cor do sistema.
+  icons: {
+    icon: [
+      { url: "/icon.png", media: "(prefers-color-scheme: light)" },
+      { url: "/icon-dark.png", media: "(prefers-color-scheme: dark)" },
+    ],
+  },
   openGraph: {
     type: "website",
     locale: "pt_BR",
@@ -50,7 +61,7 @@ export const metadata: Metadata = {
   robots: { index: true, follow: true },
 };
 
-export default async function RootLayout({
+export default function RootLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
   const organizationJsonLd = {
@@ -73,12 +84,18 @@ export default async function RootLayout({
   return (
     <html lang="pt-BR" className={`${inter.variable} ${fragmentMono.variable}`}>
       <body>
-        <Preloader />
-        <SkipLink />
-        <Header />
-        <main id={uiStrings.mainLandmark}>{children}</main>
-        <Footer />
-        <WhatsAppFloat />
+        <MotionProvider>
+          <SkipLink />
+          <HighlightCursor />
+          <Header />
+          <main id={uiStrings.mainLandmark}>{children}</main>
+          <Footer />
+        </MotionProvider>
+        {/*
+          JSON-LD como filho de texto, e nao por `dangerouslySetInnerHTML`: a regra R1 de
+          `aydara-security-rules.md` classifica aquele atributo como ERROR, e aqui ele nao
+          e necessario. O objeto e estatico e montado no servidor.
+        */}
         <script type="application/ld+json">{JSON.stringify(organizationJsonLd)}</script>
       </body>
     </html>

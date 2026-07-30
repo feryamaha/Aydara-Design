@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Fragment+Mono&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#FAF8F5;font-family:Inter,sans-serif}a{color:#2547E0}a:hover{color:#1D39C4}::selection{background:#1A1815;color:#FAF8F5}
+.aydara-field{width:100%;font-family:Inter,sans-serif;font-size:15px;color:#1A1815;background:#FDFCFA;border:1px solid #E0D9CF;border-radius:12px;padding:14px 16px;box-sizing:border-box;transition:border-color .2s ease}
+.aydara-field:focus{outline:none;border-color:#1A1815}
+</style>
+</helmet>
+
+<dc-import name="Header" active="Contato" hint-size="100%,84px"></dc-import>
+
+<main>
+  <section style="padding:100px 5% 56px;max-width:1200px;margin:0 auto">
+    <p style="font-family:'Fragment Mono',monospace;font-size:12px;letter-spacing:0.1em;text-transform:uppercase;color:#5F5850;margin:0 0 20px">Vamos conversar</p>
+    <h1 style="font-size:clamp(2.2rem,5vw,3.6rem);font-weight:700;letter-spacing:-0.03em;line-height:1.05;color:#1A1815;margin:0 0 20px;max-width:760px">Não precisa ter tudo pronto</h1>
+    <p style="font-size:18px;line-height:1.5;color:#5F5850;margin:0;max-width:60ch">Conta o que está travando e a gente destrava junto. Resposta em até um dia útil.</p>
+  </section>
+
+  <section style="padding:0 5% 120px;max-width:1200px;margin:0 auto;display:grid;gap:56px" class="aydara-contact-grid">
+    <sc-if value="{{ !sent }}" hint-placeholder-val="{{ true }}">
+      <form onSubmit="{{ submit }}" style="display:flex;flex-direction:column;gap:20px">
+        <div style="display:grid;gap:20px" class="aydara-form-row">
+          <input class="aydara-field" placeholder="Nome" required="{{ true }}" />
+          <input class="aydara-field" type="email" placeholder="E-mail" required="{{ true }}" />
+        </div>
+        <div style="display:grid;gap:20px" class="aydara-form-row">
+          <input class="aydara-field" placeholder="Empresa" required="{{ true }}" />
+          <input class="aydara-field" placeholder="Telefone ou WhatsApp" />
+        </div>
+        <select class="aydara-field">
+          <option>Qual frente te interessa?</option>
+          <option>Sites e hotsites de vendas</option>
+          <option>Sistemas, dashboards e portais</option>
+          <option>Rebrand e modernização de software</option>
+          <option>Automações inteligentes e integrações de IA</option>
+          <option>Ainda não sei</option>
+        </select>
+        <textarea class="aydara-field" rows="4" placeholder="Conta o que está travando. Descreve como você contaria para um colega — não precisa de termo técnico."></textarea>
+        <div style="display:grid;gap:20px" class="aydara-form-row">
+          <select class="aydara-field"><option>Tamanho da operação</option><option>Até 10 pessoas</option><option>De 11 a 50 pessoas</option><option>De 51 a 200 pessoas</option><option>Mais de 200 pessoas</option></select>
+          <select class="aydara-field"><option>Prazo pretendido</option><option>Preciso começar agora</option><option>Nos próximos três meses</option><option>Ainda neste semestre</option><option>Sem data definida</option></select>
+        </div>
+        <label style="display:flex;align-items:center;gap:10px;font-size:14px;color:#5F5850">
+          <input type="checkbox" style="width:18px;height:18px" />
+          Quero receber conteúdo técnico da Aydara por e-mail, de vez em quando.
+        </label>
+        <button type="submit" onMouseMove="{{ magnetMove }}" onMouseLeave="{{ magnetLeave }}" style="align-self:flex-start;display:inline-flex;align-items:center;gap:8px;background:#1A1815;color:#FAF8F5;font-size:15px;font-weight:600;padding:16px 28px;border-radius:50px;border:none;cursor:pointer;margin-top:8px" style-hover="background:#2547E0">Enviar</button>
+      </form>
+    </sc-if>
+
+    <sc-if value="{{ sent }}" hint-placeholder-val="{{ false }}">
+      <div style="background:#EFF8F2;border:1px solid #B9DEC8;border-radius:14px;padding:40px;display:flex;flex-direction:column;gap:12px">
+        <h2 style="font-size:22px;font-weight:600;color:#0E4429;margin:0">Recebido.</h2>
+        <p style="font-size:16px;line-height:1.5;color:#1B7A4B;margin:0">A gente responde em até um dia útil, no e-mail que você informou. Se for urgente, chama no WhatsApp.</p>
+      </div>
+    </sc-if>
+
+    <aside style="display:flex;flex-direction:column;gap:28px">
+      <div style="background:#F0EBE4;border-radius:14px;padding:32px;display:flex;flex-direction:column;gap:20px">
+        <h2 style="font-family:'Fragment Mono',monospace;font-size:12px;letter-spacing:0.08em;text-transform:uppercase;color:#5F5850;margin:0">Outro canal</h2>
+        <a href="https://wa.me/5514996010696?text=Oi!%20Vim%20pelo%20site%20da%20Aydara%20e%20queria%20conversar%20sobre%20um%20projeto." target="_blank" rel="noopener" style="display:flex;align-items:center;gap:12px;text-decoration:none;color:#1A1815;font-size:15px;font-weight:500">
+          <img src="assets/icons/icon-whatsapp.svg" alt="" style="width:20px;height:20px" /> WhatsApp
+        </a>
+        <a href="mailto:contato.aydara@gmail.com" style="display:flex;align-items:center;gap:12px;text-decoration:none;color:#1A1815;font-size:15px;font-weight:500">
+          <img src="assets/icons/icon-mail.svg" alt="" style="width:20px;height:20px" /> contato.aydara@gmail.com
+        </a>
+        <a href="tel:+5514996010696" style="display:flex;align-items:center;gap:12px;text-decoration:none;color:#1A1815;font-size:15px;font-weight:500">
+          <img src="assets/icons/icon-phone.svg" alt="" style="width:20px;height:20px" /> +55 14 99601-0696
+        </a>
+        <div style="display:flex;align-items:center;gap:12px;color:#5F5850;font-size:15px">
+          <img src="assets/icons/icon-pin.svg" alt="" style="width:20px;height:20px" /> Marília, SP
+        </div>
+      </div>
+    </aside>
+  </section>
+</main>
+
+<style>@media(min-width:768px){.aydara-form-row{grid-template-columns:1fr 1fr !important;}}@media(min-width:999px){.aydara-contact-grid{grid-template-columns:1.5fr 1fr !important;}}</style>
+
+<dc-import name="Footer" hint-size="100%,400px"></dc-import>
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+class Component extends DCLogic {
+  state = { sent: false };
+  magnetMove(e) {
+    const r = e.currentTarget.getBoundingClientRect();
+    const x = (e.clientX - r.left - r.width / 2) * 0.25;
+    const y = (e.clientY - r.top - r.height / 2) * 0.35;
+    e.currentTarget.style.transform = `translate(${x}px,${y}px)`;
+  }
+  magnetLeave(e) { e.currentTarget.style.transform = "translate(0,0)"; }
+  renderVals() {
+    return {
+      sent: this.state.sent,
+      submit: (e) => { e.preventDefault(); this.setState({ sent: true }); },
+      magnetMove: (e) => this.magnetMove(e),
+      magnetLeave: (e) => this.magnetLeave(e),
+    };
+  }
+}
+</script>
+</body>
+</html>

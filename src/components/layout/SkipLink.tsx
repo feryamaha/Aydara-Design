@@ -1,11 +1,15 @@
-import { uiStrings } from "@/data/ui-strings";
+import { uiStrings } from "@/data";
 
-/** Primeiro elemento focável da página. WCAG 2.1 AA. */
+/**
+ * Atalho para o conteudo principal, visivel apenas ao receber foco.
+ * Requisito de WCAG 2.1 AA do perfil do repo.
+ */
+
 export function SkipLink() {
   return (
     <a
       href={`#${uiStrings.mainLandmark}`}
-      className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-pill focus:bg-ink focus:px-6 focus:py-3 focus:text-sm focus:font-medium focus:text-neutral-50"
+      className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-soft focus:bg-ink focus:px-4 focus:py-3 focus:text-[14px] focus:font-semibold focus:text-neutral-50"
     >
       {uiStrings.skipToContent}
     </a>

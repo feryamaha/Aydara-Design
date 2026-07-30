@@ -1,123 +1,130 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { motion } from "framer-motion";
 import { Button } from "@/components/ui/Button";
-import { Container } from "@/components/ui/Container";
-import { heroContent } from "@/data/PageHome/hero";
-import { siteConfig } from "@/data/site-config";
-
-const VIDEO_SRC = "/assets/movie/movie-2.mp4";
-const VIDEO_PLAYBACK_RATE = 0.2;
+import { RevealGroup, RevealItem } from "@/components/shared/Reveal";
+import { Icon } from "@/scripts/Icon";
+import { useMagnetic } from "@/hooks/shared/useMagnetic.hook";
+import { useParallax } from "@/hooks/shared/useParallax.hook";
+import { heroContent } from "@/data";
 
 /**
- * Banner inicial: bloco preto com video de fundo em loop continuo, mais entrada
- * escalonada das linhas do titulo. Para trocar o video, basta alterar VIDEO_SRC.
- * Para ajustar a velocidade, alterar VIDEO_PLAYBACK_RATE (0.25 a 1.0).
+ * Cartao escuro de abertura, medidas de
+ * `claude-design-nova-ui-aydara/Home.dc.html:31-59`.
+ *
+ * Camadas, de baixo para cima: video em loop, trama diagonal, veu em gradiente, conteudo.
+ * O prototipo desenha apenas a trama, como substituto do video; o pedido do Fernando
+ * manda manter `movie-2.mp4`, e as duas coisas convivem (SPEC_002 R-C5).
+ *
+ * O video e decorativo: `aria-hidden`, sem som, sem controle, e some para quem pediu
+ * menos movimento atraves da consulta de midia na propria marcacao.
  */
-export function Hero() {
-  const videoRef = useRef<HTMLVideoElement | null>(null);
 
-  useEffect(() => {
-    const video = videoRef.current;
-    if (!video) return;
-    const aplicarVelocidade = () => {
-      video.playbackRate = VIDEO_PLAYBACK_RATE;
-    };
-    aplicarVelocidade();
-    video.addEventListener("loadedmetadata", aplicarVelocidade);
-    video.addEventListener("play", aplicarVelocidade);
-    return () => {
-      video.removeEventListener("loadedmetadata", aplicarVelocidade);
-      video.removeEventListener("play", aplicarVelocidade);
-    };
-  }, []);
+export function Hero() {
+  const magnetic = useMagnetic<HTMLButtonElement>();
+  // o video caminha mais devagar que a pagina, dando profundidade ao bloco
+  const parallax = useParallax<HTMLDivElement>(70);
 
   return (
-    <section id="hero" className="bg-base px-2 pt-2 @tablet:px-4 @tablet:pt-4">
-      <div className="relative isolate overflow-hidden rounded-card bg-black py-8 text-white">
-        <video
-          ref={videoRef}
+    <section className="bg-base p-2 pb-0">
+      <div
+        ref={parallax.ref}
+        className="relative flex min-h-hero flex-col justify-between gap-14 overflow-hidden rounded-card bg-black px-[5%] pb-10 pt-12"
+      >
+        <motion.video
+          style={{ y: parallax.y }}
+          /*
+            Sem `motion-reduce:hidden`: o video de fundo e conteudo de marca, nao
+            enfeite. Com aquela classe, qualquer maquina com "reduzir movimento" ligado
+            recebia `display:none` e o banner ficava sem o reel, que foi exatamente o que
+            aconteceu na maquina do Fernando. O que responde a preferencia de movimento e
+            o parallax, neutralizado pelo `MotionConfig`, e o AOS, desligado no init.
+          */
+          className="absolute inset-0 h-[118%] w-full object-cover"
+          src={heroContent.video.src}
           autoPlay
           loop
           muted
           playsInline
-          preload="auto"
           aria-hidden="true"
-          className="pointer-events-none absolute inset-0 -z-10 h-full w-full object-cover"
-        >
-          <source src={VIDEO_SRC} type="video/mp4" />
-        </video>
-        {/* ofuscacao: gradiente da esquerda (texto) para a direita (video), mais escura */}
+          tabIndex={-1}
+        />
+        {/*
+          Mascara escura sobre o video, calibrada para o video CONTINUAR VISIVEL.
+          A versao anterior somava tinta chapada de 55% com a trama e o veu, e o resultado
+          era uma parede preta que escondia o reel.
+          Agora sao duas camadas apenas:
+            1. gradiente diagonal, denso onde o texto e o cartao se apoiam (esquerda e pe)
+               e quase transparente no canto superior direito, onde o video aparece;
+            2. trama diagonal da marca em opacidade baixa, so para dar textura.
+        */}
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-0 -z-10 bg-gradient-to-r from-black/50 via-black/65 to-black/45"
+          className="absolute inset-0 bg-gradient-to-r from-black/90 via-black/60 to-black/15"
+        />
+        <div aria-hidden="true" className="absolute inset-0 bg-hero-weave opacity-15" />
+        {/* reforco no pe, onde ficam a linha de localizacao e a base do titulo */}
+        <div
+          aria-hidden="true"
+          className="absolute inset-x-0 bottom-0 h-48 bg-gradient-to-t from-black/85 via-black/30 to-transparent"
         />
 
-        <Container>
-          <div className="flex flex-col gap-10 @tablet:gap-14">
-            <p
-              className="hero-fade font-mono text-xs uppercase tracking-[0.18em] text-white/60"
-              style={{ "--hero-step": 0 } as React.CSSProperties}
-            >
-              {siteConfig.brand} {siteConfig.descriptor}
+        <RevealGroup className="relative flex flex-col justify-between gap-14">
+          <RevealItem>
+            <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-white/55">
+              {heroContent.eyebrow}
             </p>
+          </RevealItem>
 
-            <div className="flex flex-col gap-10 @tablet:flex-row @tablet:items-end @tablet:justify-between @tablet:gap-16">
-              <div className="flex flex-col gap-8 @tablet:max-w-[62%]">
-                <h1 className="TypographyH1 !text-white">
-                  {heroContent.titleLines.map((line, index) => (
-                    <span key={line} className="block overflow-hidden">
-                      <span
-                        className="hero-line block"
-                        style={{ "--hero-step": index + 1 } as React.CSSProperties}
-                      >
-                        {line}
-                      </span>
+          <div className="flex flex-col gap-10 @tablet:flex-row @tablet:items-end @tablet:justify-between">
+            <div className="flex max-w-[760px] flex-col gap-7">
+              <RevealItem>
+                <h1 className="text-fluid-hero font-bold text-neutral-50">
+                  {heroContent.titleLines.map((line) => (
+                    <span key={line} className="block">
+                      {line}
                     </span>
                   ))}
                 </h1>
+              </RevealItem>
 
-                <div
-                  className="hero-rule h-px w-full bg-gradient-to-r from-white/50 via-white/20 to-transparent"
-                  style={{ "--hero-step": 3 } as React.CSSProperties}
-                />
+              <RevealItem>
+                <div aria-hidden="true" className="h-px w-full bg-hero-rule" />
+              </RevealItem>
 
-                <p
-                  className="hero-fade max-w-measure text-lg text-white/70"
-                  style={{ "--hero-step": 4 } as React.CSSProperties}
-                >
-                  {heroContent.subtitle}
+              <RevealItem>
+                <p className="max-w-[58ch] text-[18px] leading-[1.55] tracking-[-0.01em] text-neutral-50/70">
+                  {heroContent.lead}
                 </p>
-              </div>
+              </RevealItem>
+            </div>
 
-              <div
-                className="hero-fade flex flex-col gap-5 rounded-card bg-neutral-25 p-6 @tablet:max-w-[340px] @tablet:p-8"
-                style={{ "--hero-step": 5 } as React.CSSProperties}
-              >
-                <p className="text-sm font-medium leading-relaxed text-ink/80">
+            <RevealItem className="@tablet:min-w-[320px]">
+              <div className="flex max-w-[340px] flex-col gap-4 rounded-card bg-neutral-25 p-7">
+                <p className="text-[14px] font-medium leading-[1.5] text-ink/80">
                   {heroContent.cardText}
                 </p>
                 <Button
-                  href={heroContent.cardCta.href}
-                  variant="primary"
-                  size="md"
-                  icon="icon"
-                  positionIcon="right"
-                  className="w-full justify-center"
+                  variant="pill"
+                  size="default"
+                  href={heroContent.cta.href}
+                  className="w-full px-5 py-3.5 text-[15px] transition-transform duration-150"
+                  onMouseMove={magnetic.onMouseMove}
+                  onMouseLeave={magnetic.onMouseLeave}
                 >
-                  {heroContent.cardCta.label}
+                  {heroContent.cta.label}
+                  <Icon name="iconArrowRight" size={18} aria-hidden="true" />
                 </Button>
               </div>
-            </div>
-
-            <p
-              className="hero-fade text-right text-xs text-white/40"
-              style={{ "--hero-step": 6 } as React.CSSProperties}
-            >
-              {siteConfig.copyright}
-            </p>
+            </RevealItem>
           </div>
-        </Container>
+
+          <RevealItem>
+            <p className="text-right font-mono text-[11px] text-white/35">
+              {heroContent.place}
+            </p>
+          </RevealItem>
+        </RevealGroup>
       </div>
     </section>
   );

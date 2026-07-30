@@ -1,12 +1,8 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ProjectDetail } from "@/components/PageProjetos/ProjectDetail";
-import { Container } from "@/components/ui/Container";
-import { projects } from "@/data/projects";
-import { uiStrings } from "@/data/ui-strings";
+import { getProjectBySlug, projects, siteConfig } from "@/data";
 import { resolveProjectDisclosure } from "@/lib/project-disclosure";
-import { Icon } from "@/scripts/Icon";
 
 interface PageProps {
   params: Promise<{ slug: string }>;
@@ -18,48 +14,24 @@ export function generateStaticParams() {
 
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
   const { slug } = await params;
-  const project = projects.find((item) => item.slug === slug);
+  const project = getProjectBySlug(slug);
   if (!project) return {};
 
-  const safe = resolveProjectDisclosure(project);
-  const description = `${safe.deliveryType}, ${safe.sector}, ${safe.year}. ${safe.challenge}`;
-
   return {
-    title: safe.title,
-    description: description.slice(0, 158),
-    alternates: { canonical: `/projetos/${safe.slug}` },
-    openGraph: { title: safe.title, description: description.slice(0, 158) },
+    title: { absolute: `${project.title} | ${siteConfig.brand}` },
+    description: project.challenge,
+    alternates: { canonical: `/projetos/${slug}` },
   };
 }
 
-export default async function ProjectPage({ params }: PageProps) {
+export default async function ProjetoPage({ params }: PageProps) {
   const { slug } = await params;
-  const project = projects.find((item) => item.slug === slug);
+  const project = getProjectBySlug(slug);
 
-  if (!project) {
-    notFound();
-  }
+  if (!project) notFound();
 
-  // A UI só recebe a projeção segura. Ver src/lib/project-disclosure.ts.
-  const safe = resolveProjectDisclosure(project);
+  // trava de sigilo: a UI so recebe a projecao segura
+  const safeProject = resolveProjectDisclosure(project);
 
-  return (
-    <>
-      <div className="bg-base pt-10">
-        <Container>
-          <Link
-            href="/projetos"
-            className="group inline-flex items-center gap-2 text-sm font-medium text-ink2 transition-colors hover:text-ink2"
-          >
-            <Icon
-              name="iconChevronLeft"
-              className="transition-transform duration-200 group-hover:-translate-x-1"
-            />
-            {uiStrings.back}
-          </Link>
-        </Container>
-      </div>
-      <ProjectDetail project={safe} />
-    </>
-  );
+  return <ProjectDetail project={safeProject} />;
 }

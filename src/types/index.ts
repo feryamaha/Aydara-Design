@@ -1,6 +1,8 @@
 export type {
   Disclosure,
   Project,
+  ProjectCategory,
+  ProjectCategoryMeta,
   ProjectMedia,
   SafeProject,
   ServiceFront,
@@ -15,14 +17,19 @@ export type {
 } from "./service.types";
 
 export type {
+  AboutSection,
   CtaLink,
   EngagementModel,
   FaqItem,
+  HeroContent,
   LegalPageContent,
   LegalSectionContent,
+  MethodItem,
   NamedItem,
   NavItem,
   NumberedCard,
+  PracticeCard,
+  ProblemContent,
   SectionHeading,
   SelectOption,
   SeoRoute,

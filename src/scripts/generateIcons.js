@@ -1,17 +1,51 @@
-import fs from "fs";
-import path from "path";
-import { fileURLToPath } from "url";
+const fs = require("fs");
+const path = require("path");
 
-const __filename = fileURLToPath(import.meta.url);
-const __dirname = path.dirname(__filename);
-const iconsDir = path.join(__dirname, "../../public/assets/icons");
-const outputFile = path.join(__dirname, "IconsList.tsx");
+// Para executar (CJS): node ./src/scripts/generateIcons.js
+const iconsDir = path.join(process.cwd(), "public", "assets", "icons");
+// Precisa ser "scripts" (plural): src/scripts/Icon.tsx importa de "./IconsList".
+const outputFile = path.join(process.cwd(), "src", "scripts", "IconsList.tsx");
 const outputDir = path.dirname(outputFile);
 
 const toCamelCase = (str) =>
   str.replace(/[-_](.)/g, (_, c) => c.toUpperCase());
 
-const svgOriginalColors = [];
+const svgOriginalColors = [
+  "icon-favicon-dental.svg",
+  "icon-avatar.svg",
+  "icon-point-border-text.svg",
+  "icon-obrigatorio.svg",
+  "icon-alert-info.svg",
+  "icon-alert-warning.svg",
+  "icon-alert-success.svg",
+  "icon-alert-danger.svg",
+  "icon-novo-atendimento-protocolo.svg",
+  "icon-info-circle-tooltip.svg",
+  "icon-arrow-tooltip.svg",
+  "icon-star-disabled.svg",
+  "icon-star-fill-red.svg",
+  "icon-star-rating-avaliation-fill-red.svg",
+  "icon-svg-file-manual-intrucoes.svg",
+  /* "icon-left-arrow-swiper.svg",
+  "icon-right-arrow-swiper.svg" */
+  "icon-pronto-check-green.svg",
+  "icon-warning-fill-red.svg",
+  "icon-flecha2-direita.svg",
+  "icon-flecha2-esquerda.svg",
+  "icon-check-fill.svg",
+  "icon-check-error-fill.svg",
+  "icon-mask-card-dental-uni-false.svg",
+  "icon-mask-card-dental-uni.svg",
+  "icon-logo-dental-uni-default.svg",
+  "icon-logo-dental-uni-white.svg",
+  "icon-blocked-card-white.svg",
+  "icon-sucess.svg",
+  "icon-user.svg",
+  "icon-cartao-bloqueado.svg",
+  "icon-sidebar-steps-check.svg",
+  "icon-pix.svg"
+
+];
 
 // ✅ NOVA FUNÇÃO: Converter atributos HTML → React (camelCase)
 function convertSVGAttributes(svg) {
@@ -154,4 +188,5 @@ const generateIconsFile = () => {
 };
 
 generateIconsFile();
+
 

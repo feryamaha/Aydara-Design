@@ -32,24 +32,17 @@ export function resolveProjectDisclosure(project: Project): SafeProject {
     slug: project.slug,
     title: project.title,
     disclosure: project.disclosure,
-    sector: project.sector,
+    category: project.category,
     year: project.year,
     front: project.front,
     deliveryType: project.deliveryType,
     challenge: project.challenge,
     solution: project.solution,
     delivery: project.delivery,
-    stack: project.stack,
+    capabilities: project.capabilities,
     media,
     redacted: !disclosable && (removedFields > 0 || removedMedia > 0),
   };
-
-  if (project.scale !== undefined) {
-    safe.scale = project.scale;
-  }
-  if (project.whyItMatters !== undefined) {
-    safe.whyItMatters = project.whyItMatters;
-  }
 
   return safe;
 }

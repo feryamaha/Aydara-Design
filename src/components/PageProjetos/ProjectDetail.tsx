@@ -1,107 +1,107 @@
-import { Badge } from "@/components/ui/Badge";
-import { Container } from "@/components/ui/Container";
+import Link from "next/link";
+import { CheckList } from "@/components/shared/CheckList";
+import { TagList } from "@/components/shared/TagList";
+import { RevealGroup, RevealItem, RevealLines } from "@/components/shared/Reveal";
+import { ProjectVisual } from "./ProjectVisual";
+import { Icon } from "@/scripts/Icon";
+import { projectCategoryLabel, projectDetailLabels } from "@/data";
 import type { SafeProject } from "@/types";
 
+/**
+ * Detalhe de projeto, agnostico de setor e de stack.
+ *
+ * O antigo bloco "Stack" listava tecnologia item a item e foi substituido por
+ * "Competencias aplicadas", que diz o que a Aydara sabe fazer sem prender o estudio a uma
+ * linguagem. Quem escolhe a tecnologia e o cliente.
+ *
+ * Recebe `SafeProject`, produzido por `resolveProjectDisclosure`. Nenhum campo de marca
+ * de cliente existe neste tipo, por construcao (AGENTS.md invariante 12).
+ */
+
 interface ProjectDetailProps {
-  /** Só aceita a projeção segura de `resolveProjectDisclosure`. */
   project: SafeProject;
 }
 
-const disclosureLabel: Record<SafeProject["disclosure"], string> = {
-  public: "Divulgação autorizada",
-  anonymized: "Projeto anonimizado",
-  own_product: "Produto próprio",
-};
-
 export function ProjectDetail({ project }: ProjectDetailProps) {
+  const meta = [
+    projectCategoryLabel[project.category],
+    project.deliveryType,
+    String(project.year),
+  ];
+
   return (
-    <>
-      <section className="bg-base pt-16 @tablet:pt-24">
-        <Container>
-          <div className="flex flex-col gap-8">
-            <div className="flex flex-wrap items-center gap-3">
-              <Badge variant="light">{disclosureLabel[project.disclosure]}</Badge>
-              <Badge variant="default">{project.deliveryType}</Badge>
-              <span className="TypographyMono">/ {project.year}</span>
-            </div>
+    <article className="mx-auto max-w-[1000px] px-[5%] pb-[120px] pt-[100px]">
+      <Link
+        href="/projetos"
+        className="group mb-10 inline-flex items-center gap-2 text-[14px] font-medium text-ink2 no-underline transition-colors hover:text-ink"
+      >
+        <Icon
+          name="iconChevronLeft"
+          size={16}
+          aria-hidden="true"
+          className="transition-transform duration-200 group-hover:-translate-x-1"
+        />
+        {projectDetailLabels.back}
+      </Link>
 
-            <h1 className="TypographyH1 max-w-prose">{project.title}</h1>
+      <RevealGroup className="mb-5 flex flex-wrap gap-2.5" stagger={0.05}>
+        {meta.map((item) => (
+          <RevealItem key={item}>
+            <span className="rounded-chip border border-line px-3 py-[5px] text-[13px] text-ink2">
+              {item}
+            </span>
+          </RevealItem>
+        ))}
+      </RevealGroup>
 
-            <dl className="grid gap-gutter border-t border-line pt-8 @mobile:grid-cols-2 @tablet:grid-cols-4">
-              <div className="flex flex-col gap-1">
-                <dt className="TypographyEyebrow">Setor</dt>
-                <dd className="TypographyBodyStrong">{project.sector}</dd>
-              </div>
-              {project.scale ? (
-                <div className="flex flex-col gap-1">
-                  <dt className="TypographyEyebrow">Porte</dt>
-                  <dd className="TypographyBodyStrong">{project.scale}</dd>
-                </div>
-              ) : null}
-              <div className="flex flex-col gap-1">
-                <dt className="TypographyEyebrow">Entrega</dt>
-                <dd className="TypographyBodyStrong">{project.deliveryType}</dd>
-              </div>
-              <div className="flex flex-col gap-1">
-                <dt className="TypographyEyebrow">Ano</dt>
-                <dd className="TypographyBodyStrong">{project.year}</dd>
-              </div>
-            </dl>
+      <RevealLines
+        as="h1"
+        lines={[project.title]}
+        className="mb-10 max-w-[20ch] text-[clamp(2.2rem,5vw,3.6rem)] font-semibold leading-[1.05] tracking-[-0.04em] text-ink"
+      />
+
+      <RevealGroup preset="scale" className="mb-14">
+        <RevealItem preset="scale">
+          <div className="aspect-[16/9] w-full overflow-hidden rounded-[18px] border border-line">
+            <ProjectVisual
+              slug={project.slug}
+              category={project.category}
+              className="h-full w-full"
+            />
           </div>
-        </Container>
-      </section>
+        </RevealItem>
+      </RevealGroup>
 
-      <section className="bg-base py-section-sm @tablet:py-section">
-        <Container>
-          <div className="grid gap-12 @tablet:grid-cols-12 @tablet:gap-6">
-            <div className="flex flex-col gap-12 @tablet:col-span-7">
-              <div className="flex flex-col gap-4">
-                <h2 className="TypographyEyebrow">Desafio</h2>
-                <p className="TypographyBody max-w-prose">{project.challenge}</p>
-              </div>
+      <RevealGroup preset="blur" className="mb-14 grid gap-10 md:grid-cols-2">
+        <RevealItem preset="blur">
+          <h2 className="mb-3 font-mono text-[12px] uppercase tracking-[0.08em] text-ink2">
+            {projectDetailLabels.challenge}
+          </h2>
+          <p className="text-[16px] leading-[1.65] text-ink">{project.challenge}</p>
+        </RevealItem>
+        <RevealItem preset="blur">
+          <h2 className="mb-3 font-mono text-[12px] uppercase tracking-[0.08em] text-ink2">
+            {projectDetailLabels.solution}
+          </h2>
+          <p className="text-[16px] leading-[1.65] text-ink">{project.solution}</p>
+        </RevealItem>
+      </RevealGroup>
 
-              <div className="flex flex-col gap-4">
-                <h2 className="TypographyEyebrow">Solução</h2>
-                <p className="TypographyBody max-w-prose">{project.solution}</p>
-              </div>
+      <RevealGroup>
+        <RevealItem>
+          <h2 className="mb-5 font-mono text-[12px] uppercase tracking-[0.08em] text-ink2">
+            {projectDetailLabels.delivery}
+          </h2>
+          <CheckList items={project.delivery} className="mb-14" />
+        </RevealItem>
 
-              {project.whyItMatters ? (
-                <div className="flex flex-col gap-4 rounded-card bg-surface p-8">
-                  <h2 className="TypographyEyebrow">Por que este projeto importa</h2>
-                  <p className="TypographyBody max-w-prose">{project.whyItMatters}</p>
-                </div>
-              ) : null}
-            </div>
-
-            <div className="flex flex-col gap-10 @tablet:col-span-5">
-              <div className="flex flex-col gap-4">
-                <h2 className="TypographyEyebrow">Entrega</h2>
-                <ul className="flex flex-col">
-                  {project.delivery.map((item) => (
-                    <li
-                      key={item}
-                      className="border-b border-line py-3 text-sm text-ink2"
-                    >
-                      {item}
-                    </li>
-                  ))}
-                </ul>
-              </div>
-
-              <div className="flex flex-col gap-4">
-                <h2 className="TypographyEyebrow">Stack</h2>
-                <ul className="flex flex-wrap gap-2">
-                  {project.stack.map((tech) => (
-                    <li key={tech}>
-                      <Badge variant="default">{tech}</Badge>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            </div>
-          </div>
-        </Container>
-      </section>
-    </>
+        <RevealItem>
+          <h2 className="mb-4 font-mono text-[12px] uppercase tracking-[0.08em] text-ink2">
+            {projectDetailLabels.capabilities}
+          </h2>
+          <TagList items={project.capabilities} />
+        </RevealItem>
+      </RevealGroup>
+    </article>
   );
 }

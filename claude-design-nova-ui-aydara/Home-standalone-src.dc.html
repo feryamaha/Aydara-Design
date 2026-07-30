@@ -1,0 +1,543 @@
+<![CDATA[<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<template id="__bundler_thumbnail" data-bg-color="#121110">
+  <svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg">
+    <path transform="translate(32,32) rotate(45) translate(-17,-17)" d="M0 0h34v34H0z" fill="#FAF8F5"/>
+    <circle cx="32" cy="8" r="9.5" fill="#121110"/>
+  </svg>
+</template>
+<helmet>
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Fragment+Mono&display=swap" rel="stylesheet">
+<link rel="icon" href="assets/aydara-favicon-black.png" media="(prefers-color-scheme: light)">
+<link rel="icon" href="assets/aydara-favicon-white.png" media="(prefers-color-scheme: dark)">
+<style>
+  body{margin:0;background:#FAF8F5;font-family:Inter,sans-serif;-webkit-font-smoothing:antialiased}
+  ::selection{background:#1A1815;color:#FAF8F5}
+  a{color:#2547E0}
+  a:hover{color:#1D39C4}
+  @keyframes aydaraMarquee{ from{transform:translateX(0)} to{transform:translateX(-50%)} }
+  @keyframes aydaraSpin{ from{transform:rotate(0deg)} to{transform:rotate(360deg)} }
+  @media (prefers-reduced-motion: reduce){ *{animation-duration:.01ms !important;transition-duration:.01ms !important} }
+  @media (max-width: 999px) {
+    .aydara-nav-desktop, .aydara-cta-desktop { display: none !important; }
+    .aydara-menu-btn { display: flex !important; }
+  }
+  @media (min-width: 999px) {
+    .aydara-footer-top { flex-direction: row !important; align-items: flex-start !important; }
+  }
+  @media (min-width: 640px) {
+    .aydara-footer-bottom { flex-direction: row !important; align-items: center !important; justify-content: space-between !important; }
+  }
+  @media (max-width: 639px) {
+    .aydara-footer-cols { grid-template-columns: 1fr 1fr !important; }
+  }
+</style>
+</helmet>
+
+<div style="position:fixed;top:0;left:0;width:10px;height:10px;border-radius:50%;background:#2547E0;pointer-events:none;z-index:9999;transform:translate(-50%,-50%);transition:width .2s,height .2s,background .2s;mix-blend-mode:normal" ref="{{ cursorRef }}"></div>
+
+<header style="{{ headerStyle }}">
+  <div style="max-width:1200px;margin:0 auto;padding:0 5%;display:flex;align-items:center;justify-content:space-between;gap:24px;height:{{ headerHeight }}px;transition:height .35s cubic-bezier(0.16,1,0.3,1)">
+    <a href="Home.dc.html" aria-label="Aydara, início" style="display:flex;align-items:center;gap:10px;text-decoration:none">
+      <img src="assets/aydara-logo-black.png" alt="Aydara, Design &amp; Tecnologia" style="height:30px;width:auto;display:block" />
+    </a>
+    <nav aria-label="Navegação principal" style="display:flex;align-items:center;gap:36px" class="aydara-nav-desktop">
+      <sc-for list="{{ headerNavItems }}" as="item" hint-placeholder-count="5">
+        <a href="{{ item.href }}" style="{{ item.style }}" style-hover="color:#1A1815">{{ item.label }}</a>
+      </sc-for>
+    </nav>
+    <div style="display:flex;align-items:center;gap:16px">
+      <a href="Contato.dc.html" class="aydara-cta-desktop" style="font-family:Inter,sans-serif;font-size:14px;font-weight:600;color:#FAF8F5;background:#1A1815;padding:11px 22px;border-radius:50px;text-decoration:none;white-space:nowrap;transition:background .25s ease" style-hover="background:#2547E0">Diagnosticar meu projeto</a>
+      <button aria-label="{{ menuButtonLabel }}" onClick="{{ toggleMenu }}" style="display:none;width:44px;height:44px;align-items:center;justify-content:center;border:1px solid #E0D9CF;border-radius:12px;background:transparent;cursor:pointer" class="aydara-menu-btn">
+        <span style="{{ burgerLineTop }}"></span>
+      </button>
+    </div>
+  </div>
+  <sc-if value="{{ menuOpen }}" hint-placeholder-val="{{ false }}">
+    <div style="position:fixed;inset:0;top:{{ headerHeight }}px;background:#FAF8F5;z-index:60;display:flex;flex-direction:column;padding:32px 5%;gap:8px">
+      <sc-for list="{{ headerNavItems }}" as="item" hint-placeholder-count="5">
+        <a href="{{ item.href }}" onClick="{{ closeMenu }}" style="font-family:Inter,sans-serif;font-size:28px;font-weight:600;letter-spacing:-0.03em;color:#1A1815;text-decoration:none;padding:16px 0;border-bottom:1px solid #E0D9CF">{{ item.label }}</a>
+      </sc-for>
+      <a href="Contato.dc.html" onClick="{{ closeMenu }}" style="margin-top:24px;text-align:center;font-family:Inter,sans-serif;font-size:16px;font-weight:600;color:#FAF8F5;background:#1A1815;padding:16px 22px;border-radius:50px;text-decoration:none">Diagnosticar meu projeto</a>
+    </div>
+  </sc-if>
+</header>
+
+<main>
+  <!-- HERO -->
+  <section ref="{{ heroObserve }}" style="padding:8px 8px 0;background:#FAF8F5">
+    <div style="position:relative;border-radius:14px;overflow:hidden;background:#121110;padding:48px 5% 40px;min-height:640px;display:flex;flex-direction:column;justify-content:space-between;gap:56px">
+      <div aria-hidden="true" style="position:absolute;inset:0;background:repeating-linear-gradient(115deg,#1c1a17 0px,#1c1a17 2px,#121110 2px,#121110 34px);opacity:0.6"></div>
+      <div aria-hidden="true" style="position:absolute;inset:0;background:linear-gradient(100deg,rgba(18,17,16,0.55) 10%,rgba(18,17,16,0.75) 55%,rgba(18,17,16,0.92) 100%)"></div>
+      <span style="position:absolute;right:24px;bottom:24px;font-family:'Fragment Mono',monospace;font-size:10px;letter-spacing:0.08em;color:rgba(255,255,255,0.28);text-transform:uppercase">vídeo de fundo · reel de projetos em loop</span>
+
+      <p style="{{ heroReveal0 }};position:relative;font-family:'Fragment Mono',monospace;font-size:11px;letter-spacing:0.14em;text-transform:uppercase;color:rgba(255,255,255,0.55);margin:0">Aydara · Design &amp; Tecnologia</p>
+
+      <div style="position:relative;display:flex;flex-direction:column;gap:40px" class="aydara-hero-row">
+        <div style="display:flex;flex-direction:column;gap:28px;max-width:760px">
+          <h1 style="{{ heroReveal1 }};font-size:clamp(2.25rem,5.4vw,4.6rem);font-weight:700;line-height:0.98;letter-spacing:-0.04em;color:#FAF8F5;margin:0">Todo mundo entrega protótipo.<br />A gente entrega o que sobrevive à produção.</h1>
+          <div style="{{ heroReveal2 }};height:1px;width:100%;background:linear-gradient(to right,rgba(255,255,255,0.5),rgba(255,255,255,0.1),transparent)"></div>
+          <p style="{{ heroReveal3 }};max-width:58ch;font-size:18px;line-height:1.55;letter-spacing:-0.01em;color:rgba(250,248,245,0.72);margin:0">Design e engenharia na mesma entrega, para empresas que precisam de um site que converte, um sistema que aguenta a operação, ou um software legado que ninguém mais quer tocar.</p>
+        </div>
+
+        <div style="{{ heroReveal4 }};display:flex;flex-direction:column;gap:16px;background:#FDFCFA;border-radius:14px;padding:28px;max-width:340px" class="aydara-hero-card">
+          <p style="font-size:14px;line-height:1.5;color:rgba(26,24,21,0.8);margin:0;font-weight:500">Conta o que está travando no seu projeto. Sem apresentação comercial, sem enrolação.</p>
+          <a href="Contato.dc.html" onMouseMove="{{ magnetMove }}" onMouseLeave="{{ magnetLeave }}" style="display:flex;align-items:center;justify-content:center;gap:8px;background:#1A1815;color:#FAF8F5;font-size:15px;font-weight:600;padding:14px 20px;border-radius:50px;text-decoration:none;transition:background .25s ease,transform .15s ease" style-hover="background:#2547E0">
+            Diagnosticar meu projeto
+            <span style="{{ arrowStyle }}">→</span>
+          </a>
+        </div>
+      </div>
+
+      <p style="{{ heroReveal5 }};position:relative;text-align:right;font-family:'Fragment Mono',monospace;font-size:11px;color:rgba(255,255,255,0.35);margin:0">Marília, SP · atendimento remoto no Brasil e fora dele</p>
+    </div>
+    <style>
+      @media (min-width:999px){ .aydara-hero-row{ flex-direction:row !important; align-items:flex-end !important; justify-content:space-between !important; } .aydara-hero-card{ min-width:320px; } }
+    </style>
+  </section>
+
+  <!-- SERVICES -->
+  <section ref="{{ servicesObserve }}" style="padding:120px 5% 100px;max-width:1200px;margin:0 auto">
+    <div style="{{ servicesReveal0 }};display:flex;flex-direction:column;gap:16px;margin-bottom:64px;max-width:640px">
+      <p style="font-family:'Fragment Mono',monospace;font-size:12px;letter-spacing:0.1em;text-transform:uppercase;color:#5F5850;margin:0">O que fazemos</p>
+      <h2 style="font-size:clamp(2rem,4.2vw,3.2rem);font-weight:700;letter-spacing:-0.03em;line-height:1.05;color:#1A1815;margin:0">Quatro frentes. Uma engenharia por trás de todas.</h2>
+    </div>
+
+    <div style="display:flex;flex-direction:column">
+      <sc-for list="{{ services }}" as="svc" hint-placeholder-count="4">
+        <div style="{{ svc.style }};display:grid;gap:20px;padding:44px 0;border-top:1px solid #E0D9CF;cursor:default" class="aydara-service-row" onMouseEnter="{{ svc.onEnter }}" onMouseLeave="{{ svc.onLeave }}">
+          <div style="display:flex;align-items:baseline;justify-content:space-between;gap:16px">
+            <div style="display:flex;align-items:baseline;gap:20px">
+              <span style="font-family:'Fragment Mono',monospace;font-size:14px;color:#2547E0">{{ svc.number }}</span>
+              <h3 style="font-size:clamp(1.4rem,2.4vw,2rem);font-weight:600;letter-spacing:-0.02em;color:#1A1815;margin:0">{{ svc.title }}</h3>
+            </div>
+            <span style="{{ svc.arrowStyle }}">↗</span>
+          </div>
+          <div style="display:grid;gap:24px" class="aydara-service-grid">
+            <p style="font-size:16px;line-height:1.6;color:#5F5850;margin:0;max-width:56ch">{{ svc.text }}</p>
+            <div style="display:flex;flex-wrap:wrap;gap:8px;align-content:flex-start">
+              <sc-for list="{{ svc.tags }}" as="tag" hint-placeholder-count="4">
+                <span style="font-size:13px;color:#5F5850;border:1px solid #E0D9CF;border-radius:11px;padding:6px 12px;background:#FDFCFA">{{ tag }}</span>
+              </sc-for>
+            </div>
+          </div>
+        </div>
+      </sc-for>
+      <div style="border-top:1px solid #E0D9CF"></div>
+    </div>
+    <style>@media(min-width:999px){ .aydara-service-grid{ grid-template-columns:1.3fr 1fr !important; align-items:start; } }</style>
+  </section>
+
+  <!-- WHY AYDARA -->
+  <section ref="{{ whyObserve }}" style="padding:100px 5%;background:#F0EBE4">
+    <div style="max-width:1200px;margin:0 auto">
+      <div style="{{ whyReveal0 }};display:flex;flex-direction:column;gap:16px;margin-bottom:56px;max-width:640px">
+        <p style="font-family:'Fragment Mono',monospace;font-size:12px;letter-spacing:0.1em;text-transform:uppercase;color:#5F5850;margin:0">Por que nos escolher</p>
+        <h2 style="font-size:clamp(2rem,4.2vw,3.2rem);font-weight:700;letter-spacing:-0.03em;line-height:1.05;color:#1A1815;margin:0">Quando a Aydara faz sentido</h2>
+        <p style="font-size:18px;line-height:1.5;color:#5F5850;margin:0;max-width:56ch">Criar, evoluir ou destravar um produto digital. Quando isso vira problema, a gente entra.</p>
+      </div>
+
+      <div style="display:grid;gap:20px" class="aydara-why-grid">
+        <sc-for list="{{ whyCards }}" as="card" hint-placeholder-count="3">
+          <div style="{{ card.style }};background:#FDFCFA;border:1px solid #E0D9CF;border-radius:14px;padding:36px;display:flex;flex-direction:column;gap:18px;transition:transform .35s cubic-bezier(0.16,1,0.3,1),border-color .3s ease" style-hover="transform:translateY(-6px);border-color:#2547E0">
+            <span style="font-family:'Fragment Mono',monospace;font-size:12px;letter-spacing:0.08em;color:#2547E0">{{ card.tag }}</span>
+            <h3 style="font-size:20px;font-weight:600;letter-spacing:-0.02em;color:#1A1815;margin:0;line-height:1.3">{{ card.title }}</h3>
+            <p style="font-size:15px;line-height:1.55;color:#5F5850;margin:0">{{ card.text }}</p>
+          </div>
+        </sc-for>
+      </div>
+    </div>
+    <style>@media(min-width:999px){ .aydara-why-grid{ grid-template-columns:repeat(3,1fr) !important; } }</style>
+  </section>
+
+  <!-- PROBLEM -->
+  <section ref="{{ problemObserve }}" style="padding:110px 5%;background:#121110;color:#FAF8F5">
+    <div style="max-width:1200px;margin:0 auto;display:grid;gap:56px" class="aydara-problem-grid">
+      <div style="{{ problemReveal0 }};display:flex;flex-direction:column;gap:20px">
+        <h2 style="font-size:clamp(2rem,4vw,2.8rem);font-weight:700;letter-spacing:-0.03em;line-height:1.1;margin:0">Seu projeto travou?</h2>
+        <p style="font-size:17px;line-height:1.6;color:rgba(250,248,245,0.65);margin:0;max-width:52ch">Protótipo bonito que não sustenta produção. Operação inteira numa planilha. Sistema que ninguém quer tocar. Uma tentativa com IA genérica, abandonada em duas semanas. É aqui que a gente entra.</p>
+      </div>
+      <div style="{{ problemReveal1 }};display:flex;flex-direction:column">
+        <sc-for list="{{ diferenciais }}" as="d" hint-placeholder-count="4">
+          <div style="display:flex;gap:16px;align-items:flex-start;padding:20px 0;border-top:1px solid #292520">
+            <img src="assets/icons/icon-check.svg" alt="" style="width:18px;height:18px;filter:invert(28%) sepia(89%) saturate(3500%) hue-rotate(226deg) brightness(97%) contrast(97%);margin-top:2px;flex-shrink:0" />
+            <p style="font-size:16px;line-height:1.5;color:#F0EBE4;margin:0">{{ d }}</p>
+          </div>
+        </sc-for>
+        <div style="border-top:1px solid #292520"></div>
+      </div>
+    </div>
+    <style>@media(min-width:999px){ .aydara-problem-grid{ grid-template-columns:1fr 1fr !important; } }</style>
+  </section>
+
+  <!-- ENGAGEMENT -->
+  <section ref="{{ engagementObserve }}" style="padding:110px 5%;max-width:1200px;margin:0 auto">
+    <div style="{{ engagementReveal0 }};display:flex;flex-direction:column;gap:16px;margin-bottom:56px;max-width:640px">
+      <p style="font-family:'Fragment Mono',monospace;font-size:12px;letter-spacing:0.1em;text-transform:uppercase;color:#5F5850;margin:0">Como trabalhamos</p>
+      <h2 style="font-size:clamp(2rem,4.2vw,3.2rem);font-weight:700;letter-spacing:-0.03em;line-height:1.05;color:#1A1815;margin:0">Método claro, adaptado ao seu contexto</h2>
+      <p style="font-size:18px;line-height:1.5;color:#5F5850;margin:0">Não existe um único jeito de trabalhar. Existe o jeito certo pro seu contexto.</p>
+    </div>
+    <div style="display:grid;gap:20px" class="aydara-eng-grid">
+      <sc-for list="{{ models }}" as="m" hint-placeholder-count="3">
+        <div style="{{ m.style }};border:1px solid #E0D9CF;border-radius:14px;padding:36px;display:flex;flex-direction:column;gap:16px;position:relative;overflow:hidden;transition:border-color .3s ease" style-hover="border-color:#1A1815">
+          <sc-if value="{{ m.exclusive }}" hint-placeholder-val="{{ false }}">
+            <span style="position:absolute;top:20px;right:20px;font-family:'Fragment Mono',monospace;font-size:10px;letter-spacing:0.06em;text-transform:uppercase;color:#1F5F5B;border:1px solid #97C6C2;background:#E2F0EF;border-radius:20px;padding:4px 10px">Exclusivo Aydara</span>
+          </sc-if>
+          <h3 style="font-size:21px;font-weight:600;letter-spacing:-0.02em;color:#1A1815;margin:0">{{ m.title }}</h3>
+          <p style="font-size:15px;line-height:1.55;color:#5F5850;margin:0">{{ m.text }}</p>
+        </div>
+      </sc-for>
+    </div>
+    <style>@media(min-width:999px){ .aydara-eng-grid{ grid-template-columns:repeat(3,1fr) !important; } }</style>
+  </section>
+
+  <!-- TECHNICAL METHOD -->
+  <section ref="{{ methodObserve }}" style="padding:110px 5%;background:#F0EBE4">
+    <div style="max-width:1200px;margin:0 auto">
+      <div style="{{ methodReveal0 }};display:flex;flex-direction:column;gap:16px;margin-bottom:56px;max-width:680px">
+        <p style="font-family:'Fragment Mono',monospace;font-size:12px;letter-spacing:0.1em;text-transform:uppercase;color:#5F5850;margin:0">O que vai junto, sempre</p>
+        <h2 style="font-size:clamp(2rem,4.2vw,3.2rem);font-weight:700;letter-spacing:-0.03em;line-height:1.05;color:#1A1815;margin:0">O que separa protótipo de produto</h2>
+        <p style="font-size:17px;line-height:1.5;color:#5F5850;margin:0">Não é uma lista de extras. É o que está incluso em toda entrega — sem isso, o software não sobrevive ao primeiro mês em produção.</p>
+      </div>
+      <div style="display:grid;gap:1px;background:#E0D9CF;border:1px solid #E0D9CF;border-radius:14px;overflow:hidden" class="aydara-method-grid">
+        <sc-for list="{{ methodItems }}" as="it" hint-placeholder-count="6">
+          <div style="{{ it.style }};background:#FDFCFA;padding:32px;display:flex;flex-direction:column;gap:10px">
+            <span style="font-family:'Fragment Mono',monospace;font-size:12px;color:#2547E0">{{ it.number }}</span>
+            <h3 style="font-size:17px;font-weight:600;letter-spacing:-0.01em;color:#1A1815;margin:0">{{ it.title }}</h3>
+            <p style="font-size:14px;line-height:1.55;color:#5F5850;margin:0">{{ it.text }}</p>
+          </div>
+        </sc-for>
+      </div>
+    </div>
+    <style>@media(min-width:999px){ .aydara-method-grid{ grid-template-columns:repeat(3,1fr) !important; } }</style>
+  </section>
+
+  <!-- FAQ -->
+  <section ref="{{ faqObserve }}" style="padding:110px 5%;max-width:840px;margin:0 auto">
+    <div style="{{ faqReveal0 }};display:flex;flex-direction:column;gap:16px;margin-bottom:48px">
+      <p style="font-family:'Fragment Mono',monospace;font-size:12px;letter-spacing:0.1em;text-transform:uppercase;color:#5F5850;margin:0">Perguntas frequentes</p>
+      <h2 style="font-size:clamp(2rem,4.2vw,2.8rem);font-weight:700;letter-spacing:-0.03em;color:#1A1815;margin:0">Antes de contratar, entenda como funciona</h2>
+    </div>
+    <div style="display:flex;flex-direction:column">
+      <sc-for list="{{ faqItems }}" as="f" hint-placeholder-count="6">
+        <div style="{{ f.rowStyle }};border-top:1px solid #E0D9CF">
+          <button onClick="{{ f.toggle }}" style="width:100%;display:flex;align-items:center;justify-content:space-between;gap:20px;padding:24px 0;background:none;border:none;text-align:left;cursor:pointer">
+            <span style="font-size:17px;font-weight:600;letter-spacing:-0.01em;color:#1A1815">{{ f.question }}</span>
+            <span style="{{ f.iconStyle }}">+</span>
+          </button>
+          <div style="display:grid;grid-template-rows:{{ f.gridRow }};transition:grid-template-rows .4s cubic-bezier(0.16,1,0.3,1)">
+            <div style="overflow:hidden">
+              <p style="font-size:15px;line-height:1.6;color:#5F5850;margin:0 0 24px;max-width:66ch">{{ f.answer }}</p>
+            </div>
+          </div>
+        </div>
+      </sc-for>
+      <div style="border-top:1px solid #E0D9CF"></div>
+    </div>
+  </section>
+
+  <!-- FINAL CTA -->
+  <section ref="{{ ctaObserve }}" style="padding:0 5% 8px">
+    <div style="{{ ctaReveal0 }};background:#1A1815;border-radius:14px;padding:72px 5%;display:flex;flex-direction:column;gap:36px;align-items:flex-start" class="aydara-final-cta">
+      <div style="display:flex;flex-direction:column;gap:16px;max-width:640px">
+        <p style="font-family:'Fragment Mono',monospace;font-size:12px;letter-spacing:0.1em;text-transform:uppercase;color:rgba(250,248,245,0.5);margin:0">Vamos conversar</p>
+        <h2 style="font-size:clamp(2rem,4.6vw,3.4rem);font-weight:700;letter-spacing:-0.03em;line-height:1.05;color:#FAF8F5;margin:0">Não precisa ter tudo pronto</h2>
+        <p style="font-size:18px;line-height:1.5;color:rgba(250,248,245,0.65);margin:0">Conta o que está travando e a gente destrava junto. Resposta em até um dia útil.</p>
+      </div>
+      <a href="Contato.dc.html" onMouseMove="{{ magnetMove }}" onMouseLeave="{{ magnetLeave }}" style="display:inline-flex;align-items:center;gap:10px;background:#FAF8F5;color:#1A1815;font-size:16px;font-weight:600;padding:16px 28px;border-radius:50px;text-decoration:none;transition:background .25s ease" style-hover="background:#2547E0">
+        Diagnosticar meu projeto <span>→</span>
+      </a>
+    </div>
+  </section>
+</main>
+
+<footer style="background:#121110;color:#F0EBE4;font-family:Inter,sans-serif">
+  <div style="max-width:1200px;margin:0 auto;padding:80px 5% 40px;display:flex;flex-direction:column;gap:56px">
+    <div style="display:flex;flex-direction:column;gap:40px;justify-content:space-between" class="aydara-footer-top">
+      <div style="display:flex;flex-direction:column;gap:20px;max-width:480px">
+        <img src="assets/aydara-logo-white.png" alt="Aydara" style="height:34px;width:auto" />
+        <p style="font-size:17px;line-height:1.5;letter-spacing:-0.01em;color:#ABA093;margin:0">Protótipo qualquer ferramenta faz. Software que aguenta produção é engenharia.</p>
+      </div>
+      <div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:40px" class="aydara-footer-cols">
+        <nav aria-label="Navegação do rodapé">
+          <h2 style="font-family:'Fragment Mono',monospace;font-size:11px;letter-spacing:0.06em;text-transform:uppercase;color:#6E6459;margin:0 0 16px">Navegação</h2>
+          <ul style="list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px">
+            <sc-for list="{{ footerNavItems }}" as="item" hint-placeholder-count="5">
+              <li><a href="{{ item.href }}" style="color:#ABA093;text-decoration:none;font-size:14px;transition:color .2s ease" style-hover="color:#FAF8F5">{{ item.label }}</a></li>
+            </sc-for>
+          </ul>
+        </nav>
+        <nav aria-label="Soluções">
+          <h2 style="font-family:'Fragment Mono',monospace;font-size:11px;letter-spacing:0.06em;text-transform:uppercase;color:#6E6459;margin:0 0 16px">Soluções</h2>
+          <ul style="list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px">
+            <sc-for list="{{ footerSolutionItems }}" as="item" hint-placeholder-count="4">
+              <li><a href="{{ item.href }}" style="color:#ABA093;text-decoration:none;font-size:14px;transition:color .2s ease" style-hover="color:#FAF8F5">{{ item.label }}</a></li>
+            </sc-for>
+          </ul>
+        </nav>
+        <div>
+          <h2 style="font-family:'Fragment Mono',monospace;font-size:11px;letter-spacing:0.06em;text-transform:uppercase;color:#6E6459;margin:0 0 16px">Contato</h2>
+          <ul style="list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px;font-size:14px">
+            <li><a href="mailto:contato.aydara@gmail.com" style="color:#ABA093;text-decoration:none;transition:color .2s ease" style-hover="color:#FAF8F5">contato.aydara@gmail.com</a></li>
+            <li><a href="tel:+5514996010696" style="color:#ABA093;text-decoration:none;transition:color .2s ease" style-hover="color:#FAF8F5">+55 14 99601-0696</a></li>
+            <li style="color:#6E6459">Marília, SP</li>
+            <li style="display:flex;gap:14px;margin-top:8px">
+              <a href="https://www.linkedin.com/in/feryamaha/" target="_blank" rel="noopener" aria-label="LinkedIn" style="width:36px;height:36px;display:flex;align-items:center;justify-content:center;border:1px solid #3C3830;border-radius:50%;transition:border-color .2s,transform .2s" style-hover="border-color:#2547E0;transform:translateY(-2px)">
+                <img src="assets/icons/icon-linkedin.svg" alt="" style="width:16px;height:16px;filter:invert(1)" />
+              </a>
+              <a href="https://github.com/feryamaha" target="_blank" rel="noopener" aria-label="GitHub" style="width:36px;height:36px;display:flex;align-items:center;justify-content:center;border:1px solid #3C3830;border-radius:50%;transition:border-color .2s,transform .2s" style-hover="border-color:#2547E0;transform:translateY(-2px)">
+                <img src="assets/icons/icon-github.svg" alt="" style="width:16px;height:16px;filter:invert(1)" />
+              </a>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:16px;border-top:1px solid #292520;padding-top:28px" class="aydara-footer-bottom">
+      <ul style="list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px 24px">
+        <li><a href="Legal.dc.html" style="color:#6E6459;text-decoration:none;font-size:13px" style-hover="color:#FAF8F5">Política de privacidade</a></li>
+        <li><a href="Legal.dc.html" style="color:#6E6459;text-decoration:none;font-size:13px" style-hover="color:#FAF8F5">Termos de uso</a></li>
+      </ul>
+      <p style="font-family:'Fragment Mono',monospace;font-size:12px;color:#6E6459;margin:0">© 2026 Aydara. Design &amp; Tecnologia.</p>
+    </div>
+  </div>
+</footer>
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+class Component extends DCLogic {
+  state = {
+    revealed: {},
+    hoveredService: -1,
+    openFaq: 0,
+    headerScrolled: false,
+    menuOpen: false,
+  };
+
+  constructor(props) {
+    super(props);
+    this.cursorRef = React.createRef();
+    this.io = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((e) => {
+          if (e.isIntersecting) {
+            const key = e.target.dataset.key;
+            this.setState((s) => ({ revealed: { ...s.revealed, [key]: true } }));
+          }
+        });
+      },
+      { threshold: 0.15 }
+    );
+  }
+
+  componentDidMount() {
+    this.onMove = (e) => {
+      const el = this.cursorRef.current;
+      if (!el) return;
+      el.style.left = e.clientX + "px";
+      el.style.top = e.clientY + "px";
+      const target = e.target.closest && e.target.closest("a,button");
+      if (target) {
+        el.style.width = "34px";
+        el.style.height = "34px";
+        el.style.background = "rgba(37,71,224,0.18)";
+      } else {
+        el.style.width = "10px";
+        el.style.height = "10px";
+        el.style.background = "#2547E0";
+      }
+    };
+    window.addEventListener("mousemove", this.onMove);
+
+    this.onScroll = () => {
+      const scrolled = window.scrollY > 24;
+      if (scrolled !== this.state.headerScrolled) this.setState({ headerScrolled: scrolled });
+    };
+    window.addEventListener("scroll", this.onScroll, { passive: true });
+    this.onScroll();
+  }
+
+  componentWillUnmount() {
+    if (this.io) this.io.disconnect();
+    window.removeEventListener("mousemove", this.onMove);
+    window.removeEventListener("scroll", this.onScroll);
+  }
+
+  observe(key) {
+    return (el) => {
+      if (el && !el.dataset.observed) {
+        el.dataset.key = key;
+        el.dataset.observed = "1";
+        this.io.observe(el);
+      }
+    };
+  }
+
+  reveal(key, index) {
+    const visible = !!this.state.revealed[key];
+    const delay = index * 90;
+    return `opacity:${visible ? 1 : 0};transform:translate3d(0,${visible ? 0 : 22}px,0);transition:opacity .7s cubic-bezier(0.16,1,0.3,1) ${delay}ms, transform .7s cubic-bezier(0.16,1,0.3,1) ${delay}ms;will-change:opacity,transform`;
+  }
+
+  magnetMove(e) {
+    const r = e.currentTarget.getBoundingClientRect();
+    const x = (e.clientX - r.left - r.width / 2) * 0.25;
+    const y = (e.clientY - r.top - r.height / 2) * 0.35;
+    e.currentTarget.style.transform = `translate(${x}px,${y}px)`;
+  }
+  magnetLeave(e) {
+    e.currentTarget.style.transform = "translate(0,0)";
+  }
+
+  renderVals() {
+    const reveal = (key, i) => this.reveal(key, i);
+    const hovered = this.state.hoveredService;
+
+    const scrolled = this.state.headerScrolled;
+    const headerNavItems = [
+      { label: "Início", href: "Home.dc.html" },
+      { label: "Soluções", href: "Solucoes.dc.html" },
+      { label: "Projetos", href: "Projetos.dc.html" },
+      { label: "Sobre", href: "Sobre.dc.html" },
+      { label: "Contato", href: "Contato.dc.html" },
+    ].map((it) => ({
+      ...it,
+      style: `font-family:Inter,sans-serif;font-size:14px;font-weight:500;letter-spacing:-0.01em;text-decoration:none;color:${it.label === "Início" ? "#1A1815" : "#5F5850"};transition:color .2s ease`,
+    }));
+
+    const servicesData = [
+      { number: "(001)", title: "Sites e hotsites de vendas", text: "Quando o site não comunica ou não converte, a gente reconstrói a experiência inteira em cima de um objetivo: fazer a pessoa entender, confiar e avançar. Carregamento e conversão medidos na entrega, não prometidos.", tags: ["Institucionais", "Landing pages", "One pages", "Hotsites de campanha"] },
+      { number: "(002)", title: "Sistemas, dashboards e portais", text: "Quando a operação roda em planilha, e-mail ou num sistema que ninguém entende mais, construímos a plataforma que sustenta o processo — com acesso por perfil, dado íntegro e arquitetura que o seu time consegue evoluir depois.", tags: ["Dashboards", "Portais multi-perfil", "Sistemas de gestão", "Apps mobile"] },
+      { number: "(003)", title: "Rebrand e modernização de software", text: "Quando ninguém quer mexer no sistema com medo de quebrar, entramos para entender o que existe, mostrar o risco real e modernizar por etapas — sem parar a operação e sem reescrever tudo por reflexo.", tags: ["Diagnóstico técnico", "Refatoração", "Redesenho de UX/UI", "Migração de stack"] },
+      { number: "(004)", title: "Automações inteligentes e integrações de IA", text: "Quando seu time gasta hora qualificada repetindo tarefa, automatizamos o que é regra e aplicamos IA só onde regra não resolve — sempre sobre os seus dados, com fonte citada e revisão humana antes do irreversível.", tags: ["Agentes sobre sua base", "Extração de documentos", "Automação de fluxo", "Busca semântica"] },
+    ];
+    const services = servicesData.map((s, i) => ({
+      ...s,
+      style: reveal("services", i + 1),
+      arrowStyle: `font-size:22px;color:${hovered === i ? "#2547E0" : "#5F5850"};transform:${hovered === i ? "translate(3px,-3px)" : "translate(0,0)"};transition:transform .25s cubic-bezier(0.16,1,0.3,1),color .25s ease`,
+      onEnter: () => this.setState({ hoveredService: i }),
+      onLeave: () => this.setState({ hoveredService: -1 }),
+    }));
+
+    const whyData = [
+      { tag: "Na prática · Tempo", title: "Seu time é bom, mas está sem tempo", text: "Faz sentido quando falta espaço na agenda pra evoluir o produto com consistência, e o que era prioridade virou dívida." },
+      { tag: "Na prática · Risco", title: "O que está no ar não aguenta o próximo passo", text: "Faz sentido quando o sistema cresceu sem arquitetura, cada mudança virou risco e ninguém quer ser o próximo a mexer." },
+      { tag: "Na prática · Entrega", title: "Você precisa de design e engenharia na mesma entrega", text: "Faz sentido quando o problema não se resolve só com tela bonita nem só com código, e você não quer administrar dois fornecedores." },
+    ];
+    const whyCards = whyData.map((c, i) => ({ ...c, style: reveal("why", i + 1) }));
+
+    const diferenciais = [
+      "Design como diferencial competitivo, não como maquiagem",
+      "Tecnologia com performance medida, não prometida",
+      "Autonomia total sobre os entregáveis — o código é seu desde o primeiro commit",
+      "IA onde realmente faz sentido, e regra onde regra resolve melhor",
+    ];
+
+    const modelsData = [
+      { title: "Escopo fechado", text: "Quando o escopo já está claro desde o início. Entregáveis, prazos e critérios de validação definidos na partida, pra garantir previsibilidade.", exclusive: false },
+      { title: "Escopo aberto", text: "Quando existe uma necessidade clara, mas nem todas as respostas. A gente explora, prioriza e ajusta o plano conforme o projeto ganha forma.", exclusive: false },
+      { title: "Extensão de time", text: "Um time de design e engenharia acoplado ao seu, do jeito que você precisar. Entramos pra acelerar, destravar e manter consistência nas entregas.", exclusive: true },
+    ];
+    const models = modelsData.map((m, i) => ({ ...m, style: reveal("engagement", i + 1) }));
+
+    const methodData = [
+      { number: "01", title: "Validação estrita nas fronteiras", text: "Todo dado que entra é validado em runtime antes de tocar a regra de negócio." },
+      { number: "02", title: "Segurança configurada, não presumida", text: "CSP com nonce, HSTS, proteção contra SSRF e travessia de caminho, limitação de requisição." },
+      { number: "03", title: "Autorização verificada no servidor", text: "Esconder o botão não é controle de acesso. A permissão é checada onde o usuário não alcança." },
+      { number: "04", title: "Arquitetura em camadas", text: "UI, hooks, serviços e tipos com contratos explícitos. Código organizado pra segunda pessoa." },
+      { number: "05", title: "Dependências fixadas e atualizadas", text: "Versão travada, atualização acompanhada, vulnerabilidade conhecida corrigida antes da entrega." },
+      { number: "06", title: "Documentação de operação junto", text: "Você recebe o sistema e o manual de como operá-lo. Ficar com a gente depois é escolha." },
+    ];
+    const methodItems = methodData.map((m, i) => ({ ...m, style: reveal("method", i + 1) }));
+
+    const faqData = [
+      { question: "Como vocês orçam um projeto?", answer: "Começa com uma conversa de diagnóstico, sem custo. A gente entende o contexto e o que precisa existir no final. Sai um escopo escrito, e só então a proposta com prazo e valor fechados." },
+      { question: "Quanto tempo leva pra construir meu produto?", answer: "Depende da complexidade, mas você recebe um prazo realista já na primeira conversa. Um hotsite de campanha e um portal com cinco perfis não moram na mesma escala." },
+      { question: "Depois do projeto, eu tenho acesso ao que foi criado?", answer: "Sim, e não é favor. O código é seu desde o primeiro commit. Você recebe repositório, documentação e manual de operação." },
+      { question: "Vocês assinam NDA?", answer: "Assinamos. Boa parte do que fazemos é pra clientes que não podem ter o nome divulgado, e nosso portfólio já é publicado de forma anonimizada por padrão." },
+      { question: "Vocês pegam sistema que outra pessoa construiu?", answer: "Sim — começamos por um diagnóstico técnico: código, postura de segurança, dependências vulneráveis. Você recebe um relatório com achados por severidade e um plano de modernização por etapas." },
+      { question: "O que exatamente é a automação com IA de vocês?", answer: "Coisas concretas: agente que responde sobre sua base citando a fonte, extração de dado de documento, automação de fluxo com registro auditável. Automatizamos primeiro o que é regra, IA só onde regra não resolve." },
+    ];
+    const openFaq = this.state.openFaq;
+    const faqItems = faqData.map((f, i) => ({
+      ...f,
+      rowStyle: reveal("faq", i + 1),
+      gridRow: openFaq === i ? "1fr" : "0fr",
+      iconStyle: `font-size:22px;color:#5F5850;transition:transform .3s ease;display:inline-block;transform:rotate(${openFaq === i ? "45deg" : "0deg"})`,
+      toggle: () => this.setState((s) => ({ openFaq: s.openFaq === i ? -1 : i })),
+    }));
+
+    return {
+      cursorRef: this.cursorRef,
+      headerHeight: scrolled ? 64 : 84,
+      headerStyle: `position:sticky;top:0;z-index:70;background:rgba(250,248,245,${scrolled ? 0.92 : 0.85});backdrop-filter:blur(10px);border-bottom:1px solid ${scrolled ? "#E0D9CF" : "rgba(224,217,207,0.6)"};transition:background .3s ease,border-color .3s ease`,
+      burgerLineTop: `display:block;width:20px;height:2px;background:#1A1815;position:relative;transition:background .2s;box-shadow:0 -7px 0 #1A1815,0 7px 0 #1A1815`,
+      headerNavItems,
+      menuOpen: this.state.menuOpen,
+      menuButtonLabel: this.state.menuOpen ? "Fechar menu" : "Abrir menu",
+      toggleMenu: () => this.setState((s) => ({ menuOpen: !s.menuOpen })),
+      closeMenu: () => this.setState({ menuOpen: false }),
+
+      heroObserve: this.observe("hero"),
+      servicesObserve: this.observe("services"),
+      whyObserve: this.observe("why"),
+      problemObserve: this.observe("problem"),
+      engagementObserve: this.observe("engagement"),
+      methodObserve: this.observe("method"),
+      faqObserve: this.observe("faq"),
+      ctaObserve: this.observe("cta"),
+
+      heroReveal0: reveal("hero", 0),
+      heroReveal1: reveal("hero", 1),
+      heroReveal2: reveal("hero", 2),
+      heroReveal3: reveal("hero", 3),
+      heroReveal4: reveal("hero", 4),
+      heroReveal5: reveal("hero", 5),
+      servicesReveal0: reveal("services", 0),
+      whyReveal0: reveal("why", 0),
+      problemReveal0: reveal("problem", 0),
+      problemReveal1: reveal("problem", 1),
+      engagementReveal0: reveal("engagement", 0),
+      methodReveal0: reveal("method", 0),
+      faqReveal0: reveal("faq", 0),
+      ctaReveal0: reveal("cta", 0),
+
+      arrowStyle: "display:inline-block;transition:transform .3s ease",
+      magnetMove: (e) => this.magnetMove(e),
+      magnetLeave: (e) => this.magnetLeave(e),
+
+      services,
+      whyCards,
+      diferenciais,
+      models,
+      methodItems,
+      faqItems,
+
+      footerNavItems: [
+        { label: "Início", href: "Home.dc.html" },
+        { label: "Soluções", href: "Solucoes.dc.html" },
+        { label: "Projetos", href: "Projetos.dc.html" },
+        { label: "Sobre", href: "Sobre.dc.html" },
+        { label: "Contato", href: "Contato.dc.html" },
+      ],
+      footerSolutionItems: [
+        { label: "Sites e hotsites de vendas", href: "Solucoes.dc.html" },
+        { label: "Sistemas, dashboards e portais", href: "Solucoes.dc.html" },
+        { label: "Rebrand e modernização", href: "Solucoes.dc.html" },
+        { label: "Automações e IA", href: "Solucoes.dc.html" },
+      ],
+    };
+  }
+}
+</script>
+</body>
+</html>
+]]>
