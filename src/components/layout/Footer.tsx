@@ -46,7 +46,7 @@ const columnLinkClass =
 export function Footer() {
   return (
     <footer className="bg-surface text-ink">
-      <div className="mx-auto max-w-containerLarge px-[5%] pb-10 pt-24">
+      <div className="mx-auto max-w-containerLarge @UltraWide:max-w-containerXLarge px-[5%] pb-10 pt-24">
         <RevealGroup className="flex flex-col gap-16">
           {/* contato em corpo grande, o primeiro gesto do rodape da referencia */}
           <RevealItem>
@@ -156,7 +156,7 @@ export function Footer() {
       </div>
 
       <div className="bg-black">
-        <div className="mx-auto flex max-w-containerLarge flex-col gap-2 px-[5%] py-6 @mobile:flex-row @mobile:items-center @mobile:justify-between">
+        <div className="mx-auto flex max-w-containerLarge @UltraWide:max-w-containerXLarge flex-col gap-2 px-[5%] py-6 @mobile:flex-row @mobile:items-center @mobile:justify-between">
           <p className="font-mono text-[12px] text-neutral-400">{siteConfig.copyright}</p>
           <p className="font-mono text-[12px] text-neutral-500">
             {siteConfig.positioning}

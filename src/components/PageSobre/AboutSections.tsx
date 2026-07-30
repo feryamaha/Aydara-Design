@@ -9,7 +9,7 @@ import { aboutSections } from "@/data";
 
 export function AboutSections() {
   return (
-    <section className="mx-auto flex max-w-[800px] flex-col gap-16 px-[5%] pb-[100px]">
+    <section className="mx-auto flex max-w-[900px] @UltraWide:max-w-[1100px] flex-col gap-16 px-[5%] pb-[100px]">
       <RevealGroup preset="blur" className="flex flex-col gap-16" stagger={0.12}>
         {aboutSections.map((section, index) => (
           <RevealItem key={section.id} preset="blur">

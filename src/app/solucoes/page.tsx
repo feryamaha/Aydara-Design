@@ -23,7 +23,7 @@ export const metadata: Metadata = {
 export default function SolucoesPage() {
   return (
     <>
-      <section className="mx-auto max-w-containerLarge px-[5%] pb-16 pt-[100px]">
+      <section className="mx-auto max-w-containerLarge @UltraWide:max-w-containerXLarge px-[5%] pb-16 pt-[100px]">
         <RevealGroup className="mb-5">
           <RevealItem>
             <p className="font-mono text-[12px] uppercase tracking-[0.1em] text-ink2">
@@ -47,7 +47,7 @@ export default function SolucoesPage() {
         </RevealGroup>
       </section>
 
-      <section className="mx-auto max-w-containerLarge px-[5%] pb-[100px]">
+      <section className="mx-auto max-w-containerLarge @UltraWide:max-w-containerXLarge px-[5%] pb-[100px]">
         <RevealGroup preset="scale">
           <RevealItem preset="scale">
             <SolutionTabs services={services} />

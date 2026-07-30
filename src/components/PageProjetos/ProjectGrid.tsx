@@ -56,7 +56,7 @@ export function ProjectGrid({ projects }: ProjectGridProps) {
     }`;
 
   return (
-    <section className="mx-auto max-w-containerLarge px-[5%] pb-[120px]">
+    <section className="mx-auto max-w-containerLarge @UltraWide:max-w-containerXLarge px-[5%] pb-[120px]">
       <RevealGroup className="mb-12 flex flex-wrap gap-2.5" stagger={0.04}>
         <RevealItem>
           <button

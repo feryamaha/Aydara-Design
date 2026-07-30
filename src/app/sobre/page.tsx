@@ -26,7 +26,7 @@ export const metadata: Metadata = {
 export default function SobrePage() {
   return (
     <>
-      <section className="mx-auto max-w-[900px] px-[5%] pb-20 pt-[100px]">
+      <section className="mx-auto max-w-[1000px] @UltraWide:max-w-[1200px] px-[5%] pb-20 pt-[100px]">
         <p className="mb-5 font-mono text-[12px] uppercase tracking-[0.1em] text-ink2">
           {aboutEyebrow}
         </p>

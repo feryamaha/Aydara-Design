@@ -9,7 +9,7 @@ import { methodHeading, methodItems } from "@/data";
 export function TechnicalMethod() {
   return (
     <section className="bg-surface px-[5%] py-[110px]">
-      <div className="mx-auto max-w-containerLarge">
+      <div className="mx-auto max-w-containerLarge @UltraWide:max-w-containerXLarge">
         <RevealGroup>
           <RevealItem className="mb-4">
             <p className="font-mono text-[12px] uppercase tracking-[0.1em] text-ink2">

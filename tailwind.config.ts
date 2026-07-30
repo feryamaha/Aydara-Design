@@ -161,7 +161,8 @@ export default {
         },
       },
       maxWidth: {
-        containerLarge: "1200px",
+        containerLarge: "1440px",
+        containerXLarge: "1760px",
         prose: "68ch",
         measure: "58ch",
       },
@@ -240,7 +241,8 @@ export default {
       padding: "5%",
       screens: {
         containerFull: "100%",
-        containerLarge: "1200px",
+        containerLarge: "1440px",
+        containerXLarge: "1760px",
       },
     },
 
@@ -270,23 +272,23 @@ export default {
        * ou seja cerca de 10vw. Usado em FAQ, no wordmark do rodape e nas aberturas.
        */
       "fluid-display": [
-        "clamp(3rem,10vw,9rem)",
+        "clamp(3rem,10vw,11rem)",
         { lineHeight: "0.92", letterSpacing: "-0.06em" },
       ],
       "fluid-hero": [
-        "clamp(2.25rem,5.4vw,4.6rem)",
+        "clamp(2.25rem,5.4vw,5.6rem)",
         { lineHeight: "0.98", letterSpacing: "-0.04em" },
       ],
       "fluid-page": [
-        "clamp(2.4rem,5.6vw,4.4rem)",
+        "clamp(2.4rem,5.6vw,5.2rem)",
         { lineHeight: "1.03", letterSpacing: "-0.03em" },
       ],
       "fluid-brand": [
-        "clamp(2.6rem,6vw,4.6rem)",
+        "clamp(2.6rem,6vw,5.6rem)",
         { lineHeight: "1", letterSpacing: "-0.04em" },
       ],
       "fluid-section": [
-        "clamp(2rem,4.2vw,3.2rem)",
+        "clamp(2rem,4.2vw,3.8rem)",
         { lineHeight: "1.05", letterSpacing: "-0.03em" },
       ],
       "fluid-section-sm": [
@@ -294,7 +296,7 @@ export default {
         { lineHeight: "1.1", letterSpacing: "-0.03em" },
       ],
       "fluid-cta": [
-        "clamp(2rem,4.6vw,3.4rem)",
+        "clamp(2rem,4.6vw,4rem)",
         { lineHeight: "1.05", letterSpacing: "-0.03em" },
       ],
       "fluid-cta-sm": [

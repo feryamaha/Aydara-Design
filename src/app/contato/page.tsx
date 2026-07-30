@@ -19,7 +19,7 @@ export const metadata: Metadata = {
 export default function ContatoPage() {
   return (
     <>
-      <section className="mx-auto max-w-containerLarge px-[5%] pb-14 pt-[100px]">
+      <section className="mx-auto max-w-containerLarge @UltraWide:max-w-containerXLarge px-[5%] pb-14 pt-[100px]">
         <p className="mb-5 font-mono text-[12px] uppercase tracking-[0.1em] text-ink2">
           {contactHeading.eyebrow}
         </p>
@@ -32,7 +32,7 @@ export default function ContatoPage() {
       </section>
 
       <RevealGroup
-        className="mx-auto grid max-w-containerLarge gap-14 px-[5%] pb-[120px] @tablet:grid-cols-[1.5fr_1fr]"
+        className="mx-auto grid max-w-containerLarge @UltraWide:max-w-containerXLarge gap-14 px-[5%] pb-[120px] @tablet:grid-cols-[1.5fr_1fr]"
         stagger={0.12}
       >
         <RevealItem preset="blur">

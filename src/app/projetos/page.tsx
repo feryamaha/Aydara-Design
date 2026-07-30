@@ -24,7 +24,7 @@ export default function ProjetosPage() {
 
   return (
     <>
-      <section className="mx-auto max-w-containerLarge px-[5%] pb-6 pt-[100px]">
+      <section className="mx-auto max-w-containerLarge @UltraWide:max-w-containerXLarge px-[5%] pb-6 pt-[100px]">
         <RevealGroup className="mb-5">
           <RevealItem>
             <p className="font-mono text-[12px] uppercase tracking-[0.1em] text-ink2">

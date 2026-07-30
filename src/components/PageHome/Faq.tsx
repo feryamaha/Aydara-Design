@@ -24,7 +24,7 @@ export function Faq() {
   const faq = useFaq();
 
   return (
-    <section className="mx-auto max-w-containerLarge px-[5%] py-[120px]">
+    <section className="mx-auto max-w-containerLarge @UltraWide:max-w-containerXLarge px-[5%] py-[120px]">
       <div className="grid gap-14 @tablet:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)] @tablet:gap-20">
         <div className="@tablet:sticky @tablet:top-[120px] @tablet:self-start">
           <RevealLines

@@ -10,7 +10,7 @@ import { problemContent } from "@/data";
 export function Problem() {
   return (
     <section className="bg-black px-[5%] py-[110px] text-neutral-50">
-      <RevealGroup className="mx-auto grid max-w-containerLarge gap-14 @tablet:grid-cols-2">
+      <RevealGroup className="mx-auto grid max-w-containerLarge @UltraWide:max-w-containerXLarge gap-14 @tablet:grid-cols-2">
         <div className="flex flex-col gap-5">
           <RevealLines
             lines={["Seu projeto", "travou?"]}

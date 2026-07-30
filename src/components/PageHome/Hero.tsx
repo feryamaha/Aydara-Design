@@ -29,7 +29,7 @@ export function Hero() {
     <section className="bg-base p-2 pb-0">
       <div
         ref={parallax.ref}
-        className="relative flex min-h-hero flex-col justify-between gap-14 overflow-hidden rounded-card bg-black px-[5%] pb-10 pt-12"
+        className="relative mx-auto flex min-h-hero max-w-containerLarge @UltraWide:max-w-containerXLarge flex-col justify-between gap-14 overflow-hidden rounded-card bg-black px-[5%] pb-10 pt-12"
       >
         <motion.video
           style={{ y: parallax.y }}

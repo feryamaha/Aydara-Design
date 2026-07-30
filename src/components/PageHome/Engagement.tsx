@@ -25,7 +25,7 @@ export function Engagement() {
   }));
 
   return (
-    <section className="mx-auto max-w-containerLarge px-[5%] py-[120px]">
+    <section className="mx-auto max-w-containerLarge @UltraWide:max-w-containerXLarge px-[5%] py-[120px]">
       <div className="grid gap-14 @tablet:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] @tablet:gap-20">
         <div>
           <RevealGroup className="mb-6">

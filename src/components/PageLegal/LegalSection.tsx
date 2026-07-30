@@ -18,7 +18,7 @@ interface LegalSectionProps {
 
 export function LegalSection({ content, currentHref }: LegalSectionProps) {
   return (
-    <section className="mx-auto max-w-[800px] px-[5%] pb-[100px] pt-[100px]">
+    <section className="mx-auto max-w-[900px] @UltraWide:max-w-[1100px] px-[5%] pb-[100px] pt-[100px]">
       <nav aria-label="Documentos legais" className="mb-8 flex gap-2">
         {legalNav.map((item) => {
           const isActive = item.href === currentHref;

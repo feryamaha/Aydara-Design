@@ -46,7 +46,7 @@ export function CtaBlock({ heading, cta, size = "lg", className = "" }: CtaBlock
 
   return (
     <div
-      className={`flex flex-col items-start rounded-card bg-ink px-[5%] ${
+      className={`mx-auto flex max-w-containerLarge @UltraWide:max-w-containerXLarge flex-col items-start rounded-card bg-ink px-[5%] ${
         isLarge ? "gap-9 py-[72px]" : "gap-6 py-12"
       } ${className}`}
     >

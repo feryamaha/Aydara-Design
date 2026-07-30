@@ -11,7 +11,7 @@ import { services, servicesHeading } from "@/data";
 
 export function Services() {
   return (
-    <section className="mx-auto max-w-containerLarge px-[5%] pb-[100px] pt-[120px]">
+    <section className="mx-auto max-w-containerLarge @UltraWide:max-w-containerXLarge px-[5%] pb-[100px] pt-[120px]">
       <RevealGroup>
         <RevealItem className="mb-4">
           <p className="font-mono text-[12px] uppercase tracking-[0.1em] text-ink2">

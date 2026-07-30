@@ -7,7 +7,7 @@ import { uiStrings } from "@/data";
 
 export default function NotFound() {
   return (
-    <section className="mx-auto max-w-containerLarge px-[5%] pb-[120px] pt-[120px]">
+    <section className="mx-auto max-w-containerLarge @UltraWide:max-w-containerXLarge px-[5%] pb-[120px] pt-[120px]">
       <div className="flex max-w-[64ch] flex-col gap-6">
         <span className="font-mono text-[14px] text-primary-500">404</span>
         <h1 className="text-fluid-section font-bold text-ink">

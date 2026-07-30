@@ -56,7 +56,7 @@ export function Header() {
         }`}
       >
         <div
-          className={`mx-auto flex max-w-containerLarge items-center justify-between gap-6 px-[5%] transition-[height] duration-[350ms] ease-editorial ${heightClass}`}
+          className={`mx-auto flex max-w-containerLarge @UltraWide:max-w-containerXLarge items-center justify-between gap-6 px-[5%] transition-[height] duration-[350ms] ease-editorial ${heightClass}`}
         >
           <Link href="/" aria-label="Aydara, início" className="flex items-center">
             {/*

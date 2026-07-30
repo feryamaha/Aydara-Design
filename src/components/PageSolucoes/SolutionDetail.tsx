@@ -24,7 +24,7 @@ interface SolutionDetailProps {
 
 export function SolutionDetail({ service }: SolutionDetailProps) {
   return (
-    <section className="mx-auto max-w-[1000px] px-[5%] pb-[120px] pt-[100px]">
+    <section className="mx-auto max-w-[1200px] @UltraWide:max-w-[1400px] px-[5%] pb-[120px] pt-[100px]">
       <Link
         href="/solucoes"
         className="mb-10 inline-flex items-center gap-2 text-[14px] font-medium text-ink2 no-underline transition-colors hover:text-ink"

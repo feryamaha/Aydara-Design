@@ -6,7 +6,7 @@ export function Container({ children, className = "", variant }: ContainerProps)
 
   return (
     <div
-      className={`container max-w-containerLarge mx-auto ${paddingClasses} ${className}`}
+      className={`container max-w-containerLarge @UltraWide:max-w-containerXLarge mx-auto ${paddingClasses} ${className}`}
     >
       {children}
     </div>
