@@ -1,12 +1,10 @@
 "use client";
 
-import Link from "next/link";
 import { useMemo, useState } from "react";
 import { motion } from "framer-motion";
 import { RevealGroup, RevealItem } from "@/components/shared/Reveal";
-import { ProjectVisual } from "./ProjectVisual";
-import { Icon } from "@/scripts/Icon";
-import { projectCategories, projectCategoryLabel, projectFilterAllLabel } from "@/data";
+import { ProjectCard } from "./ProjectCard";
+import { projectCategories, projectFilterAllLabel } from "@/data";
 import type { ProjectCategory, SafeProject } from "@/types";
 
 /**
@@ -83,45 +81,16 @@ export function ProjectGrid({ projects }: ProjectGridProps) {
         ))}
       </RevealGroup>
 
-      <div className="grid gap-6 @mobile:grid-cols-2">
+      <div className="grid gap-5 @mobile:grid-cols-2">
         {visiveis.map((project, index) => (
           <motion.div
             key={project.slug}
             layout
-            initial={{ opacity: 0, y: 26 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, ease: EASE, delay: (index % 4) * 0.07 }}
+            initial={{ opacity: 0, y: 56, scale: 0.94 }}
+            animate={{ opacity: 1, y: 0, scale: 1 }}
+            transition={{ duration: 0.9, ease: EASE, delay: (index % 4) * 0.1 }}
           >
-            <Link
-              href={`/projetos/${project.slug}`}
-              className="group flex h-full flex-col overflow-hidden rounded-[18px] border border-line bg-neutral-25 no-underline transition-[border-color,transform,box-shadow] duration-[350ms] ease-editorial hover:-translate-y-1 hover:border-primary-400 hover:shadow-lift"
-            >
-              <div className="relative aspect-[16/10] w-full overflow-hidden">
-                <ProjectVisual
-                  slug={project.slug}
-                  category={project.category}
-                  className="h-full w-full transition-transform duration-[600ms] ease-editorial group-hover:scale-[1.04]"
-                />
-              </div>
-
-              <div className="flex items-end justify-between gap-6 p-7">
-                <div className="flex flex-col gap-2">
-                  <h2 className="text-[clamp(1.15rem,1.8vw,1.5rem)] font-semibold leading-[1.25] tracking-[-0.02em] text-ink">
-                    {project.title}
-                  </h2>
-                  <p className="font-mono text-[12px] text-ink2">
-                    {projectCategoryLabel[project.category]} · {project.year}
-                  </p>
-                </div>
-
-                <span
-                  aria-hidden="true"
-                  className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-line text-ink2 transition-[background-color,border-color,color,transform] duration-300 ease-editorial group-hover:-translate-y-[3px] group-hover:translate-x-[3px] group-hover:border-ink group-hover:bg-ink group-hover:text-paper"
-                >
-                  <Icon name="iconArrowUpRight" size={16} />
-                </span>
-              </div>
-            </Link>
+            <ProjectCard project={project} />
           </motion.div>
         ))}
       </div>

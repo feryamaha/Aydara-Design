@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { ProjectDetail } from "@/components/PageProjetos/ProjectDetail";
-import { getProjectBySlug, projects, siteConfig } from "@/data";
+import { getOtherProjects, getProjectBySlug, projects, siteConfig } from "@/data";
 import { resolveProjectDisclosure } from "@/lib/project-disclosure";
 
 interface PageProps {
@@ -32,6 +32,11 @@ export default async function ProjetoPage({ params }: PageProps) {
 
   // trava de sigilo: a UI so recebe a projecao segura
   const safeProject = resolveProjectDisclosure(project);
+  const outros = getOtherProjects(slug).map((outro) => ({
+    slug: outro.slug,
+    title: outro.title,
+    category: outro.category,
+  }));
 
-  return <ProjectDetail project={safeProject} />;
+  return <ProjectDetail project={safeProject} outros={outros} />;
 }

@@ -1,4 +1,7 @@
 export type {
+  CaseBlock,
+  CaseFact,
+  CaseFeature,
   Disclosure,
   Project,
   ProjectCategory,

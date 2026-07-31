@@ -17,27 +17,39 @@ export const seoRoutes: readonly SeoRoute[] = [
   },
   {
     path: "/solucoes/sites",
-    title: "Sites e landing pages | Aydara",
+    title: "Sites | Aydara",
     description:
-      "Sites institucionais, landing pages de alta conversão e páginas de campanha, com performance medida na entrega.",
+      "Sites institucionais, one pages e portais de conteúdo, com velocidade e acessibilidade medidas na entrega.",
+  },
+  {
+    path: "/solucoes/landing-pages",
+    title: "Landing pages | Aydara",
+    description:
+      "Landing pages de alta conversão, com página de ação única, formulário enxuto e conversão rastreada.",
   },
   {
     path: "/solucoes/sistemas",
-    title: "Sistemas, dashboards e portais | Aydara",
+    title: "Sistemas | Aydara",
     description:
-      "Portais autenticados multi-perfil, dashboards operacionais e sistemas de gestão sob medida.",
+      "Portais autenticados multi-perfil e sistemas de gestão sob medida, com acesso controlado e trilha de auditoria.",
   },
   {
-    path: "/solucoes/modernizacao",
-    title: "Rebrand e modernização de software | Aydara",
+    path: "/solucoes/dashboards",
+    title: "Dashboards | Aydara",
     description:
-      "Diagnóstico técnico, refatoração, redesenho de UX e UI e migração de stack, sem parar a operação.",
+      "Painéis operacionais que apoiam decisão, com origem declarada em cada indicador e alerta com caminho de ação.",
   },
   {
-    path: "/solucoes/automacoes",
-    title: "Automações e integrações de IA | Aydara",
+    path: "/solucoes/app-mobile",
+    title: "App mobile | Aydara",
     description:
-      "Agentes sobre a sua base, extração de dados de documentos e automação de fluxo, com revisão humana.",
+      "Aplicativos projetados para a mão, a pressa e a rede instável, com trabalho offline e sincronização.",
+  },
+  {
+    path: "/solucoes/ia",
+    title: "Integração com IA | Aydara",
+    description:
+      "IA sobre a sua informação, com fonte à vista, recusa explícita quando não sabe e aprovação humana no irreversível.",
   },
   {
     path: "/projetos",

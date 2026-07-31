@@ -50,28 +50,40 @@ export function Header() {
     <>
       <header
         className={`sticky top-0 z-[70] backdrop-blur-[10px] transition-[background-color,border-color] duration-300 ${
-          scrolled
-            ? "border-b border-line bg-base/[0.92]"
-            : "border-b border-line/60 bg-base/85"
+          scrolled ? "bg-base/[0.92]" : "bg-base/85"
         }`}
       >
         <div
           className={`mx-auto flex max-w-containerLarge @UltraWide:max-w-containerXLarge items-center justify-between gap-6 px-[5%] transition-[height] duration-[350ms] ease-editorial ${heightClass}`}
         >
-          <Link href="/" aria-label="Aydara, início" className="flex items-center">
+          <Link
+            href="/"
+            aria-label="Aydara, início"
+            className="group flex items-center gap-2.5"
+          >
             {/*
-            `width` e `height` sao o tamanho de exibicao na proporcao real do arquivo
-            (2400x600, ou seja 4:1). Passar as dimensoes intrinsecas gigantes fazia o
-            `max-width:100%` de `globals.css` esmagar a imagem contra a altura fixa.
-          */}
+              O simbolo e quadrado (256x256), por isso `width` e `height` iguais: passar
+              194x64 aqui declarava uma proporcao que o arquivo nao tem.
+              `alt` vazio de proposito: o nome ja e dito pelo wordmark ao lado e pelo
+              `aria-label` do link, e repetir faria o leitor de tela anunciar duas vezes.
+            */}
             <Image
-              src="/assets/img/aydara-logo-black.png"
-              alt="Aydara, Design & Tecnologia"
-              width={176}
-              height={44}
+              src="/assets/img/aydara-favicon-black.png"
+              alt=""
+              width={64}
+              height={64}
               priority
-              className="h-11 w-auto object-contain"
+              className="h-8 w-8 object-contain"
             />
+            {/*
+              Tamanho fixo de 26px. Antes havia `text-fluid-display` junto de `text-2xl`
+              no mesmo elemento: sao duas classes da mesma propriedade, a display de ate
+              9rem vencia, e o wordmark saia com quase 100px de altura dentro de um header
+              de 84px.
+            */}
+            <span className="block select-none text-[26px] font-semibold leading-none tracking-[-0.05em] text-ink transition-colors duration-300 group-hover:text-primary-700">
+              aydara
+            </span>
           </Link>
 
           <nav

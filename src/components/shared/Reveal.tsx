@@ -25,43 +25,46 @@ export type RevealPreset = "rise" | "blur" | "scale" | "mask" | "fade";
 const EASE: [number, number, number, number] = [0.16, 1, 0.3, 1];
 
 const PRESETS: Record<RevealPreset, Variants> = {
-  /** padrao das dobras: sobe 24px */
+  /**
+   * Padrao das dobras. Deslocamento de 64px, nao 24: a versao anterior era tao curta
+   * que, rolando, o movimento nao era perceptivel, que foi a reclamacao do Fernando.
+   */
   rise: {
-    hidden: { opacity: 0, y: 24 },
-    visible: { opacity: 1, y: 0, transition: { duration: 0.7, ease: EASE } },
+    hidden: { opacity: 0, y: 64 },
+    visible: { opacity: 1, y: 0, transition: { duration: 0.85, ease: EASE } },
   },
-  /** bloco de texto denso: sobe com desfoque curto */
+  /** bloco de texto denso: sobe de mais longe, com desfoque forte que limpa na chegada */
   blur: {
-    hidden: { opacity: 0, y: 28, filter: "blur(8px)" },
+    hidden: { opacity: 0, y: 72, filter: "blur(14px)" },
     visible: {
       opacity: 1,
       y: 0,
       filter: "blur(0px)",
-      transition: { duration: 0.85, ease: EASE },
+      transition: { duration: 1, ease: EASE },
     },
   },
-  /** cartao e midia: cresce de 0.96 */
+  /** cartao e midia: entra menor e mais baixo, para o crescimento ser visivel */
   scale: {
-    hidden: { opacity: 0, y: 24, scale: 0.96 },
+    hidden: { opacity: 0, y: 56, scale: 0.9 },
     visible: {
       opacity: 1,
       y: 0,
       scale: 1,
-      transition: { duration: 0.8, ease: EASE },
+      transition: { duration: 0.95, ease: EASE },
     },
   },
   /** linha de titulo, sobe de dentro de um recorte */
   mask: {
-    hidden: { y: "110%" },
-    visible: { y: "0%", transition: { duration: 0.9, ease: EASE } },
+    hidden: { y: "115%" },
+    visible: { y: "0%", transition: { duration: 1, ease: EASE } },
   },
   fade: {
     hidden: { opacity: 0 },
-    visible: { opacity: 1, transition: { duration: 0.9, ease: EASE } },
+    visible: { opacity: 1, transition: { duration: 1, ease: EASE } },
   },
 };
 
-const VIEWPORT = { once: true, amount: 0.15 } as const;
+const VIEWPORT = { once: true, amount: 0.2, margin: "0px 0px -80px 0px" } as const;
 
 interface RevealProps {
   children: ReactNode;
@@ -122,7 +125,7 @@ export function RevealGroup({
   children,
   className,
   preset = "rise",
-  stagger = 0.09,
+  stagger = 0.14,
   delay = 0,
 }: RevealProps) {
   const filhos = Children.map(children, (filho) => {
@@ -161,7 +164,7 @@ export function RevealLines({ lines, className = "", as = "h2" }: RevealLinesPro
   return (
     <Tag
       className={className}
-      variants={{ hidden: {}, visible: { transition: { staggerChildren: 0.08 } } }}
+      variants={{ hidden: {}, visible: { transition: { staggerChildren: 0.12 } } }}
       initial="hidden"
       whileInView="visible"
       viewport={VIEWPORT}

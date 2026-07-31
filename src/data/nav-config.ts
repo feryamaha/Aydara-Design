@@ -20,10 +20,12 @@ export const headerCta: CtaLink = {
 
 /** Rotulos curtos do rodape, literais do prototipo. */
 export const footerSolutions: readonly NavItem[] = [
-  { label: "Sites e landing pages", href: "/solucoes/sites" },
-  { label: "Sistemas, dashboards e portais", href: "/solucoes/sistemas" },
-  { label: "Rebrand e modernização", href: "/solucoes/modernizacao" },
-  { label: "Automações e IA", href: "/solucoes/automacoes" },
+  { label: "Sites", href: "/solucoes/sites" },
+  { label: "Landing pages", href: "/solucoes/landing-pages" },
+  { label: "Sistemas", href: "/solucoes/sistemas" },
+  { label: "Dashboards", href: "/solucoes/dashboards" },
+  { label: "App mobile", href: "/solucoes/app-mobile" },
+  { label: "Integração com IA", href: "/solucoes/ia" },
 ] as const;
 
 export const legalNav: readonly NavItem[] = [

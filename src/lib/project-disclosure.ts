@@ -41,6 +41,17 @@ export function resolveProjectDisclosure(project: Project): SafeProject {
     delivery: project.delivery,
     capabilities: project.capabilities,
     media,
+    cover: project.cover,
+    intro: project.intro,
+    facts: project.facts,
+    scenarioTitle: project.scenarioTitle,
+    scenarioBody: project.scenarioBody,
+    challengesTitle: project.challengesTitle,
+    challenges: project.challenges,
+    blocks: project.blocks,
+    features: project.features,
+    resultsTitle: project.resultsTitle,
+    resultsBody: project.resultsBody,
     redacted: !disclosable && (removedFields > 0 || removedMedia > 0),
   };
 

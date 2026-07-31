@@ -35,10 +35,12 @@ export const contactFieldLabels = {
 
 export const frontOptions: readonly SelectOption[] = [
   { value: "", label: "Qual frente te interessa?" },
-  { value: "sites", label: "Sites e landing pages" },
-  { value: "sistemas", label: "Sistemas, dashboards e portais" },
-  { value: "modernizacao", label: "Rebrand e modernização de software" },
-  { value: "automacoes", label: "Automações inteligentes e integrações de IA" },
+  { value: "sites", label: "Sites" },
+  { value: "landing-pages", label: "Landing pages" },
+  { value: "sistemas", label: "Sistemas" },
+  { value: "dashboards", label: "Dashboards" },
+  { value: "app-mobile", label: "App mobile" },
+  { value: "ia", label: "Integração com IA" },
   { value: "nao-sei", label: "Ainda não sei" },
 ] as const;
 

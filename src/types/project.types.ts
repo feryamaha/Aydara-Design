@@ -9,7 +9,22 @@
 
 export type Disclosure = "public" | "anonymized" | "own_product";
 
-export type ServiceFront = "sites" | "sistemas" | "modernizacao" | "automacoes";
+/**
+ * As frentes de servico da Aydara. Ordem literal do Fernando em 30/07/2026, que substitui
+ * as quatro frentes anteriores (AGENTS.md invariante 5, emendada por esta ordem):
+ * Sites, Landing pages, Sistemas, Dashboards, App mobile e Integracao com IA.
+ * "Automacoes" saiu: o que a Aydara presta e integracao com IA, que nao e a mesma coisa.
+ *
+ * Sao os mesmos seis slugs de `ProjectCategory`, de proposito: cada frente de servico tem
+ * um case correspondente em /projetos.
+ */
+export type ServiceFront =
+  | "sites"
+  | "landing-pages"
+  | "sistemas"
+  | "dashboards"
+  | "app-mobile"
+  | "ia";
 
 /**
  * Categoria do que foi entregue, **agnostica de setor, de stack e de linguagem**.
@@ -23,15 +38,46 @@ export type ServiceFront = "sites" | "sistemas" | "modernizacao" | "automacoes";
 export type ProjectCategory =
   | "sites"
   | "landing-pages"
-  | "dashboards"
   | "sistemas"
-  | "software"
-  | "automacoes"
+  | "dashboards"
+  | "app-mobile"
   | "ia";
 
 export interface ProjectCategoryMeta {
   slug: ProjectCategory;
   label: string;
+}
+
+/**
+ * Bloco de entregavel dentro do case, no padrao de `auclandesign.com/cases/Owna`:
+ * etiqueta curta, disciplina, titulo forte e narrativa. E o que da a estrutura mais rica
+ * que a da Insany, que trabalha so com narrativa linear.
+ */
+export interface CaseBlock {
+  id: string;
+  /** etiqueta curta, ex.: "Descoberta" */
+  eyebrow: string;
+  /** disciplina, ex.: "Design de produto" */
+  discipline: string;
+  title: string;
+  body: string;
+}
+
+/** Item numerado da lista de entregaveis, o gesto "1 2 3 4" da Auclan. */
+export interface CaseFeature {
+  number: string;
+  title: string;
+  body: string;
+}
+
+/**
+ * Ficha tecnica do topo do case, no padrao da Insany: Ano, Industria, Servico, Solucao.
+ * A Aydara nao publica industria de cliente (invariante 12), entao o campo equivalente
+ * aqui e o tipo de entrega.
+ */
+export interface CaseFact {
+  label: string;
+  value: string;
 }
 
 export interface ProjectMedia {
@@ -63,6 +109,26 @@ export interface Project {
    */
   capabilities: readonly string[];
   media?: readonly ProjectMedia[];
+
+  /** capa do cartao e do topo do case */
+  cover: string;
+  /** frase de abertura do case, equivalente a "Introducao" da Insany */
+  intro: string;
+  /** ficha tecnica do topo */
+  facts: readonly CaseFact[];
+  /** o cenario, equivalente a "O cenario" da Insany */
+  scenarioTitle: string;
+  scenarioBody: string;
+  /** o que precisa ser resolvido, equivalente a "Desafios" da Insany */
+  challengesTitle: string;
+  challenges: readonly string[];
+  /** blocos por entregavel, o gesto da Auclan */
+  blocks: readonly CaseBlock[];
+  /** lista numerada de entregaveis, o gesto da Auclan */
+  features: readonly CaseFeature[];
+  /** fecho, equivalente a "Resultados" da Insany */
+  resultsTitle: string;
+  resultsBody: string;
 }
 
 /**
@@ -82,6 +148,17 @@ export interface SafeProject {
   delivery: readonly string[];
   capabilities: readonly string[];
   media: readonly ProjectMedia[];
+  cover: string;
+  intro: string;
+  facts: readonly CaseFact[];
+  scenarioTitle: string;
+  scenarioBody: string;
+  challengesTitle: string;
+  challenges: readonly string[];
+  blocks: readonly CaseBlock[];
+  features: readonly CaseFeature[];
+  resultsTitle: string;
+  resultsBody: string;
   /** true quando a trava removeu algum campo de marca */
   redacted: boolean;
 }

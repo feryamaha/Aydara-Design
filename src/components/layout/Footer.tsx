@@ -1,4 +1,5 @@
 import Link from "next/link";
+import Image from "next/image";
 import { Icon } from "@/scripts/Icon";
 import { RevealGroup, RevealItem } from "@/components/shared/Reveal";
 import {
@@ -145,8 +146,15 @@ export function Footer() {
             <Link
               href="/"
               aria-label="Aydara, voltar ao início"
-              className="block no-underline"
+              className="block no-underline flex items-center"
             >
+              <Image
+                src="/assets/img/aydara-favicon-black.png"
+                alt="Aydara, Design & Tecnologia"
+                width={194}
+                height={64}
+                priority
+              />
               <span className="block select-none text-fluid-display font-semibold text-ink transition-colors duration-300 hover:text-primary-700">
                 aydara
               </span>

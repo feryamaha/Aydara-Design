@@ -1,20 +1,23 @@
 import type { SectionHeading, Service, ServiceFront } from "@/types";
 
 /**
- * As quatro frentes, imutaveis sem ordem literal do Fernando (AGENTS.md invariante 5).
+ * As **seis frentes de servico** da Aydara. Ordem literal do Fernando em 30/07/2026:
+ * Sites, Landing pages, Sistemas, Dashboards, App mobile e Integracao com IA.
  *
- * Copy literal de `claude-design-nova-ui-aydara/`:
- *   - `intro` da Home: `Home.dc.html:300-303`
- *   - `introShort` e detalhe: `Solucoes.dc.html:107-136`
- * As unicas alteracoes sao as substituicoes de pontuacao da R-C1 da SPEC_002:
- * itens 2, 3 e 4 (travessao para virgula nas frentes 002, 003 e 004).
- * `notIncluded` vem do conteudo anterior do repositorio, porque a propria copy do
- * prototipo (`Solucoes.dc.html:22`) promete "o que entra, o que nao entra e os sinais".
+ * Substitui as quatro frentes anteriores e emenda a invariante 5 do `AGENTS.md`.
+ * "Automacoes" saiu do catalogo: o que a Aydara presta e **integracao com IA**, que nao e
+ * a mesma coisa.
+ *
+ * Os slugs sao os mesmos de `ProjectCategory`, de proposito: cada frente de servico tem o
+ * case correspondente em /projetos, e o par se mantem sozinho.
+ *
+ * Copy no tom de `auclandesign.com/oque-fazemos`: problema e resultado do cliente, sem
+ * citar linguagem, framework ou setor.
  */
 
 export const servicesHeading: SectionHeading = {
   eyebrow: "O que fazemos",
-  title: "Quatro frentes. Uma engenharia por trás de todas.",
+  title: "Seis frentes. Uma engenharia por trás de todas.",
 };
 
 export const solutionsPageHeading: SectionHeading = {
@@ -42,24 +45,23 @@ export const services: readonly Service[] = [
   {
     slug: "sites",
     number: "001",
-    title: "Sites e landing pages",
+    title: "Sites",
     shortTitle: "Sites",
     intro:
       "Quando o site não comunica ou não converte, a gente reconstrói a experiência inteira em cima de um objetivo: fazer a pessoa entender, confiar e avançar. Carregamento e conversão medidos na entrega, não prometidos.",
-    homeTags: ["Institucionais", "Landing pages", "One pages", "Páginas de campanha"],
+    homeTags: ["Institucionais", "One pages", "Portais de conteúdo", "Multi-idioma"],
     applications: [
-      "Institucionais",
-      "Landing pages de alta conversão",
+      "Sites institucionais",
       "One pages",
-      "Landing pages de lançamento",
-      "Páginas de campanha",
+      "Portais de conteúdo",
+      "Sites com área logada",
+      "Versão multi-idioma",
     ],
     detail: {
       included: [
         "Código-fonte e repositório seus desde o primeiro commit",
         "Deploy configurado e ambiente de homologação",
         "Formulário que valida de verdade e avisa a sua equipe a cada envio",
-        "Mapa de eventos de conversão rastreados",
         "Preparado para ser encontrado nas buscas",
         "Velocidade e acessibilidade medidas antes da entrega",
       ],
@@ -67,40 +69,75 @@ export const services: readonly Service[] = [
         "Redação do conteúdo original das páginas",
         "Produção de fotografia e vídeo",
         "Gestão de tráfego pago",
-        "Criação de peça criativa de campanha",
+      ],
+      signals: [
+        "O site não diz, em cinco segundos, o que a empresa faz",
+        "A empresa mudou e a página continua contando a história antiga",
+        "Cada atualização depende de chamar o fornecedor",
+        "O site não aparece para quem procura a solução que você vende",
+      ],
+      extraBlocks: [],
+    },
+  },
+  {
+    slug: "landing-pages",
+    number: "002",
+    title: "Landing pages",
+    shortTitle: "Landing pages",
+    intro:
+      "Uma landing page tem um trabalho só: transformar interesse em ação antes que ele esfrie. Tudo que não serve a essa decisão sai da página, inclusive o que é bonito.",
+    homeTags: ["Campanha", "Lançamento", "Captura de lead", "Teste A/B"],
+    applications: [
+      "Landing pages de alta conversão",
+      "Páginas de campanha",
+      "Páginas de lançamento",
+      "Captura de lead qualificado",
+      "Variações para teste",
+    ],
+    detail: {
+      included: [
+        "Página de ação única, sem saída lateral",
+        "Formulário enxuto, só com o que a equipe comercial usa",
+        "Eventos de conversão mapeados antes de publicar",
+        "Estrutura pronta para trocar título e oferta sem refazer a página",
+        "Peso da página controlado a cada entrega",
+      ],
+      notIncluded: [
+        "Gestão da mídia paga",
+        "Criação da peça criativa do anúncio",
+        "Redação da oferta comercial",
       ],
       signals: [
         "Você tem campanha rodando e o tráfego cai numa página genérica",
-        "O site atual não rastreia nenhuma conversão",
+        "A página atual não rastreia nenhuma conversão",
         "O carregamento lento está encarecendo seu custo por lead",
-        "O site não diz, em cinco segundos, o que a empresa faz",
+        "Ninguém sabe em que etapa a pessoa desiste",
       ],
       extraBlocks: [],
     },
   },
   {
     slug: "sistemas",
-    number: "002",
-    title: "Sistemas, dashboards e portais",
+    number: "003",
+    title: "Sistemas",
     shortTitle: "Sistemas",
     intro:
-      "Quando a operação roda em planilha, e-mail ou num sistema que ninguém entende mais, construímos a plataforma que sustenta o processo, com acesso por perfil, dado íntegro e arquitetura que o seu time consegue evoluir depois.",
-    homeTags: ["Dashboards", "Portais multi-perfil", "Sistemas de gestão", "Apps mobile"],
+      "Quando a operação roda em planilha, e-mail ou num sistema que ninguém entende mais, construímos a plataforma que sustenta o processo, com acesso por perfil, dado íntegro e estrutura que o seu time consegue evoluir depois.",
+    homeTags: ["Portais multi-perfil", "Gestão sob medida", "Área logada", "Integrações"],
     applications: [
-      "Dashboards operacionais",
       "Portais autenticados multi-perfil",
       "Sistemas de gestão sob medida",
       "Plataformas internas",
-      "Aplicações mobile",
+      "Áreas logadas de cliente",
+      "Integração entre sistemas existentes",
     ],
     detail: {
       included: [
         "Estrutura organizada para a próxima pessoa conseguir evoluir",
         "Cada perfil enxerga só o que lhe compete, checado onde o usuário não alcança",
-        "Design System reaproveitado entre as telas e os perfis",
+        "Trilha de auditoria consultável",
         "Segurança configurada, e não presumida",
-        "Documentação de como o sistema foi montado",
-        "Runbook de operação",
+        "Runbook das rotinas críticas",
       ],
       notIncluded: [
         "Migração de dado legado sem base documentada",
@@ -110,112 +147,143 @@ export const services: readonly Service[] = [
       signals: [
         "A operação inteira mora numa planilha compartilhada",
         "Controle de acesso é combinação verbal entre pessoas",
-        "Tipos diferentes de usuário disputam a mesma tela",
         "O fornecedor anterior sumiu e ninguém mexe no sistema",
+        "Quando alguém sai da empresa, o processo sai junto",
       ],
       extraBlocks: [],
     },
   },
   {
-    slug: "modernizacao",
-    number: "003",
-    title: "Rebrand e modernização de software",
-    shortTitle: "Modernização",
+    slug: "dashboards",
+    number: "004",
+    title: "Dashboards",
+    shortTitle: "Dashboards",
     intro:
-      "Quando ninguém quer mexer no sistema com medo de quebrar, entramos para entender o que existe, mostrar o risco real e modernizar por etapas, sem parar a operação e sem reescrever tudo por reflexo.",
-    homeTags: [
-      "Diagnóstico técnico",
-      "Refatoração",
-      "Redesenho de UX/UI",
-      "Modernização de base tecnológica",
-    ],
+      "Painel bom não é o que exibe mais número, é o que faz a pessoa saber o que fazer em seguida. Partimos da decisão que o painel precisa apoiar e só então escolhemos o gráfico.",
+    homeTags: ["Operacional", "Indicadores", "Alertas", "Visão executiva"],
     applications: [
-      "Diagnóstico técnico",
-      "Refatoração e reestruturação",
-      "Redesenho de UX e UI",
-      "Design System",
-      "Modernização de base tecnológica",
+      "Painéis operacionais",
+      "Indicadores de time e de área",
+      "Visão executiva consolidada",
+      "Alertas do que sai do esperado",
+      "Relatório exportável",
     ],
     detail: {
       included: [
-        "Leitura do código e da arquitetura",
-        "Avaliação de postura de segurança",
-        "Levantamento do que está desatualizado e expõe risco",
-        "Relatório com achados por severidade",
-        "Execução por etapas, cada uma verificada antes da seguinte",
-        "Plano de reversão por etapa",
+        "Lista escrita das decisões que o painel apoia",
+        "Origem e horário de atualização ao lado de cada indicador",
+        "Comparação com o período anterior e com o esperado",
+        "Alerta com caminho de ação, não só cor vermelha",
+        "Desempenho mantido com a base crescendo",
       ],
       notIncluded: [
-        "Reescrita completa sem diagnóstico prévio",
-        "Manutenção de tecnologia fora de suporte do fabricante",
-        "Garantia sobre código de terceiro não revisado",
+        "Limpeza de base sem regra de negócio definida",
+        "Licença de ferramenta de terceiro",
+        "Definição das metas do negócio",
       ],
       signals: [
-        "Ninguém quer mexer no sistema com medo de quebrar",
-        "O tempo de entrega de qualquer mudança cresce a cada trimestre",
-        "As dependências não são atualizadas há anos",
-        "Uma auditoria apontou problema e ninguém sabe por onde começar",
+        "A reunião discute qual número está certo, em vez de decidir",
+        "Ninguém sabe de onde vem cada métrica",
+        "O painel tem dezenas de indicadores e nenhuma ação sai dele",
+        "O relatório é montado à mão toda semana",
       ],
       extraBlocks: [],
     },
   },
   {
-    slug: "automacoes",
-    number: "004",
-    title: "Automações inteligentes e integrações de IA",
-    shortTitle: "Automações",
+    slug: "app-mobile",
+    number: "005",
+    title: "App mobile",
+    shortTitle: "App mobile",
     intro:
-      "Quando seu time gasta hora qualificada repetindo tarefa, automatizamos o que é regra e aplicamos IA só onde regra não resolve, sempre sobre os seus dados, com fonte citada e revisão humana antes do irreversível.",
-    homeTags: [
-      "Agentes sobre sua base",
-      "Extração de documentos",
-      "Automação de fluxo",
-      "Busca semântica",
-    ],
+      "No celular a pessoa está em pé, com uma mão, com pressa e às vezes sem sinal. Projetar para essa condição, e não para a mesa do escritório, é o que separa o app usado do app instalado e esquecido.",
+    homeTags: ["Equipe de campo", "Uso offline", "App de cliente", "Coleta em campo"],
     applications: [
-      "Agentes sobre sua base de conhecimento",
-      "Extração de dados de documentos",
-      "Automação de fluxo operacional",
-      "Busca semântica",
-      "Integração de IA em produto existente",
+      "Aplicativo para equipe de campo",
+      "App de relacionamento com cliente",
+      "Coleta de dado em operação",
+      "Extensão mobile de um sistema existente",
+      "Uso offline com sincronização",
     ],
     detail: {
       included: [
-        "Mapeamento do fluxo atual antes de automatizar",
-        "Resposta baseada na sua informação, sempre com a fonte à vista",
-        "Alguém do seu time aprova antes de qualquer passo sem volta",
-        "Registro de cada decisão automática, para auditar depois",
-        "Painel de uso, custo e qualidade",
+        "Ação principal no alcance do polegar",
+        "Preenchimento preservado quando a conexão cai",
+        "Entrada por câmera e leitura de código no lugar do teclado",
+        "Base única de regra com o restante do produto",
+        "Atualização sem quebrar quem está na versão anterior",
+      ],
+      notIncluded: [
+        "Conta e taxas das lojas de aplicativo",
+        "Campanha de aquisição de usuário",
+        "Suporte a aparelho fora de suporte do fabricante",
+      ],
+      signals: [
+        "A equipe de campo refaz o preenchimento quando o sinal cai",
+        "O app é o site espremido numa tela menor",
+        "O formulário é longo demais para quem está em pé",
+        "O dado só chega ao sistema no fim do dia, digitado de novo",
+      ],
+      extraBlocks: [],
+    },
+  },
+  {
+    slug: "ia",
+    number: "006",
+    title: "Integração com IA",
+    shortTitle: "Integração com IA",
+    intro:
+      "IA útil não é a que responde bonito, é a que responde sobre a sua informação, mostra de onde tirou e para antes do passo sem volta. Integramos com esse contrato, não com promessa de mágica.",
+    homeTags: [
+      "Busca na sua base",
+      "Leitura de documento",
+      "Apoio ao atendimento",
+      "Revisão humana",
+    ],
+    applications: [
+      "Busca e resposta sobre a sua base de conhecimento",
+      "Leitura e extração de dado de documento",
+      "Apoio ao atendimento com fonte citada",
+      "Classificação e triagem de entrada",
+      "IA acoplada a um produto que já existe",
+    ],
+    detail: {
+      included: [
+        "Resposta amarrada à fonte na sua base",
+        "Recusa explícita quando a base não sustenta a resposta",
+        "Aprovação humana antes de qualquer ação irreversível",
+        "Registro auditável de cada decisão automática",
+        "Painel de uso, custo e qualidade desde o primeiro dia",
       ],
       notIncluded: [
         "Promessa de acerto sem revisão humana",
         "Treinamento de modelo próprio de fundação",
-        "Automação de processo que ainda não existe documentado",
+        "Uso de dado de cliente para treinar modelo de terceiro",
       ],
       signals: [
         "Seu time responde a mesma pergunta várias vezes por dia",
         "Alguém digita à mão dado que já está num documento",
-        "O processo tem mais etapas de conferência que de execução",
-        "Você já tentou uma ferramenta genérica que não conhecia seu negócio",
+        "Você testou uma ferramenta genérica que não conhecia seu negócio",
+        "Ninguém consegue conferir de onde veio a resposta",
       ],
       extraBlocks: [],
     },
   },
 ] as const;
 
-/**
- * Paragrafo curto do indice de /solucoes, mais direto que o `intro` da Home.
- * Fonte: `Solucoes.dc.html:110,117,124,131`.
- */
+/** Paragrafo curto do indice de /solucoes, mais direto que o `intro`. */
 export const solutionIndexIntro: Readonly<Record<ServiceFront, string>> = {
   sites:
     "Quando o site não comunica ou não converte, reconstruímos a experiência inteira em cima de um objetivo: entender, confiar, avançar.",
+  "landing-pages":
+    "Quando a campanha traz gente e a página perde a venda, construímos uma página de ação única, rápida e medida.",
   sistemas:
     "Quando a operação roda em planilha ou num sistema que ninguém entende mais, construímos a plataforma que sustenta o processo.",
-  modernizacao:
-    "Quando ninguém quer mexer no sistema com medo de quebrar, entramos para entender o risco real e modernizar por etapas.",
-  automacoes:
-    "Quando seu time repete a mesma tarefa, automatizamos o que é regra e aplicamos IA só onde regra não resolve.",
+  dashboards:
+    "Quando a reunião discute qual número está certo em vez de decidir, construímos o painel que apoia a decisão.",
+  "app-mobile":
+    "Quando o trabalho acontece na rua e o app não acompanha, projetamos para a mão, a pressa e a rede instável.",
+  ia: "Quando a ferramenta genérica não conhece o seu negócio, integramos IA sobre a sua informação, com fonte à vista.",
 };
 
 export function getServiceBySlug(slug: string): Service | undefined {

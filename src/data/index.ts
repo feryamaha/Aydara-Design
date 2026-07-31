@@ -22,9 +22,11 @@ export {
   solutionsPageHeading,
 } from "./services";
 export {
+  getOtherProjects,
   getProjectBySlug,
   projectCategories,
   projectCategoryLabel,
+  projectCoverImage,
   projectDetailLabels,
   projectFilterAllLabel,
   projects,
