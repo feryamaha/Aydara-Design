@@ -1,21 +1,10 @@
 import type { SectionHeading } from "@/types";
 
-/**
- * Cabecalho de secao: etiqueta mono, titulo e subtitulo opcional.
- * Medidas de `claude-design-nova-ui-aydara/Home.dc.html:64-67,97-101,138-142`.
- *
- * `tone="dark"` inverte as cores para os blocos de fundo `black`.
- *
- * Observacao de token: `#FAF8F5` entra como `neutral-50`, e nao pelo alias `base`,
- * porque `text-base` ja e o tamanho de fonte base do config. O valor hexadecimal e o
- * mesmo.
- */
-
 interface SectionHeaderProps {
   heading: SectionHeading;
   tone?: "light" | "dark";
   className?: string;
-  /** largura maxima do bloco de texto, como no prototipo */
+
   maxWidthClass?: string;
 }
 

@@ -1,5 +1,3 @@
-/** Bloqueia esquema fora de https e host privado. Anti-SSRF. SPEC_001 R46. */
-
 const PRIVATE_HOST_PATTERNS = [
   /^localhost$/i,
   /^127\./,

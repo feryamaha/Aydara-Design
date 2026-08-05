@@ -1,24 +1,11 @@
 "use client";
 
+import { Container } from "@/components/ui/Container";
 import { RevealGroup, RevealItem, RevealLines } from "@/components/shared/Reveal";
 import { TabbedPanel, type TabbedPanelEntry } from "@/components/shared/TabbedPanel";
 import { whyCards, whyHeading } from "@/data";
 
-/**
- * Os tres motivos passam a viver num cartao com abas, por ordem do Fernando em
- * 30/07/2026, reaproveitando `Tabs`/`Tab` do Dashboard DentalUNI atraves de `TabbedPanel`.
- *
- * O ganho sobre as tres colunas anteriores: a pessoa le um motivo por vez, com o texto em
- * corpo maior, em vez de varrer tres blocos curtos em paralelo. E o mesmo movimento da
- * secao "Tempo, Custo, Entrega" do `insany.com.br`, que separa o rotulo curto do
- * conteudo.
- *
- * A etiqueta de cada aba sai de `card.tag` ("Na pratica · Tempo"), reduzida ao termo
- * final, que e o que distingue as tres.
- */
-
 function entryFromCard(card: (typeof whyCards)[number]): TabbedPanelEntry {
-  // "Na pratica · Tempo" -> rotulo "Tempo", mantendo o prefixo como kicker
   const partes = card.tag.split("·");
   const label = (partes[1] ?? card.tag).trim();
 
@@ -35,8 +22,8 @@ export function WhyAydara() {
   const entries = whyCards.map(entryFromCard);
 
   return (
-    <section className="bg-surface px-[5%] py-[120px]">
-      <div className="mx-auto max-w-containerLarge @UltraWide:max-w-containerXLarge">
+    <section className="bg-surface py-[120px]">
+      <Container>
         <div className="grid gap-14 @tablet:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] @tablet:gap-20">
           <div>
             <RevealGroup className="mb-6">
@@ -67,7 +54,7 @@ export function WhyAydara() {
             </RevealItem>
           </RevealGroup>
         </div>
-      </div>
+      </Container>
     </section>
   );
 }

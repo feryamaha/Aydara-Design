@@ -5,13 +5,6 @@ import { sendContactEmail } from "@/lib/mailer";
 import { checkRateLimit, resolveClientIp } from "@/lib/rate-limit";
 import { longContactSchema, shortContactSchema } from "@/schemas/contact.schema";
 
-/**
- * Superfície sensível. SPEC_001 R35.
- * Zod .strict() no corpo, rate limit por IP, honeypot e verificação temporal.
- * Sem CAPTCHA de terceiro. Sem SMTP configurado, valida, registra em log
- * estruturado e devolve 200 com delivered: false.
- */
-
 export const runtime = "nodejs";
 
 function fieldErrors(error: ZodError): Record<string, string> {

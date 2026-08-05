@@ -1,21 +1,12 @@
+import { Container } from "@/components/ui/Container";
 import { RevealGroup, RevealItem, RevealLines } from "@/components/shared/Reveal";
 import { aboutPrinciples, aboutPrinciplesHeading } from "@/data";
 
-/**
- * Bloco de principios de /sobre.
- *
- * A forma vem do "Nossos valores" de `auclandesign.com/sobre`, lido em 05/08/2026: pilares
- * curtos e nomeados no fim da pagina. O texto e proprio; de la se tomou a estrutura, nao a
- * redacao.
- *
- * Bloco escuro, seguindo o ritmo de pontuacao do site (AGENTS.md invariante 13).
- */
-
 export function AboutPrinciples() {
   return (
-    <section className="bg-black px-[5%] py-[100px]">
-      <div className="mx-auto max-w-containerLarge">
-        <RevealGroup className="mb-14 max-w-[52ch]">
+    <section className="bg-black py-[100px]">
+      <Container>
+        <RevealGroup className="mb-14">
           <RevealItem>
             <p className="mb-4 font-mono text-[12px] uppercase tracking-[0.1em] text-primary-300">
               {aboutPrinciplesHeading.eyebrow}
@@ -44,7 +35,7 @@ export function AboutPrinciples() {
                 <h3 className="text-[18px] font-semibold leading-[1.3] tracking-[-0.02em] text-paper">
                   {principle.title}
                 </h3>
-                <p className="max-w-[58ch] text-[16px] leading-[1.65] text-neutral-300">
+                <p className="text-[16px] leading-[1.65] text-neutral-300">
                   {principle.body}
                 </p>
               </article>
@@ -53,7 +44,7 @@ export function AboutPrinciples() {
         </RevealGroup>
 
         <div className="border-t border-neutral-800" />
-      </div>
+      </Container>
     </section>
   );
 }

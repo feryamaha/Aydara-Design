@@ -1,18 +1,17 @@
 "use client";
 
 import Link from "next/link";
+import { Container } from "@/components/ui/Container";
 import { Button } from "@/components/ui/Button";
 import { Icon } from "@/scripts/Icon";
 import { uiStrings } from "@/data";
 import { useMagnetic } from "@/hooks/shared/useMagnetic.hook";
 
-/** Alinhada a direcao nova: indice mono em acento e CTA em pilula. */
-
 export default function NotFound() {
   const magnetic = useMagnetic<HTMLButtonElement>();
 
   return (
-    <section className="mx-auto max-w-containerLarge @UltraWide:max-w-containerXLarge px-[5%] pb-[120px] pt-[120px]">
+    <Container as="section" className="pb-[120px] pt-[120px]">
       <div className="flex max-w-[64ch] flex-col gap-6">
         <span className="font-mono text-[14px] text-primary-500">404</span>
         <h1 className="text-fluid-section font-bold text-ink">
@@ -41,6 +40,6 @@ export default function NotFound() {
           </Link>
         </div>
       </div>
-    </section>
+    </Container>
   );
 }

@@ -2,12 +2,6 @@
 
 import { useCallback, useState } from "react";
 
-/**
- * Accordion do FAQ. Uma pergunta aberta por vez, a primeira aberta no carregamento,
- * e clicar na que esta aberta fecha tudo, exatamente como
- * `claude-design-nova-ui-aydara/Home.dc.html:358`.
- */
-
 const NONE_OPEN = -1;
 
 export interface FaqControl {

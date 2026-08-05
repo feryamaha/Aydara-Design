@@ -1,11 +1,6 @@
 import { Icon } from "@/scripts/Icon";
 import { contactChannels, siteConfig } from "@/data";
 
-/**
- * Coluna lateral de canais alternativos.
- * Medidas de `claude-design-nova-ui-aydara/Contato.dc.html:68-84`.
- */
-
 const linkClass =
   "flex items-center gap-3 text-[15px] font-medium text-ink no-underline transition-colors hover:text-primary-500";
 

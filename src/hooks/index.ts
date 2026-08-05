@@ -1,5 +1,3 @@
-/** Barrel unico da camada de hooks (Arquitetura-pastas-arquivos.md). */
-
 export {
   useSectionReveal,
   type SectionRevealResult,

@@ -50,16 +50,6 @@ export function Button({
         ? "text-secondary-200 font-normal gap-[12px] cursor-not-allowed"
         : "text-primary-500 font-medium leading-[140%] hover:underline underline-offset-4  gap-[8px] shadow-none"),
 
-      /**
-       * Adicoes Aydara: pilula do prototipo. Raio 50px, largura pelo conteudo.
-       *
-       * A cor clara e `text-paper`, NUNCA `text-base`: `base` tambem e chave de
-       * `fontSize` no config, entao `text-base` vira tamanho de fonte e a cor do texto
-       * permanece a herdada. Foi o que deixou este botao preto sobre preto.
-       *
-       * Hover medido em `claude-design-nova-ui-aydara/Home.dc.html:94,256`:
-       * o fundo vai para o acento e a transicao e de 250ms.
-       */
       variant === "pill" &&
       (disabled
         ? "rounded-pill w-auto justify-center gap-[8px] bg-line text-neutral-400 cursor-not-allowed"
@@ -90,7 +80,7 @@ export function Button({
 
   const mergedClassName = twMerge(
     classes,
-    className // Classes adicionais do usuário
+    className 
   );
 
   const { positionIcon: resolvedPositionIcon, processedChildren, autoIconName, onMouseEnter, onMouseLeave } = useButton({

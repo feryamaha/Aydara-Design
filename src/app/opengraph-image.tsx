@@ -1,23 +1,6 @@
 import { ImageResponse } from "next/og";
 import { siteConfig } from "@/data/site-config";
 
-/**
- * Imagem de compartilhamento.
- *
- * Unico lugar do projeto com estilo em objeto, e nao por classe: `ImageResponse` do
- * `next/og` renderiza por Satori, que nao le CSS de folha nem classe do Tailwind. A
- * excecao esta declarada na SPEC_002 (R7) e nao vale para nenhum componente de pagina.
- *
- * **Rebranding de 05/08/2026:** o simbolo deixou de ser o losango com recorte circular e
- * passou a ser o "A" de traco continuo entregue em
- * `public/assets/branding-aydara/aydara-symbol-light.svg`. O `d` e o mesmo daquele
- * arquivo, com o `translate(34,-20)` do original **ja somado as coordenadas**: o Satori
- * suporta mal `transform` em `path`, e a advertencia acima continua valendo.
- *
- * As cores tambem sairam da paleta antiga em tons quentes para os tokens reais de
- * `tailwind.config.ts`, que sao azuis.
- */
-
 export const alt = `${siteConfig.brand}, ${siteConfig.descriptor}`;
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
@@ -27,7 +10,6 @@ const INK = "#141926";
 const INK2 = "#565D6D";
 const ACCENT = "#24406B";
 
-/** traco do simbolo, com o translate do SVG de origem somado ponto a ponto */
 const SYMBOL_PATH =
   "M 182 368 C 156 380, 130 366, 134 340 C 138 314, 172 308, 184 332 " +
   "L 260 190 L 290 132 L 320 190 L 374 320 C 382 340, 366 358, 346 352";

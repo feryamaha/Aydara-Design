@@ -39,6 +39,17 @@ regras de linguagem vivem no perfil: `.devin/rules/nemesis-repo-profile.md`
 14. **Harness espelhado:** `.devin/` == `.claude/` (lei F10).
 15. **Disciplina epistemica:** evidencia antes de afirmacao; sem bajulacao.
 16. **Validacao UI humana:** apos telas materialmente novas, PARADA para validacao no browser antes de finishing.
+17. **ZERO COMENTARIOS EM CODIGO (ordem literal do Fernando, 05/08/2026).** Nenhum arquivo de codigo do projeto contem comentario. Nenhum. Vale para `src/**` e para os configs da raiz (`next.config.ts`, `tailwind.config.ts`, `postcss.config.js`, `next-env.d.ts`).
+    **Proibido sem excecao:** `//`, `/* */`, `/** */` (JSDoc), `{/* */}` (JSX), cabecalho de arquivo, comentario de secao, TODO, FIXME, comentario de linha, comentario explicativo, comentario de decisao, comentario de origem, comentario de medida, comentario de restricao.
+    **Nao ha comentario "funcional" que escape.** `/// <reference`, `biome-ignore`, `eslint-disable`, `ts-ignore`, `ts-expect-error`, `nosemgrep`: todos proibidos. Se algo so funciona com comentario, resolve-se de outro jeito ou pergunta-se ao Fernando.
+    **O agente confunde registro com comentario. Nao confunda.** Justificativa, decisao, evidencia, medida, origem e historico vao para a SPEC, o PLAN, a PR e o Trust Ledger. **Nunca** para dentro do arquivo de codigo. Codigo se explica pelo nome, nao por prosa ao lado.
+    **Verificacao mecanica** (deve retornar zero em qualquer sessao):
+    ```bash
+    bun /tmp/strip-check.ts $(find src -name "*.ts" -o -name "*.tsx" -o -name "*.js") \
+      next.config.ts tailwind.config.ts postcss.config.js next-env.d.ts
+    ```
+    Na falta do script, `grep -rn "//\|/\*" src/` conferido a mao contra strings e regex.
+    `[RESTRICAO: comentario introduzido em codigo = violacao, remover antes de responder]`
 
 ## 2.1 Contrato de autoridade (lembrete permanente ao agente)
 
@@ -195,3 +206,4 @@ git status --short
 - Reduzir o escopo de features sem ordem literal
 - **Reescrever componente que existe nos projetos de referencia. Copiar (`cp`) e so trocar token de cor**
 - Instalar hooks ou daemon globais neste projeto
+- **Escrever QUALQUER comentario em arquivo de codigo (invariante 17). Zero. Inclusive JSDoc, JSX e os ditos "funcionais"**

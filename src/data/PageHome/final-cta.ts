@@ -1,7 +1,5 @@
 import type { CtaLink, SectionHeading } from "@/types";
 
-/** Copy literal de `claude-design-nova-ui-aydara/Home.dc.html:206-211`. */
-
 export const finalCtaHeading: SectionHeading = {
   eyebrow: "Vamos conversar",
   title: "Não precisa ter tudo pronto",

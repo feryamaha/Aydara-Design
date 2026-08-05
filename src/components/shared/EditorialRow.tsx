@@ -2,22 +2,12 @@ import Link from "next/link";
 import { Icon } from "@/scripts/Icon";
 import { TagList } from "./TagList";
 
-/**
- * Linha editorial numerada, full-width, com seta que reage ao hover da linha inteira.
- * E a peca de Services na Home (`Home.dc.html:71-88`), herdada do indice da antiga
- * /solucoes (`Solucoes.dc.html:28-37`), unificada em /projetos em 05/08/2026.
- *
- * O prototipo controla o hover da seta por estado React (`hoveredService`). Aqui o
- * mesmo efeito sai de `group-hover`, que e CSS puro: sem estado, sem re-render, e
- * funciona igual com teclado atraves de `group-focus-visible`.
- */
-
 interface EditorialRowProps {
   number: string;
   title: string;
   body: string;
   tags?: readonly string[];
-  /** quando presente, a linha inteira e um link para a rota */
+
   href?: string;
   headingLevel?: "h2" | "h3";
 }
@@ -56,11 +46,15 @@ export function EditorialRow({
 
       {tags && tags.length > 0 ? (
         <div className="grid gap-6 @tablet:grid-cols-[1.3fr_1fr] @tablet:items-start">
-          <p className="max-w-[56ch] text-[16px] leading-[1.6] text-ink2 transition-colors duration-[250ms] ease-editorial group-hover:text-neutral-50/70">{body}</p>
+          <p className="max-w-[56ch] text-[16px] leading-[1.6] text-ink2 transition-colors duration-[250ms] ease-editorial group-hover:text-neutral-50/70">
+            {body}
+          </p>
           <TagList items={tags} />
         </div>
       ) : (
-        <p className="max-w-[64ch] text-[16px] leading-[1.55] text-ink2 transition-colors duration-[250ms] ease-editorial group-hover:text-neutral-50/70">{body}</p>
+        <p className="max-w-[64ch] text-[16px] leading-[1.55] text-ink2 transition-colors duration-[250ms] ease-editorial group-hover:text-neutral-50/70">
+          {body}
+        </p>
       )}
     </>
   );

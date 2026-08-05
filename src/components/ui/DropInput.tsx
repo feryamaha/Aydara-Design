@@ -62,12 +62,11 @@ export function DropInput<TFieldValues extends FieldValues = FieldValues>({
   return (
     <div className={`relative ${className}`} ref={dropdownRef}
     >
-      {/* Input hidden para RHF */}
+      
       {registerProps && (
         <input type="hidden" {...registerProps} value={currentValue || ""} />
       )}
 
-      {/* Campo visual (agora é um input editável) */}
       <input
         type="text"
         value={displayValue}
@@ -79,7 +78,6 @@ export function DropInput<TFieldValues extends FieldValues = FieldValues>({
         className={`w-full ${sizeClass} px-3 py-2 flex items-center gap-[8px] text-sm font-medium rounded-md border border-stroke-100 transition-colors focus:outline-none ${disabled ? "bg-neutral-50 text-neutral-500 cursor-not-allowed hover:bg-neutral-50" : "bg-white text-neutral-700 hover:bg-neutral-50"} ${triggerClassName ?? ""} ${className}`}
       />
 
-      {/* Ícone da seta (posicionado absolutamente) */}
       <div className="absolute right-4 top-1/2 -translate-y-1/2 pointer-events-none">
         <Icon
           name="iconArrow2Down"
@@ -87,7 +85,6 @@ export function DropInput<TFieldValues extends FieldValues = FieldValues>({
         />
       </div>
 
-      {/* Floating Label */}
       {hasLabel && (
         <label
           className={`absolute left-6 pointer-events-none transition-all duration-200 font-normal pb-2 -z-1 ${shouldShowLabel
@@ -101,7 +98,6 @@ export function DropInput<TFieldValues extends FieldValues = FieldValues>({
         </label>
       )}
 
-      {/* Dropdown Menu */}
       {isOpen && (
         <div className="absolute z-50 w-full mt-2 bg-white rounded-lg border border-stroke-100 shadow-[0_1px_2px_0_rgba(0,0,0,0.08),0_1px_2px_0_rgba(25,25,25,0.08)] max-h-[240px] overflow-y-auto">
           <div ref={dropdownListRef} className="p-[4px] flex flex-col gap-[4px]">
@@ -130,7 +126,6 @@ export function DropInput<TFieldValues extends FieldValues = FieldValues>({
         </div>
       )}
 
-      {/* Mensagem de erro */}
       {hasError && errorMessage && (
         <p className="text-accent-default text-sm mt-1">{errorMessage}</p>
       )}

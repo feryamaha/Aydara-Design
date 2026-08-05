@@ -1,16 +1,5 @@
 import type { SectionHeading, SelectOption } from "@/types";
 
-/**
- * Copy literal de `claude-design-nova-ui-aydara/Contato.dc.html:24-84`.
- * Substituicao de pontuacao da R-C1: item 12 (placeholder da mensagem, travessao para
- * virgula).
- *
- * O conjunto de campos aqui e a fonte: o formulario do prototipo tem nome, e-mail,
- * empresa, telefone, frente, mensagem, tamanho da operacao, prazo e consentimento.
- * `src/schemas/contact.schema.ts` foi alinhado a este conjunto (ver R33 e a decisao
- * registrada no relatorio do ciclo).
- */
-
 export const contactHeading: SectionHeading = {
   eyebrow: "Vamos conversar",
   title: "Não precisa ter tudo pronto",

@@ -3,14 +3,6 @@
 import { useCallback, useState } from "react";
 import type { KeyboardEvent } from "react";
 
-/**
- * Estado e navegacao por teclado de um conjunto de abas.
- *
- * O padrao WAI-ARIA de `tablist` exige seta esquerda e direita circulando entre as abas,
- * mais Home e End. `Tab.tsx`, copiado do Dashboard DentalUNI, resolve a aparencia; a
- * orquestracao fica aqui, fora da UI, como manda a convencao de UI separation.
- */
-
 export interface TabPanelControl<T extends string> {
   active: T;
   isActive: (value: T) => boolean;

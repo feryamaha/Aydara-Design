@@ -1,5 +1,3 @@
-/** Seção 0 de CONTEUDO-SITE.md. Trocar um dado do estúdio é editar só este arquivo. */
-
 export const siteConfig = {
   brand: "Aydara",
   descriptor: "Design & Tecnologia",

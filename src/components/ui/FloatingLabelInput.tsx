@@ -30,7 +30,7 @@ export function FloatingLabelInput<
   onlyLetters = false,
   onlyNumbers = false,
   allowAllCharacters = false,
-  mask, // agora aceitamos mask como prop
+  mask, 
 }: FloatingLabelInputProps<TFieldValues>) {
   const { registerProps, currentValue, uncontrolledValue, hasValue, shouldShowLabel, errorMessage, hasError, baseProps, handleChange, applyMask } =
     useFloatingLabelInput<TFieldValues>({

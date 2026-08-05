@@ -1,10 +1,3 @@
-/**
- * Etiquetas de aplicacao e de stack.
- * `size="sm"` e a etiqueta da linha da Home e do detalhe de projeto
- * (`Home.dc.html:83`, `Projetos.dc.html:76`).
- * `size="md"` e a da pagina de detalhe de solucao (`Solucoes.dc.html:56`).
- */
-
 interface TagListProps {
   items: readonly string[];
   size?: "sm" | "md";

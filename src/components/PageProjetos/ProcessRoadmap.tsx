@@ -1,21 +1,10 @@
 "use client";
 
 import { AnimatePresence, motion } from "framer-motion";
+import { Container } from "@/components/ui/Container";
 import { RevealGroup, RevealItem, RevealLines } from "@/components/shared/Reveal";
 import { useTabPanel } from "@/hooks/shared/useTabPanel.hook";
 import { processHeading, processSteps } from "@/data";
-
-/**
- * O processo em roadmap de cinco etapas, em bloco escuro.
- *
- * Ordem literal do Fernando em 05/08/2026: cartao com aba, no formato de road map, abaixo
- * do cartao dos tipos de projeto, porque o processo e identico para site, landing page,
- * app e dashboard e estava repetido dentro de cada um.
- *
- * O roadmap e a propria barra de abas: as cinco etapas ficam visiveis lado a lado, ligadas
- * pela linha do trilho, e clicar numa delas abre o que sai daquela etapa. Assim a pessoa le
- * o caminho inteiro de uma vez e aprofunda so onde quiser.
- */
 
 const EASE: [number, number, number, number] = [0.16, 1, 0.3, 1];
 
@@ -28,8 +17,8 @@ export function ProcessRoadmap() {
   if (!current) return null;
 
   return (
-    <section className="bg-base px-[5%] py-[100px]">
-      <div className="mx-auto max-w-containerLarge @UltraWide:max-w-containerXLarge">
+    <section className="bg-base py-[100px]">
+      <Container>
         <RevealGroup className="mb-14 max-w-[52ch]">
           <RevealItem>
             <p className="mb-4 font-mono text-[12px] uppercase tracking-[0.1em] text-ink2">
@@ -50,7 +39,6 @@ export function ProcessRoadmap() {
         </RevealGroup>
 
         <div className="overflow-hidden rounded-[18px] border border-line bg-black">
-          {/* trilho: as cinco etapas visiveis de uma vez, e cada uma e a aba */}
           <div
             role="tablist"
             aria-label="Etapas do processo"
@@ -93,7 +81,6 @@ export function ProcessRoadmap() {
                     {step.body}
                   </span>
 
-                  {/* marcador do trilho: acende na etapa ativa */}
                   <span
                     aria-hidden="true"
                     className={`absolute inset-x-0 bottom-0 h-[2px] transition-colors duration-300 ${
@@ -137,7 +124,7 @@ export function ProcessRoadmap() {
             </motion.div>
           </AnimatePresence>
         </div>
-      </div>
+      </Container>
     </section>
   );
 }

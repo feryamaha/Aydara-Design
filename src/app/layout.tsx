@@ -8,12 +8,6 @@ import { SkipLink } from "@/components/layout/SkipLink";
 import { getSeoByPath, siteConfig, uiStrings } from "@/data";
 import "./globals.css";
 
-/**
- * As duas familias do prototipo: Inter para tudo e Fragment Mono para etiqueta, indice
- * e metrica. Servidas por `next/font`, sem chamada a fonts.googleapis.com em runtime, o
- * que mantem a CSP fechada em `self`.
- */
-
 const inter = Inter({
   subsets: ["latin"],
   display: "swap",
@@ -38,14 +32,6 @@ export const metadata: Metadata = {
   },
   description: home?.description ?? siteConfig.positioning,
   alternates: { canonical: "/" },
-  /*
-    Marca nova (rebranding de 05/08/2026): o "A" de traco continuo. Duas entradas, uma por
-    esquema de cor do sistema, apontando para os arquivos entregues em
-    `public/assets/branding-aydara/`.
-
-    As entradas anteriores apontavam para `/icon.png` e `/icon-dark.png`, que **nao
-    existem** em `public/`: eram 404 desde que a pasta foi reorganizada.
-  */
   icons: {
     icon: [
       {
@@ -106,11 +92,6 @@ export default function RootLayout({
           <main id={uiStrings.mainLandmark}>{children}</main>
           <Footer />
         </MotionProvider>
-        {/*
-          JSON-LD como filho de texto, e nao por `dangerouslySetInnerHTML`: a regra R1 de
-          `aydara-security-rules.md` classifica aquele atributo como ERROR, e aqui ele nao
-          e necessario. O objeto e estatico e montado no servidor.
-        */}
         <script type="application/ld+json">{JSON.stringify(organizationJsonLd)}</script>
       </body>
     </html>

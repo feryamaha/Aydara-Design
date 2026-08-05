@@ -128,3 +128,19 @@ Repositorio novo, criado em 28 de julho de 2026. Nenhuma entrada graduada ainda.
 [2026-08-05] | ciclo=avulso-unificacao-projetos | skill=nemesis-outcome-gate | evento=portao-resultado | resultado=PARCIAL: deltas estaticos medidos (35.432.155 bytes do reel fora do caminho critico; 31 arquivos de public/ deixam de passar pelo proxy; laco de rAF ocioso de 60 fps para 0), mas o tempo de carregamento de pagina NAO foi medido | base=stat do movie-2.mp4, find em public/assets e public/icons, leitura do laco em HighlightCursor.tsx; a medida de runtime exige `bun run dev`, proibido ao agente pela invariante 3 do AGENTS.md, e cabe ao Fernando
 
 [2026-08-05] | ciclo=avulso-unificacao-projetos | skill=nemesis-tests | evento=parada-unica | resultado=Aguardando validacao do Fernando no browser antes de doc-sync e finishing | base=invariante 16 do AGENTS.md, telas materialmente novas em /projetos e /sobre
+
+[2026-08-05] | ciclo=SPEC_003-sistema-de-containers | skill=nemesis-critical-analysis | evento=veredito-p1 | resultado=PROSSEGUIR | base=7 sintomas medidos por comando antes de escrever a spec, entre eles `grep -rln "ui/Container" src/` vazio, provando que o componente existia sem nenhum consumidor
+
+[2026-08-05] | ciclo=SPEC_003-sistema-de-containers | skill=pre-writing-rule-control | evento=veredito-rule-control | resultado=PASS | base=6 regras do perfil conferidas; sensitive_surface=false; nenhuma tarefa executa git de escrita nem cria rota
+
+[2026-08-05] | ciclo=SPEC_003-sistema-de-containers | skill=nemesis-critical-analysis | evento=veredito-p2 | resultado=PROSSEGUIR | base=PLAN_003 cobre os 7 requisitos da SPEC_003, e as 14 tarefas so tocam arquivos de FILES INVOLVED
+
+[2026-08-05] | ciclo=SPEC_003-sistema-de-containers | skill=nemesis-tests | evento=validacao | resultado=PASS | base=`bun run typecheck` sem saida de erro; `biome check src` sem diagnostico nos 23 arquivos do ciclo; os 4 greps de aceite de R7 retornaram o esperado
+
+[2026-08-05] | ciclo=SPEC_003-sistema-de-containers | skill=nemesis-outcome-gate | evento=portao-resultado | resultado=PASS, delta medido por compilacao real do Tailwind | base=ANTES `@media (min-width:1929px){max-width:1760px}`; DEPOIS `@media (min-width:1441px){max-width:none}`; saida literal de `bunx tailwindcss` sobre o config de HEAD e sobre o config atual
+
+[2026-08-05] | ciclo=SPEC_003-sistema-de-containers | skill=nemesis-tests | evento=reconciliacao | resultado=gate=execucao deixou passar formatacao fora de escopo: `biome format --write src/app src/components` reformatou Tab.tsx, Tooltip.tsx, TooltipCardText.tsx e EditorialRow.tsx, que nao estavam em FILES INVOLVED. Detectado na releitura do git diff (lei F3) e revertido com `git checkout --` antes do relatorio | base=git diff --stat de 27 arquivos antes da reversao, 23 depois
+
+[2026-08-05] | ciclo=SPEC_003-sistema-de-containers | skill=nemesis-doc-sync | evento=validacao | resultado=NAO PRECISA | base=`grep -rln "container" AGENTS.md .devin/rules/ .claude/rules/ README.md` sem resultado
+
+[2026-08-05] | ciclo=SPEC_003-sistema-de-containers | skill=nemesis-tests | evento=parada-unica | resultado=Aguardando validacao do Fernando no browser antes do finishing | base=AGENTS.md invariante 16, mudanca de layout em todas as rotas

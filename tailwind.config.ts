@@ -14,14 +14,6 @@ export default {
   theme: {
     extend: {
       colors: {
-        /**
-         * Acento primario: azul profundo, proximo do preto.
-         * Ordem literal do Fernando em 30/07/2026: "paleta de cores azul mais escuro
-         * bem proximo de preto no site inteiro". Substitui o cobalto claro anterior.
-         *
-         * Uso por fundo: em fundo claro o acento e `primary-600`/`700`; em fundo escuro
-         * um azul quase preto desaparece, entao la se usa `primary-300`/`400`.
-         */
         primary: {
           25: "#F3F5F9",
           50: "#E6EAF2",
@@ -36,7 +28,7 @@ export default {
           900: "#070F1C",
           950: "#04080F",
         },
-        // neutros: claros frios no topo, azul quase preto na base
+
         neutral: {
           0: "#FFFFFF",
           25: "#FCFDFE",
@@ -52,7 +44,7 @@ export default {
           900: "#141926",
           950: "#0B0F19",
         },
-        // acento secundario verde-azulado
+
         accent2: {
           25: "#F2F8F7",
           50: "#E2F0EF",
@@ -67,21 +59,15 @@ export default {
           900: "#0B2423",
           950: "#061514",
         },
-        // aliases semanticos
+
         base: "#F7F8FA",
         surface: "#ECEEF3",
         line: "#DADEE7",
         ink: "#141926",
         ink2: "#565D6D",
-        /**
-         * `paper` e o mesmo valor de `base`, e existe por seguranca de nome:
-         * `base` tambem e chave de `fontSize`, entao `text-base` resolve como tamanho de
-         * fonte, nunca como cor. Para texto claro sobre escuro, usar `text-paper`.
-         * Foi exatamente essa colisao que deixou o CTA do hero com texto preto em fundo
-         * preto.
-         */
+
         paper: "#F7F8FA",
-        // fundo escuro do site: azul quase preto
+
         black: "#080B14",
         accent: {
           DEFAULT: "#24406B",
@@ -89,16 +75,6 @@ export default {
           light: "#E6EAF2",
         },
 
-        /**
-         * Camada de compatibilidade dos componentes copiados do Dashboard DentalUNI.
-         *
-         * Os arquivos de `src/components/ui/` vieram por copia literal e nao podem ser
-         * reescritos (AGENTS.md secao 10). Eles referenciam 25 tokens distintos que nao
-         * existiam neste config, em 58 ocorrencias, e o Tailwind nao acusa classe
-         * desconhecida: ela apenas nao gera CSS, e o componente renderiza sem cor.
-         * Estes escopos mapeiam aqueles nomes sobre a paleta Aydara, que e o caminho que
-         * a regra 1 do pedido determina: estender o config quando faltar um token.
-         */
         secondary: {
           0: "#FFFFFF",
           25: "#FCFDFE",
@@ -186,7 +162,7 @@ export default {
         "60": "0 4px 12px 0 rgba(11,15,25,0.14)",
         "69": "0 4px 16px 0 rgba(11,15,25,0.07), 0 2px 6px 0 rgba(11,15,25,0.09)",
         focus: "0 0 0 3px rgba(36,64,107,0.35)",
-        // elevacao de 6px dos cartoes de WhyAydara
+
         lift: "0 12px 28px -12px rgba(11,15,25,0.22)",
       },
       keyframes: {
@@ -221,11 +197,6 @@ export default {
         hero: "640px",
       },
 
-      /**
-       * Camadas de fundo medidas no prototipo (`claude-design-nova-ui-aydara/`).
-       * Vivem no config porque `repeating-linear-gradient` com virgula nao cabe em
-       * valor arbitrario de classe sem virar ilegivel.
-       */
       backgroundImage: {
         "hero-weave":
           "repeating-linear-gradient(115deg,#101524 0px,#101524 2px,#080B14 2px,#080B14 34px)",
@@ -233,16 +204,6 @@ export default {
           "linear-gradient(100deg,rgba(8,11,20,0.58) 10%,rgba(8,11,20,0.78) 55%,rgba(8,11,20,0.94) 100%)",
         "hero-rule":
           "linear-gradient(to right,rgba(255,255,255,0.5),rgba(255,255,255,0.1),transparent)",
-      },
-    },
-
-    container: {
-      center: true,
-      padding: "5%",
-      screens: {
-        containerFull: "100%",
-        containerLarge: "1440px",
-        containerXLarge: "1760px",
       },
     },
 
@@ -261,16 +222,6 @@ export default {
       "7xl": ["5.375rem", { lineHeight: "100%", letterSpacing: "-0.05em" }],
       "8xl": ["9rem", { lineHeight: "92%", letterSpacing: "-0.06em" }],
 
-      /**
-       * Escala fluida copiada dos `clamp()` do prototipo, valor por valor.
-       * Existe como token para que nenhuma pagina precise de `style` inline
-       * (regra 1 do pedido, R7 da SPEC_002).
-       */
-      /**
-       * Titulo display gigante, o gesto tipografico medido em `insany.com.br` em
-       * 30/07/2026: 144px a 161px num viewport de 1440, peso 600 e tracking -0.06em,
-       * ou seja cerca de 10vw. Usado em FAQ, no wordmark do rodape e nas aberturas.
-       */
       "fluid-display": [
         "clamp(3rem,10vw,11rem)",
         { lineHeight: "0.92", letterSpacing: "-0.06em" },
@@ -340,6 +291,8 @@ export default {
       "@laptop": { min: "1025px" },
       "@Desktop": { min: "1281px" },
       "@Desktop1440": { min: "1438px" },
+
+      "@wide": { min: "1441px" },
       "@LargeDesktop": { min: "1537px" },
       "@UltraWide": { min: "1929px" },
     },

@@ -1,21 +1,11 @@
 import type { FaqItem, SectionHeading } from "@/types";
 
-/**
- * FAQ refeito em 05/08/2026, ordem literal do Fernando.
- *
- * Saíram as duas perguntas de serviço que a Aydara não presta: modernização de sistema de
- * terceiro (faq-05 antiga) e automação com IA (faq-06 antiga). Entraram as perguntas que um
- * cliente de fato faz antes de contratar site, landing page, app ou dashboard, incluindo a
- * mais cara delas, se ele precisa mesmo de um app.
- */
-
 export const faqHeading: SectionHeading = {
   eyebrow: "Perguntas frequentes",
-  /** vira titulo display gigante na coluna da esquerda */
+
   title: "FAQ.",
 };
 
-/** Paragrafo curto sob o titulo display, no padrao de duas colunas. */
 export const faqIntro =
   "As perguntas que aparecem em toda primeira conversa, com as respostas que são dadas de verdade, e não as que soam melhor numa proposta.";
 

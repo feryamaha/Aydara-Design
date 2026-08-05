@@ -1,21 +1,5 @@
 import type { ProjectType, SafeProjectType } from "@/types";
 
-/**
- * Trava de sigilo. Requisito funcional, não disciplina de escrita.
- * AGENTS.md invariante 12, SPEC_001 R28 e R29.
- *
- * A marca do cliente só atravessa esta função quando as DUAS condições valem:
- *   disclosure === "public"  E  authorizationOnFile === true
- *
- * Fora disso, `clientName` e `clientLogo` são descartados e toda mídia com
- * `showsClientBrand: true` é removida. Como `SafeProjectType` não declara esses
- * campos, nenhum componente consegue lê-los: o vazamento vira erro de compilação.
- *
- * Os quatro tipos publicados hoje são `own_product` e não carregam marca nenhuma. A trava
- * permanece porque ela precisa existir ANTES do primeiro projeto de cliente entrar, e não
- * depois.
- */
-
 export function isBrandDisclosable(type: ProjectType): boolean {
   return type.disclosure === "public" && type.authorizationOnFile === true;
 }

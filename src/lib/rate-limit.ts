@@ -1,5 +1,3 @@
-/** Janela deslizante em memória por IP. SPEC_001 R34. */
-
 const WINDOW_MS = 10 * 60 * 1000;
 const MAX_HITS = 5;
 
@@ -40,7 +38,6 @@ export function resolveClientIp(headers: Headers): string {
   return headers.get("x-real-ip") ?? "desconhecido";
 }
 
-/** Só para teste e para o portão de resultado. */
 export function resetRateLimit(): void {
   hits.clear();
 }

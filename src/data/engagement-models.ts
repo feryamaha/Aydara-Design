@@ -1,11 +1,5 @@
 import type { EngagementModel, SectionHeading } from "@/types";
 
-/**
- * Os tres modelos de contratacao, que ocupam o lugar da tabela de precos
- * (AGENTS.md invariantes 6 e 7). Copy literal de
- * `claude-design-nova-ui-aydara/Home.dc.html:327-331`.
- */
-
 export const engagementHeading: SectionHeading = {
   eyebrow: "Como trabalhamos",
   title: "Método claro, adaptado ao seu contexto",
@@ -37,5 +31,4 @@ export const engagementModels: readonly EngagementModel[] = [
   },
 ] as const;
 
-/** Selo em `accent2` do cartao de Extensao de time. */
 export const engagementExclusiveLabel = "Exclusivo Aydara";

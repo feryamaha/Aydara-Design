@@ -1,21 +1,11 @@
 "use client";
 
+import { Container } from "@/components/ui/Container";
 import { Button } from "@/components/ui/Button";
 import { Icon } from "@/scripts/Icon";
 import { RevealLines } from "@/components/shared/Reveal";
 import { useMagnetic } from "@/hooks/shared/useMagnetic.hook";
 import type { CtaLink, SectionHeading } from "@/types";
-
-/**
- * Bloco escuro de chamada, o contraste invertido do resto do site.
- * `size="lg"` e o da Home (`Home.dc.html:203-213`), `size="md"` e o de /projetos e
- * /sobre (`Solucoes.dc.html:83-86`, `Sobre.dc.html:49-53`; a rota /solucoes foi unificada
- * em /projetos em 05/08/2026, o prototipo de origem continua sendo aquele).
- *
- * O CTA usa a variante `pill-invert` de `Button.tsx` e recebe os handlers magneticos,
- * que escrevem `transform` no proprio no. Como a variante nao usa auto-icone, sobrepor
- * `onMouseLeave` do `useButton` nao tem efeito colateral.
- */
 
 interface CtaBlockProps {
   heading: SectionHeading;
@@ -24,15 +14,10 @@ interface CtaBlockProps {
   className?: string;
 }
 
-/**
- * O titulo e sempre `h2`: o bloco aparece uma vez por pagina, sempre abaixo do `h1`.
- * O nivel deixou de ser configuravel quando a revelacao por mascara entrou, porque
- * `RevealLines` monta a tag por conta propria.
- */
 export function CtaBlock({ heading, cta, size = "lg", className = "" }: CtaBlockProps) {
   const magnetic = useMagnetic<HTMLButtonElement>();
   const isLarge = size === "lg";
-  // quebra o titulo em linhas de ate 3 palavras, para a revelacao por mascara
+
   const linhasTitulo = isLarge
     ? heading.title.split(" ").reduce<string[]>((linhas, palavra) => {
         const ultima = linhas[linhas.length - 1];
@@ -46,8 +31,8 @@ export function CtaBlock({ heading, cta, size = "lg", className = "" }: CtaBlock
     : [heading.title];
 
   return (
-    <div
-      className={`mx-auto flex max-w-containerLarge @UltraWide:max-w-containerXLarge flex-col items-start rounded-card bg-ink px-[5%] ${
+    <Container
+      className={`flex flex-col items-start rounded-card bg-ink ${
         isLarge ? "gap-9 py-[72px]" : "gap-6 py-12"
       } ${className}`}
     >
@@ -58,7 +43,6 @@ export function CtaBlock({ heading, cta, size = "lg", className = "" }: CtaBlock
           </p>
         ) : null}
 
-        {/* titulo entra por mascara, linha a linha */}
         <RevealLines
           lines={linhasTitulo}
           className={`${
@@ -88,6 +72,6 @@ export function CtaBlock({ heading, cta, size = "lg", className = "" }: CtaBlock
         {cta.label}
         <Icon name="iconArrowRight" size={18} aria-hidden="true" />
       </Button>
-    </div>
+    </Container>
   );
 }

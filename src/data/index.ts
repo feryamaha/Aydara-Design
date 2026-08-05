@@ -1,5 +1,3 @@
-/** Barrel unico da camada de dados (Arquitetura-pastas-arquivos.md). */
-
 export { siteConfig, type SiteConfig } from "./site-config";
 export {
   footerContactHeading,

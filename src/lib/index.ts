@@ -1,5 +1,3 @@
-/** Barrel unico da camada de logica e infraestrutura. */
-
 export { buildContentSecurityPolicy, createNonce } from "./csp";
 export { sendContactEmail, type DeliveryReason, type DeliveryResult } from "./mailer";
 export {

@@ -1,16 +1,3 @@
-/**
- * Lista de itens, separada por linha de 1px.
- *
- * O marcador **nao** e mais o `iconCheck` gerado: aquele SVG e um tique de traco fino em
- * 24x24 reduzido para 18px, que ficava frouxo e sujo ao lado do texto. No lugar entra um
- * losango de 7px, que e a propria forma do simbolo da marca, na cor de acento. Marcador
- * geometrico solido le melhor em corpo pequeno e amarra a lista a identidade.
- *
- * `tone="dark"` e a dos diferenciais sobre fundo escuro (`Home.dc.html:125-130`). La o
- * acento vai para `primary-300`, porque com a paleta nova um `primary-500` quase preto
- * desapareceria no fundo.
- */
-
 interface CheckListProps {
   items: readonly string[];
   tone?: "light" | "dark";

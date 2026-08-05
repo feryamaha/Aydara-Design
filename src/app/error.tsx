@@ -1,14 +1,10 @@
 "use client";
 
 import { useEffect } from "react";
+import { Container } from "@/components/ui/Container";
 import { Button } from "@/components/ui/Button";
 import { uiStrings } from "@/data";
 import { useMagnetic } from "@/hooks/shared/useMagnetic.hook";
-
-/**
- * O log registra apenas `digest` e a mensagem, sem caminho de arquivo, sem variavel de
- * ambiente e sem stack, conforme as regras R21 e R22 de `aydara-security-rules.md`.
- */
 
 export default function GlobalError({
   error,
@@ -28,7 +24,7 @@ export default function GlobalError({
   }, [error]);
 
   return (
-    <section className="mx-auto max-w-containerLarge @UltraWide:max-w-containerXLarge px-[5%] pb-[120px] pt-[120px]">
+    <Container as="section" className="pb-[120px] pt-[120px]">
       <div className="flex max-w-[64ch] flex-col gap-6">
         <span className="font-mono text-[14px] text-primary-500">500</span>
         <h1 className="text-fluid-section font-bold text-ink">
@@ -51,6 +47,6 @@ export default function GlobalError({
           </Button>
         </div>
       </div>
-    </section>
+    </Container>
   );
 }

@@ -4,14 +4,9 @@ export interface FaqItem {
   answer: string;
 }
 
-/**
- * Contratos das secoes desenhadas em `claude-design-nova-ui-aydara/`.
- * Vivem aqui, e nao dentro dos componentes, pela regra de UI separation.
- */
-
 export interface HeroContent {
   eyebrow: string;
-  /** o `h1` chega quebrado em duas linhas, como no prototipo */
+
   titleLines: readonly string[];
   lead: string;
   cardText: string;
@@ -23,7 +18,6 @@ export interface HeroContent {
   };
 }
 
-/** Cartao de WhyAydara: etiqueta "Na pratica", titulo e corpo. */
 export interface PracticeCard {
   id: string;
   tag: string;
@@ -37,18 +31,12 @@ export interface ProblemContent {
   differentials: readonly string[];
 }
 
-/** Bloco editorial da pagina /sobre, com titulo mono em acento. */
 export interface AboutSection {
   id: string;
   heading: string;
   paragraphs: readonly string[];
 }
 
-/**
- * Pilar da pagina /sobre. A estrutura vem do bloco "Nossos valores" de
- * `auclandesign.com/sobre`, lido em 05/08/2026: cinco pilares curtos e nomeados. O texto e
- * proprio, e o que se tomou de la foi a forma, nao a redacao.
- */
 export interface AboutPrinciple {
   number: string;
   title: string;
@@ -59,7 +47,7 @@ export interface EngagementModel {
   slug: string;
   name: string;
   description: string;
-  /** selo de formato exclusivo da casa */
+
   exclusive: boolean;
 }
 

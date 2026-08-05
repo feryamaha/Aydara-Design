@@ -1,8 +1,5 @@
-// next.config.ts
-
 import type { NextConfig } from "next";
 
-// Headers ESTATICOS apenas (CSP dinamico com nonce vem de src/proxy.ts)
 const securityHeaders = [
   { key: "X-Frame-Options", value: "DENY" },
   { key: "X-Content-Type-Options", value: "nosniff" },

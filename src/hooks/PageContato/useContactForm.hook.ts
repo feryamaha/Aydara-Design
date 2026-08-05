@@ -7,19 +7,6 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { longFormSchema, type LongFormValues } from "@/schemas/contact.schema";
 import { contactPageContent } from "@/data/PageContato/contact-form";
 
-/**
- * Orquestracao do formulario de contato.
- *
- * O honeypot (`website`) e a marca temporal (`startedAt`) ficam fora do schema do
- * formulario e entram no corpo no submit, como manda `src/schemas/contact.schema.ts`.
- *
- * O honeypot precisa ser um campo real no DOM, escondido da pessoa e fora da ordem de
- * foco: robo preenche, humano nao. Por isso o valor e lido do proprio input por `ref` no
- * momento do envio, e nao de uma constante vazia, que nunca pegaria ninguem.
- *
- * O `startedAt` e capturado na montagem, e o schema recusa envio abaixo de tres segundos.
- */
-
 export type ContactStatus = "idle" | "sending" | "sent" | "error";
 
 export interface ContactFormControl {
@@ -27,7 +14,7 @@ export interface ContactFormControl {
   status: ContactStatus;
   errorMessage: string;
   honeypotName: "website";
-  /** vai no input escondido que o robo preenche e a pessoa nunca ve */
+
   honeypotRef: RefObject<HTMLInputElement | null>;
   onSubmit: (event: React.FormEvent<HTMLFormElement>) => void;
 }

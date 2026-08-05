@@ -7,26 +7,6 @@ import type {
   SectionHeading,
 } from "@/types";
 
-/**
- * Pagina unica /projetos.
- *
- * **Unificacao de 05/08/2026, ordem literal do Fernando:** /solucoes e /projetos diziam a
- * mesma coisa em dois lugares. /solucoes foi descartada; /projetos ficou com a estrutura de
- * abas que era dela.
- *
- * O que estava repetido saiu de dentro de cada tipo e virou secao unica da pagina: o
- * **processo de desenvolvimento** (roadmap de cinco etapas) e **o que o cliente recebe**
- * sao identicos para site, landing page, app e dashboard, porque um mesmo cliente costuma
- * precisar de mais de um deles.
- *
- * Cada aba responde quatro perguntas: o que e, para que serve, quando ter, para que ter.
- *
- * Registro de copy: gancho curto de contraste no titulo, no gesto lido em `insany.com.br`
- * ("Quando crescer tambem exige simplificar"), com o corpo em segunda pessoa e sem jargao
- * de implementacao. O processo em cinco etapas e o mesmo metodo praticado na Auclan, mas a
- * redacao e propria: nenhuma frase daquele site foi reaproveitada.
- */
-
 export const projectsHeading: SectionHeading = {
   eyebrow: "Projetos",
   title: "Projetos",
@@ -34,7 +14,6 @@ export const projectsHeading: SectionHeading = {
     "Quatro tipos de projeto, um processo só por trás deles. Escolha abaixo o que se parece com o seu problema e veja o que é, para que serve, quando faz sentido ter e o que dá para fazer com ele.",
 };
 
-/** Cabecalho da secao de tipos de projeto na Home. */
 export const homeTypesHeading: SectionHeading = {
   eyebrow: "O que fazemos",
   title: "Quatro tipos de projeto. Um processo por trás de todos.",
@@ -57,12 +36,6 @@ export const projectDetailLabels = {
   disciplines: "Disciplinas",
 } as const;
 
-/**
- * Nota permanente da pagina, ordem literal do Fernando em 05/08/2026: site, landing page e
- * dashboard saem responsivos e instalaveis como PWA, e para boa parte dos casos substituem
- * a necessidade de um aplicativo nativo. Dizer isso antes de vender o app e honestidade
- * comercial, nao contra-argumento.
- */
 export const projectsResponsiveNote = {
   title: "Responsivo e instalável, sem virar outro projeto",
   body: "Site, landing page e dashboard saem prontos para qualquer tela e instaláveis como PWA: ícone na tela inicial, abertura em tela cheia e funcionamento mesmo com a rede oscilando. Na prática isso cobre boa parte do que as empresas pedem quando pedem um app.",
@@ -82,7 +55,6 @@ export const projectCategoryLabel: Readonly<Record<ProjectCategory, string>> = {
   dashboards: "Dashboards",
 };
 
-/** Capa por tipo: prototipos visuais de UI/UX fornecidos pelo Fernando em 31/07/2026. */
 export const projectCoverImage: Readonly<Record<ProjectCategory, string>> = {
   sites: "/assets/img/img-site-example-1.jpeg",
   "landing-pages": "/assets/img/img-site-exemple-2.jpg",
@@ -240,12 +212,6 @@ export const projectTypes: readonly ProjectType[] = [
   },
 ] as const;
 
-/**
- * O processo, em roadmap de cinco etapas.
- *
- * Vive fora de `projectTypes` porque e **o mesmo nos quatro**: repetir dentro de cada aba
- * era exatamente a duplicacao que o Fernando mandou eliminar em 05/08/2026.
- */
 export const processHeading: SectionHeading = {
   eyebrow: "Como trabalhamos",
   title: "O caminho é o mesmo, o conteúdo de cada etapa é que muda",
@@ -306,7 +272,6 @@ export const processSteps: readonly ProcessStep[] = [
   },
 ] as const;
 
-/** O que o cliente recebe, tambem identico nos quatro tipos. */
 export const deliverablesHeading: SectionHeading = {
   eyebrow: "O que você recebe",
   title: "O que fica com você quando o projeto acaba",

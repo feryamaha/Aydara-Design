@@ -1,5 +1,3 @@
-/** Monta a CSP com nonce por requisição. Consumida por src/proxy.ts. SPEC_001 R44. */
-
 export function createNonce(): string {
   const bytes = new Uint8Array(16);
   crypto.getRandomValues(bytes);

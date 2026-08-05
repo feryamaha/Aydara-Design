@@ -1,22 +1,12 @@
+import { Container } from "@/components/ui/Container";
 import { RevealGroup, RevealItem, RevealLines } from "@/components/shared/Reveal";
 import { Icon } from "@/scripts/Icon";
 import { deliverableItems, deliverablesHeading } from "@/data";
 
-/**
- * "O que voce recebe", secao unica da pagina.
- *
- * Ordem literal do Fernando em 05/08/2026: este bloco e padrao para qualquer projeto, seja
- * site, app, landing page ou dashboard, e estava repetido dentro de cada tipo. Aqui ele
- * aparece uma vez so.
- *
- * Componente de servidor: nao ha estado nem interacao, entao nada disso precisa ir para o
- * pacote do cliente.
- */
-
 export function Deliverables() {
   return (
-    <section className="bg-surface px-[5%] py-[100px]">
-      <div className="mx-auto max-w-containerLarge @UltraWide:max-w-containerXLarge">
+    <section className="bg-surface py-[100px]">
+      <Container>
         <RevealGroup className="mb-14 max-w-[52ch]">
           <RevealItem>
             <p className="mb-4 font-mono text-[12px] uppercase tracking-[0.1em] text-ink2">
@@ -52,7 +42,7 @@ export function Deliverables() {
             </RevealItem>
           ))}
         </RevealGroup>
-      </div>
+      </Container>
     </section>
   );
 }

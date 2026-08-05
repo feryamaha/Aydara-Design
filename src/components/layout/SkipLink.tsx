@@ -1,10 +1,5 @@
 import { uiStrings } from "@/data";
 
-/**
- * Atalho para o conteudo principal, visivel apenas ao receber foco.
- * Requisito de WCAG 2.1 AA do perfil do repo.
- */
-
 export function SkipLink() {
   return (
     <a

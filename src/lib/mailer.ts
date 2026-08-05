@@ -1,11 +1,5 @@
 import type { LongContactPayload, ShortContactPayload } from "@/types";
 
-/**
- * Envio real só com CONTACT_SMTP_URL e CONTACT_TO. SPEC_001 R36.
- * Sem elas, registra log estruturado e devolve `not_configured`, e o endpoint
- * ainda responde 200. O desenvolvimento não trava por falta de SMTP.
- */
-
 export type DeliveryReason = "sent" | "not_configured" | "transport_error";
 
 export interface DeliveryResult {

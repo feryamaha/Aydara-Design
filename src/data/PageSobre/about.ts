@@ -1,26 +1,9 @@
 import type { AboutPrinciple, AboutSection, CtaLink, SectionHeading } from "@/types";
 
-/**
- * /sobre reescrita em 05/08/2026, ordem literal do Fernando.
- *
- * O problema apontado: a copy anterior era intima demais, escrita em primeira pessoa do
- * singular ("minhas filhas"), e falava do Fernando quando deveria falar da Aydara. A pagina
- * passou a voz impessoal, de estudio.
- *
- * A forma veio de `auclandesign.com/sobre`, lido em 05/08/2026, que abre com uma frase de
- * apresentacao, segue com missao, o que fazemos e fecha com um bloco de valores nomeados.
- * **Nenhuma frase daquele site foi reaproveitada**: o que se tomou de la e a estrutura.
- *
- * A historia do nome continua na pagina, porque ela e o que humaniza a marca, mas contada
- * como origem da empresa e nao como confidencia. Ela aparece **uma unica vez em todo o
- * site** (perfil do repo, secao Identidade).
- */
-
 export const aboutEyebrow = "Sobre";
 export const aboutTitle = "Aydara";
 export const aboutDescriptor = "Design & Tecnologia";
 
-/** Abertura da pagina, no lugar da antiga entrada direta nos blocos. */
 export const aboutIntro = {
   lead: "Aydara é um estúdio de design e tecnologia em Marília, São Paulo.",
   body: [
@@ -64,7 +47,7 @@ export const aboutSections: readonly AboutSection[] = [
     id: "onde-estamos",
     heading: "Onde estamos",
     paragraphs: [
-      "Marília, São Paulo. O atendimento é remoto, em todo o Brasil e fora dele.",
+      "Marília, São Paulo. Fora da cidade, o atendimento é remoto.",
     ],
   },
 ] as const;

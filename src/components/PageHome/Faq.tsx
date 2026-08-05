@@ -1,30 +1,15 @@
 "use client";
 
+import { Container } from "@/components/ui/Container";
 import { RevealGroup, RevealItem, RevealLines } from "@/components/shared/Reveal";
 import { useFaq } from "@/hooks/PageHome/useFaq.hook";
 import { faqHeading, faqIntro, faqItems } from "@/data";
-
-/**
- * FAQ em duas colunas, no gesto lido em `insany.com.br` em 30/07/2026:
- * titulo display gigante mais paragrafo curto a esquerda, e a lista de perguntas a
- * direita como cartoes separados, nao como linhas de uma tabela.
- *
- * O que mudou em relacao a versao anterior, que era visualmente fraca:
- *   - o titulo saiu de `fluid-section` para `fluid-display`, com revelacao por mascara;
- *   - cada pergunta virou cartao proprio, com fundo, raio e respiro, em vez de linha
- *     separada por filete de 1px;
- *   - o `+` ganhou um circulo, que e o alvo de clique visivel, e gira 45 graus;
- *   - o cartao aberto escurece e inverte o texto, o mesmo hover dos demais cartoes.
- *
- * A abertura continua animando `grid-template-rows` de `0fr` para `1fr`, que dispensa
- * medir `scrollHeight` em JavaScript (SPEC_002 R17).
- */
 
 export function Faq() {
   const faq = useFaq();
 
   return (
-    <section className="mx-auto max-w-containerLarge @UltraWide:max-w-containerXLarge px-[5%] py-[120px]">
+    <Container as="section" className="py-[120px]">
       <div className="grid gap-14 @tablet:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)] @tablet:gap-20">
         <div className="@tablet:sticky @tablet:top-[120px] @tablet:self-start">
           <RevealLines
@@ -78,7 +63,6 @@ export function Faq() {
                             : "border-line bg-base group-hover:border-primary-400"
                         }`}
                       >
-                        {/* o "+" e desenhado com dois filetes, que giram junto com o circulo */}
                         <span
                           className={`absolute h-[1.5px] w-[13px] rounded-full transition-colors duration-300 ${
                             isOpen ? "bg-paper" : "bg-ink"
@@ -112,6 +96,6 @@ export function Faq() {
           })}
         </RevealGroup>
       </div>
-    </section>
+    </Container>
   );
 }

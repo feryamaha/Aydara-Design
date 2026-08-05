@@ -4,13 +4,6 @@ import Image from "next/image";
 import Link from "next/link";
 import type { CtaLink, NavItem } from "@/types";
 
-/**
- * Painel de navegacao em tela cheia, abaixo de 999px.
- * Medidas de `claude-design-nova-ui-aydara/Header.dc.html:40-45`.
- * Cobertura total (top-0 bottom-0) com bg-white solido e barra superior
- * com logo e botao de fechar, para nao depender do header transparente.
- */
-
 interface MobileMenuProps {
   items: readonly NavItem[];
   cta: CtaLink;
@@ -36,10 +29,6 @@ export function MobileMenu({
             className="flex items-center"
             onClick={onNavigate}
           >
-            {/*
-              Painel de fundo branco, entao a variante de tinta escura, a mesma do header.
-              Rebranding de 05/08/2026.
-            */}
             <Image
               src="/assets/branding-aydara/aydara-lockup-descriptor-light.png"
               alt=""

@@ -1,7 +1,5 @@
 import type { SeoRoute } from "@/types";
 
-/** Seção 7 de CONTEUDO-SITE.md, literal. */
-
 export const seoRoutes: readonly SeoRoute[] = [
   {
     path: "/",

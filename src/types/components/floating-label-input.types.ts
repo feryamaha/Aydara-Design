@@ -9,7 +9,7 @@ import type {
 
 export interface FloatingLabelInputProps<TFieldValues extends FieldValues = FieldValues> {
   label?: string;
-  name: Path<TFieldValues>; // Tipado como Path para compatibilidade com TFieldValues
+  name: Path<TFieldValues>;
   register?: UseFormRegister<TFieldValues>;
   errors?: FieldErrors<TFieldValues>;
   validation?: Record<string, unknown>;
@@ -30,10 +30,9 @@ export interface FloatingLabelInputProps<TFieldValues extends FieldValues = Fiel
   onlyLetters?: boolean;
   onlyNumbers?: boolean;
   allowAllCharacters?: boolean;
-  mask?: string; // ADICIONADO para permitir máscaras
+  mask?: string;
 }
 
-// AlternativeInputProps - reutilizando estrutura existente
 export interface AlternativeInputProps extends React.ComponentProps<"input"> {
   className?: string;
   label: string;

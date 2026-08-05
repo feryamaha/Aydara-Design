@@ -1,12 +1,5 @@
 import { z } from "zod";
 
-/**
- * Validação de fronteira do formulário. SPEC_001 R33.
- * `.strict()` nos dois: campo desconhecido no corpo é rejeitado.
- * Honeypot `website` precisa chegar vazio. `startedAt` recusa envio
- * abaixo de 3 segundos, que é comportamento de robô.
- */
-
 export const MIN_FILL_MS = 3000;
 
 const nome = z
@@ -60,15 +53,6 @@ export const shortContactSchema = z
   })
   .strict();
 
-/**
- * Campos alinhados ao formulario desenhado em
- * `claude-design-nova-ui-aydara/Contato.dc.html:31-57`, que e a fonte de verdade da UI.
- *
- * O formulario anterior tinha tres campos a mais (`decisionStage`, `existingBuild` e
- * `source`); o novo nao os coleta, e campo exigido pelo schema mas ausente do formulario
- * reprovaria todo envio. `.strict()` continua valendo: campo desconhecido no corpo e
- * recusado. Superficie sensivel, decisao registrada no relatorio do ciclo (SPEC_002 R33).
- */
 export const longContactSchema = z
   .object({
     name: nome,
@@ -88,7 +72,6 @@ export const longContactSchema = z
 export type ShortContactInput = z.infer<typeof shortContactSchema>;
 export type LongContactInput = z.infer<typeof longContactSchema>;
 
-/** Schemas de formulário: sem `startedAt` e sem honeypot, injetados no submit. */
 export const shortFormSchema = shortContactSchema.omit({
   website: true,
   startedAt: true,

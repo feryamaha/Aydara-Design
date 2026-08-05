@@ -210,7 +210,6 @@ export function ContactForm() {
         {contactFieldLabels.newsletter}
       </label>
 
-      {/* honeypot: fora da ordem de foco e invisivel para pessoa e para leitor de tela */}
       <div aria-hidden="true" className="absolute left-[-9999px] h-0 w-0 overflow-hidden">
         <input
           ref={honeypotRef}

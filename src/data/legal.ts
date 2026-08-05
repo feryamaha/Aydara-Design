@@ -1,11 +1,5 @@
 import type { LegalPageContent } from "@/types";
 
-/**
- * Copy literal de `claude-design-nova-ui-aydara/Legal.dc.html:61-77`.
- * O prototipo alterna as duas por aba; aqui cada uma e uma rota real
- * (R-C6 da SPEC_002), porque a regra 4 do pedido manda manter as rotas atuais.
- */
-
 export const privacyPolicy: LegalPageContent = {
   title: "Política de privacidade",
   updatedAt: "Atualizado em 28 de julho de 2026",

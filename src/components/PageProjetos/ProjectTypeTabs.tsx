@@ -9,22 +9,6 @@ import { useTabPanel } from "@/hooks/shared/useTabPanel.hook";
 import { projectDetailLabels, projectTabsLabel } from "@/data";
 import type { ProjectCategory, SafeProjectType } from "@/types";
 
-/**
- * Os quatro tipos de projeto num unico cartao com abas.
- *
- * Ordem literal do Fernando em 05/08/2026: uma pagina so de projetos, com cartao de abas,
- * e ao clicar na aba aparecem o que e, para que serve, quando ter e para que ter daquele
- * tipo. O processo e os entregaveis nao entram aqui: sao identicos nos quatro e vivem em
- * secao propria da pagina.
- *
- * A aba ativa e refletida no hash da URL (`/projetos#dashboards`), o que mantem o rodape
- * e qualquer link externo capazes de abrir a pagina ja no tipo certo. `replaceState` no
- * lugar de `location.hash` para nao empurrar entrada no historico nem provocar rolagem.
- *
- * Reaproveita `Tabs`/`Tab` de `src/components/ui/Tab.tsx`, copiados do Dashboard DentalUNI,
- * sem tocar nos arquivos copiados.
- */
-
 interface ProjectTypeTabsProps {
   types: readonly SafeProjectType[];
 }
@@ -39,14 +23,6 @@ export function ProjectTypeTabs({ types }: ProjectTypeTabsProps) {
   const tabs = useTabPanel<ProjectCategory>(slugs);
   const current = types.find((type) => type.slug === tabs.active) ?? types[0];
 
-  /*
-    Abre no tipo pedido pelo hash, quando ele nomeia um tipo que existe. A leitura fica no
-    efeito, e nao no render: `window` nao existe no servidor, e ler o hash durante o render
-    produziria marcacao diferente da do servidor na hidratacao.
-
-    `tabs.select` vem de `useCallback([])`, entao e estavel, e `types` e a lista canonica:
-    as duas dependencias nao mudam em uso normal, e o efeito roda uma vez na pratica.
-  */
   useEffect(() => {
     const fromHash = window.location.hash.replace("#", "");
     const pedido = types.find((type) => type.slug === fromHash);
@@ -62,7 +38,6 @@ export function ProjectTypeTabs({ types }: ProjectTypeTabsProps) {
 
   return (
     <div className="overflow-hidden rounded-[18px] border border-line bg-neutral-25">
-      {/* a barra de abas rola na horizontal no mobile, sem quebrar em duas linhas */}
       <div className="overflow-x-auto px-7 pt-6 scrollbar-none">
         <Tabs role="tablist" aria-label={projectTabsLabel} onKeyDown={tabs.onKeyDown}>
           {types.map((type) => {
@@ -128,7 +103,6 @@ export function ProjectTypeTabs({ types }: ProjectTypeTabsProps) {
             </div>
           </div>
 
-          {/* O QUE E */}
           <div className="mt-12 border-t border-line pt-10">
             <h3 className={COLUMN_HEADING}>{projectDetailLabels.whatItIs}</h3>
             <div className="flex max-w-[68ch] flex-col gap-4">
@@ -140,7 +114,6 @@ export function ProjectTypeTabs({ types }: ProjectTypeTabsProps) {
             </div>
           </div>
 
-          {/* PARA QUE SERVE */}
           <div className="mt-10 border-t border-line pt-10">
             <h3 className={COLUMN_HEADING}>{projectDetailLabels.purpose}</h3>
             <p className="max-w-[56ch] text-[clamp(1.1rem,2.1vw,1.4rem)] font-medium leading-[1.4] tracking-[-0.02em] text-ink">
@@ -148,7 +121,6 @@ export function ProjectTypeTabs({ types }: ProjectTypeTabsProps) {
             </p>
           </div>
 
-          {/* QUANDO TER + PARA QUE TER */}
           <div className="mt-10 grid gap-10 border-t border-line pt-10 @tablet:grid-cols-2 @tablet:gap-14">
             <div>
               <h3 className={COLUMN_HEADING}>{projectDetailLabels.signals}</h3>

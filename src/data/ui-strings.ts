@@ -1,5 +1,3 @@
-/** Seção 8 de CONTEUDO-SITE.md, literal. */
-
 export const uiStrings = {
   skipToContent: "Pular para o conteúdo principal",
   openMenu: "Abrir menu",

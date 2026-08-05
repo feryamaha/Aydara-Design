@@ -1,7 +1,5 @@
 import type { PracticeCard, SectionHeading } from "@/types";
 
-/** Copy literal de `claude-design-nova-ui-aydara/Home.dc.html:98-100,313-317`. */
-
 export const whyHeading: SectionHeading = {
   eyebrow: "Por que nos escolher",
   title: "Quando a Aydara faz sentido",

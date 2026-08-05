@@ -5,36 +5,24 @@ import type { ReactNode } from "react";
 import { Tab, Tabs } from "@/components/ui/Tab";
 import { useTabPanel } from "@/hooks/shared/useTabPanel.hook";
 
-/**
- * Cartao com abas.
- *
- * Reaproveita `Tabs` e `Tab` de `src/components/ui/Tab.tsx`, copiados do Dashboard
- * DentalUNI, exatamente como `RecordTabs.tsx` faz la: um componente de composicao por
- * cima, sem tocar no componente copiado. O estado e a navegacao por teclado saem de
- * `useTabPanel`.
- *
- * A troca de painel usa `AnimatePresence` com `mode="wait"`, para o conteudo antigo sair
- * antes de o novo entrar, em vez de os dois se sobreporem.
- */
-
 export interface TabbedPanelEntry {
   value: string;
   label: string;
-  /** rotulo curto de apoio, exibido acima do titulo no painel */
+
   kicker?: string;
   title: string;
   body: string;
-  /** itens opcionais em lista, no fim do painel */
+
   items?: readonly string[];
-  /** selo de destaque, ex.: "Exclusivo Aydara" */
+
   badge?: string;
 }
 
 interface TabbedPanelProps {
   entries: readonly TabbedPanelEntry[];
-  /** rotulo acessivel do conjunto de abas */
+
   label: string;
-  /** conteudo extra renderizado dentro do painel ativo */
+
   renderExtra?: (entry: TabbedPanelEntry) => ReactNode;
 }
 
@@ -50,12 +38,6 @@ export function TabbedPanel({ entries, label, renderExtra }: TabbedPanelProps) {
   return (
     <div className="overflow-hidden rounded-card border border-line bg-neutral-25">
       <div className="px-7 pt-6">
-        {/*
-          `Tabs` do DentalUNI desestrutura `className` e nao o aplica, entao passar classe
-          aqui nao teria efeito. O componente copiado fica intocado: ele ja usa
-          `border-stroke-100`, que a camada de compatibilidade do config mapeia para
-          `line`. Os atributos de ARIA e o handler passam normalmente por `...props`.
-        */}
         <Tabs role="tablist" aria-label={label} onKeyDown={tabs.onKeyDown}>
           {entries.map((entry) => {
             const active = tabs.isActive(entry.value);

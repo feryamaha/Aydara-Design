@@ -1,19 +1,9 @@
 "use client";
 
+import { Container } from "@/components/ui/Container";
 import { RevealGroup, RevealItem, RevealLines } from "@/components/shared/Reveal";
 import { TabbedPanel, type TabbedPanelEntry } from "@/components/shared/TabbedPanel";
 import { engagementExclusiveLabel, engagementHeading, engagementModels } from "@/data";
-
-/**
- * Os tres modelos de contratacao passam a viver num cartao com abas, mesma ordem do
- * Fernando em 30/07/2026 aplicada a WhyAydara, reaproveitando `Tabs`/`Tab` do Dashboard
- * DentalUNI atraves de `TabbedPanel`.
- *
- * O selo "Exclusivo Aydara" segue no modelo de extensao de time, agora dentro do painel,
- * ao lado do titulo, em vez de flutuar no canto do cartao.
- *
- * Esta secao ocupa o lugar da tabela de precos (AGENTS.md invariantes 6 e 7).
- */
 
 export function Engagement() {
   const entries: readonly TabbedPanelEntry[] = engagementModels.map((model) => ({
@@ -25,7 +15,7 @@ export function Engagement() {
   }));
 
   return (
-    <section className="mx-auto max-w-containerLarge @UltraWide:max-w-containerXLarge px-[5%] py-[120px]">
+    <Container as="section" className="py-[120px]">
       <div className="grid gap-14 @tablet:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] @tablet:gap-20">
         <div>
           <RevealGroup className="mb-6">
@@ -56,6 +46,6 @@ export function Engagement() {
           </RevealItem>
         </RevealGroup>
       </div>
-    </section>
+    </Container>
   );
 }

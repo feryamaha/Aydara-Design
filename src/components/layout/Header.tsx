@@ -5,28 +5,10 @@ import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { usePathname } from "next/navigation";
 import { MobileMenu } from "./MobileMenu";
+import { Container } from "@/components/ui/Container";
 import { headerCta, mainNav, uiStrings } from "@/data";
 import { useHeaderScroll } from "@/hooks/shared/useHeaderScroll.hook";
 import { useMagnetic } from "@/hooks/shared/useMagnetic.hook";
-
-/**
- * Header que respira: 84px em repouso, 64px depois de 24px de scroll, com o fundo e a
- * borda ganhando opacidade. Medidas de
- * `claude-design-nova-ui-aydara/Header.dc.html:19-37,92-94`.
- *
- * **Rebranding de 05/08/2026, ordem literal do Fernando:** o header passa a usar
- * `aydara-lockup-descriptor-light.png`, que ja traz simbolo, wordmark e o descritor
- * "DESIGN & TECNOLOGIA" na mesma arte. Por isso o simbolo solto e o texto "aydara" que
- * ficavam lado a lado sairam: mante-los duplicaria o nome na tela e no leitor de tela.
- *
- * O arquivo SVG tem viewBox 1100x640 (proporcao 1,71875) com folga transparente
- * assimetrica: a tinta ocupa cerca de 48% da altura e fica deslocada para baixo. Por isso
- * a altura renderizada e maior do que a marca visivel, e o `-translate-y` compensa a
- * folga para a marca ficar opticamente centrada no header.
- *
- * `useState` aqui e estado puramente visual de layout, o que a convencao de UI separation
- * admite em `layout/`.
- */
 
 export function Header() {
   const scrolled = useHeaderScroll();
@@ -34,7 +16,6 @@ export function Header() {
   const [menuOpen, setMenuOpen] = useState(false);
   const pathname = usePathname();
 
-  // trava a rolagem do fundo enquanto o painel de navegacao esta aberto
   useEffect(() => {
     if (!menuOpen) return;
     const previous = document.body.style.overflow;
@@ -44,7 +25,6 @@ export function Header() {
     };
   }, [menuOpen]);
 
-  // fechar o painel ao trocar de rota
   const previousPath = useRef(pathname);
   useEffect(() => {
     if (previousPath.current === pathname) return;
@@ -61,14 +41,10 @@ export function Header() {
           scrolled ? "bg-base/[0.92]" : "bg-base/85"
         }`}
       >
-        <div
-          className={`mx-auto flex max-w-containerLarge @UltraWide:max-w-containerXLarge items-center justify-between gap-6 px-[5%] transition-[height] duration-[350ms] ease-editorial ${heightClass}`}
+        <Container
+          className={`flex items-center justify-between gap-6 transition-[height] duration-[350ms] ease-editorial ${heightClass}`}
         >
           <Link href="/" aria-label="Aydara, início" className="group flex items-center">
-            {/*
-              `alt` vazio de proposito: o nome ja e dito pelo `aria-label` do link, e
-              repetir faria o leitor de tela anunciar a marca duas vezes.
-            */}
             <Image
               src="/assets/branding-aydara/aydara-lockup-descriptor-light.svg"
               alt=""
@@ -132,7 +108,7 @@ export function Header() {
               />
             </button>
           </div>
-        </div>
+        </Container>
       </header>
 
       {menuOpen ? (

@@ -1,9 +1,8 @@
 const fs = require("fs");
 const path = require("path");
 
-// Para executar (CJS): node ./src/scripts/generateIcons.js
 const iconsDir = path.join(process.cwd(), "public", "assets", "icons");
-// Precisa ser "scripts" (plural): src/scripts/Icon.tsx importa de "./IconsList".
+
 const outputFile = path.join(process.cwd(), "src", "scripts", "IconsList.tsx");
 const outputDir = path.dirname(outputFile);
 
@@ -26,8 +25,7 @@ const svgOriginalColors = [
   "icon-star-fill-red.svg",
   "icon-star-rating-avaliation-fill-red.svg",
   "icon-svg-file-manual-intrucoes.svg",
-  /* "icon-left-arrow-swiper.svg",
-  "icon-right-arrow-swiper.svg" */
+  
   "icon-pronto-check-green.svg",
   "icon-warning-fill-red.svg",
   "icon-flecha2-direita.svg",
@@ -47,7 +45,6 @@ const svgOriginalColors = [
 
 ];
 
-// ✅ NOVA FUNÇÃO: Converter atributos HTML → React (camelCase)
 function convertSVGAttributes(svg) {
   const attrMap = {
     'fill-rule': 'fillRule',
@@ -76,9 +73,8 @@ function convertSVGAttributes(svg) {
   return converted;
 }
 
-// SAFELY convert xmlns:xlink, xlink:href and other SVG quirks for JSX
 function sanitizeSVGforJSX(svgContent) {
-  // ✅ ADICIONE a conversão de atributos AQUI
+  
   svgContent = convertSVGAttributes(svgContent);
 
   return svgContent
@@ -90,7 +86,6 @@ function sanitizeSVGforJSX(svgContent) {
     .replace(/&apos;/g, "'");
 }
 
-// NOVO:
 function convertSVGStyleToObject(svg) {
   return svg.replace(/style="([^"]*)"/g, (_, styleStr) => {
     const objEntries = styleStr
@@ -188,5 +183,4 @@ const generateIconsFile = () => {
 };
 
 generateIconsFile();
-
 

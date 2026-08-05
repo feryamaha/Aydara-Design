@@ -1,15 +1,8 @@
 import Link from "next/link";
+import { Container } from "@/components/ui/Container";
 import { RevealGroup, RevealItem } from "@/components/shared/Reveal";
 import { legalNav } from "@/data";
 import type { LegalPageContent } from "@/types";
-
-/**
- * Pagina legal, com a navegacao em pilula entre privacidade e termos.
- * Medidas de `claude-design-nova-ui-aydara/Legal.dc.html:19-44`.
- *
- * No prototipo as duas alternam por aba. Aqui cada uma e uma rota real, e a pilula vira
- * link com estado ativo (SPEC_002 R-C6).
- */
 
 interface LegalSectionProps {
   content: LegalPageContent;
@@ -18,7 +11,7 @@ interface LegalSectionProps {
 
 export function LegalSection({ content, currentHref }: LegalSectionProps) {
   return (
-    <section className="mx-auto max-w-[900px] @UltraWide:max-w-[1100px] px-[5%] pb-[100px] pt-[100px]">
+    <Container as="section" className="pb-[100px] pt-[100px]">
       <nav aria-label="Documentos legais" className="mb-8 flex gap-2">
         {legalNav.map((item) => {
           const isActive = item.href === currentHref;
@@ -57,6 +50,6 @@ export function LegalSection({ content, currentHref }: LegalSectionProps) {
           </RevealItem>
         ))}
       </RevealGroup>
-    </section>
+    </Container>
   );
 }
