@@ -13,7 +13,7 @@ export const heroContent: HeroContent = {
     label: "Diagnosticar meu projeto",
     href: "/contato",
   },
-  place: "Marília, SP · atendimento remoto no Brasil e fora dele",
+  place: "© 2026 Aydara. Design & Tecnologia.",
   video: {
     src: "/assets/movie/movie-2.mp4",
   },
