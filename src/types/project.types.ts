@@ -1,83 +1,39 @@
 /**
- * Contrato de projeto do portfolio.
+ * Contrato dos tipos de projeto da Aydara.
  *
- * `clientName` e `clientLogo` so podem chegar a UI atraves de `SafeProject`,
- * produzido por `resolveProjectDisclosure`. O tipo seguro nao declara esses campos,
- * o que transforma vazamento de marca de cliente em erro de compilacao.
- * Ver AGENTS.md invariante 12.
+ * **Unificacao de 05/08/2026, ordem literal do Fernando:** /solucoes e /projetos eram a
+ * mesma coisa dita duas vezes. A rota /solucoes foi descartada e /projetos passou a ser a
+ * pagina unica, com a estrutura de abas que era de /solucoes.
+ *
+ * A Aydara nao tem projeto de cliente divulgavel, entao a pagina nao e vitrine de case:
+ * cada aba e um **tipo de projeto** e responde quatro coisas, o que e, para que serve,
+ * quando ter e para que ter. O processo de desenvolvimento e o que o cliente recebe sao
+ * **identicos nos quatro tipos**, entao aparecem uma unica vez na pagina, e nao repetidos
+ * dentro de cada aba.
+ *
+ * `clientName`, `clientLogo` e `media` continuam existindo e continuam passando pela trava
+ * de sigilo (AGENTS.md invariante 12): o tipo seguro nao os declara, o que transforma
+ * vazamento de marca de cliente em erro de compilacao no dia em que um projeto real entrar.
  */
 
 export type Disclosure = "public" | "anonymized" | "own_product";
 
 /**
- * As frentes de servico da Aydara. Ordem literal do Fernando em 30/07/2026, que substitui
- * as quatro frentes anteriores (AGENTS.md invariante 5, emendada por esta ordem):
- * Sites, Landing pages, Sistemas, Dashboards, App mobile e Integracao com IA.
- * "Automacoes" saiu: o que a Aydara presta e integracao com IA, que nao e a mesma coisa.
+ * Os quatro tipos de projeto da Aydara. Ordem literal do Fernando em 05/08/2026, que reduz
+ * os seis anteriores aos que a Aydara entrega sem terceirizar: Sites, Landing pages,
+ * App mobile e Dashboards.
  *
- * Sao os mesmos seis slugs de `ProjectCategory`, de proposito: cada frente de servico tem
- * um case correspondente em /projetos.
+ * Sistemas e Integracao com IA sairam do catalogo. Anunciar o que dependeria de
+ * terceirizar e promessa, nao oferta.
  */
-export type ServiceFront =
-  | "sites"
-  | "landing-pages"
-  | "sistemas"
-  | "dashboards"
-  | "app-mobile"
-  | "ia";
+export type ProjectCategory = "sites" | "landing-pages" | "app-mobile" | "dashboards";
 
-/**
- * Categoria do que foi entregue, **agnostica de setor, de stack e de linguagem**.
- *
- * Ordem literal do Fernando em 30/07/2026: "site e site nao importa o nicho ou setor".
- * O portfolio anterior classificava por setor do cliente ("Saude suplementar
- * odontologica") e listava tecnologia item a item, o que prendia a Aydara a um nicho e a
- * uma stack. Quem escolhe a tecnologia e o cliente; o que a Aydara publica e o tipo de
- * produto que sabe entregar.
- */
-export type ProjectCategory =
-  | "sites"
-  | "landing-pages"
-  | "sistemas"
-  | "dashboards"
-  | "app-mobile"
-  | "ia";
+/** Alias historico: as frentes de servico e os tipos de projeto sao a mesma lista. */
+export type ServiceFront = ProjectCategory;
 
 export interface ProjectCategoryMeta {
   slug: ProjectCategory;
   label: string;
-}
-
-/**
- * Bloco de entregavel dentro do case, no padrao de `auclandesign.com/cases/Owna`:
- * etiqueta curta, disciplina, titulo forte e narrativa. E o que da a estrutura mais rica
- * que a da Insany, que trabalha so com narrativa linear.
- */
-export interface CaseBlock {
-  id: string;
-  /** etiqueta curta, ex.: "Descoberta" */
-  eyebrow: string;
-  /** disciplina, ex.: "Design de produto" */
-  discipline: string;
-  title: string;
-  body: string;
-}
-
-/** Item numerado da lista de entregaveis, o gesto "1 2 3 4" da Auclan. */
-export interface CaseFeature {
-  number: string;
-  title: string;
-  body: string;
-}
-
-/**
- * Ficha tecnica do topo do case, no padrao da Insany: Ano, Industria, Servico, Solucao.
- * A Aydara nao publica industria de cliente (invariante 12), entao o campo equivalente
- * aqui e o tipo de entrega.
- */
-export interface CaseFact {
-  label: string;
-  value: string;
 }
 
 export interface ProjectMedia {
@@ -86,79 +42,87 @@ export interface ProjectMedia {
   showsClientBrand: boolean;
 }
 
-export interface Project {
-  slug: string;
+/**
+ * Um tipo de projeto, no conteudo de uma aba.
+ *
+ * Os quatro campos de conteudo respondem, nesta ordem, as quatro perguntas pedidas:
+ *   whatItIs      -> o que e
+ *   purpose       -> para que serve
+ *   signals       -> quando ter
+ *   applications  -> para que ter
+ */
+export interface ProjectType {
+  slug: ProjectCategory;
+  /** indice editorial, "001" a "004" */
+  number: string;
   title: string;
+  /** rotulo curto da aba, do menu e do rodape */
+  shortTitle: string;
   disclosure: Disclosure;
   authorizationOnFile: boolean;
   clientName?: string;
   clientLogo?: string;
-  /** categoria agnostica, no lugar do setor do cliente */
-  category: ProjectCategory;
-  year: number;
-  front: ServiceFront;
-  /** rotulo curto do que foi entregue, ex.: "Portal autenticado" */
-  deliveryType: string;
-  challenge: string;
-  solution: string;
-  delivery: readonly string[];
-  /**
-   * O que a Aydara fez, em capacidade e nao em tecnologia:
-   * "Arquitetura de informacao", "Design de interface", "Integracoes".
-   * Substitui o antigo `stack`, que prendia o portfolio a uma linguagem.
-   */
-  capabilities: readonly string[];
   media?: readonly ProjectMedia[];
 
-  /** capa do cartao e do topo do case */
   cover: string;
-  /** frase de abertura do case, equivalente a "Introducao" da Insany */
-  intro: string;
-  /** ficha tecnica do topo */
-  facts: readonly CaseFact[];
-  /** o cenario, equivalente a "O cenario" da Insany */
-  scenarioTitle: string;
-  scenarioBody: string;
-  /** o que precisa ser resolvido, equivalente a "Desafios" da Insany */
-  challengesTitle: string;
-  challenges: readonly string[];
-  /** blocos por entregavel, o gesto da Auclan */
-  blocks: readonly CaseBlock[];
-  /** lista numerada de entregaveis, o gesto da Auclan */
-  features: readonly CaseFeature[];
-  /** fecho, equivalente a "Resultados" da Insany */
-  resultsTitle: string;
-  resultsBody: string;
+  /** o beneficio em uma linha, na lingua do cliente */
+  summary: string;
+  disciplines: readonly string[];
+
+  /** o que e */
+  whatItIs: readonly string[];
+  /** para que serve, em uma frase */
+  purpose: string;
+  /** quando ter: os sinais de que a empresa precisa disso */
+  signals: readonly string[];
+  /** para que ter: as aplicacoes concretas */
+  applications: readonly string[];
+  /** o que nao entra, para o escopo nao ficar implicito */
+  notIncluded: readonly string[];
 }
 
 /**
  * Projecao segura. Sem `clientName`, sem `clientLogo`, e com `media` ja filtrada.
  * E o unico tipo que os componentes de projeto aceitam.
  */
-export interface SafeProject {
-  slug: string;
+export interface SafeProjectType {
+  slug: ProjectCategory;
+  number: string;
   title: string;
+  shortTitle: string;
   disclosure: Disclosure;
-  category: ProjectCategory;
-  year: number;
-  front: ServiceFront;
-  deliveryType: string;
-  challenge: string;
-  solution: string;
-  delivery: readonly string[];
-  capabilities: readonly string[];
   media: readonly ProjectMedia[];
   cover: string;
-  intro: string;
-  facts: readonly CaseFact[];
-  scenarioTitle: string;
-  scenarioBody: string;
-  challengesTitle: string;
-  challenges: readonly string[];
-  blocks: readonly CaseBlock[];
-  features: readonly CaseFeature[];
-  resultsTitle: string;
-  resultsBody: string;
+  summary: string;
+  disciplines: readonly string[];
+  whatItIs: readonly string[];
+  purpose: string;
+  signals: readonly string[];
+  applications: readonly string[];
+  notIncluded: readonly string[];
   /** true quando a trava removeu algum campo de marca */
   redacted: boolean;
+}
+
+/**
+ * Uma etapa do processo de desenvolvimento, no formato de roadmap.
+ *
+ * O processo e o mesmo nos quatro tipos, porque um mesmo cliente costuma precisar de mais
+ * de um deles. Por isso vive fora de `ProjectType`, numa lista unica.
+ */
+export interface ProcessStep {
+  /** "01" a "05" */
+  number: string;
+  /** nome da etapa, no imperativo */
+  name: string;
+  /** o que acontece nesta etapa */
+  body: string;
+  /** o que sai dela, em frases curtas */
+  outputs: readonly string[];
+}
+
+/** Um entregavel do bloco "O que voce recebe", tambem padrao nos quatro tipos. */
+export interface DeliverableItem {
+  title: string;
+  body: string;
 }

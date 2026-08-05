@@ -17,11 +17,19 @@ import { useEffect, useRef, useState } from "react";
  * A posicao e escrita direto em `style.left` e `style.top` do no, dentro do listener,
  * e nao por estado de React: a cada movimento do mouse um `setState` provocaria
  * re-render da arvore inteira.
+ *
+ * **O laco de animacao para quando o ponto alcanca o alvo.** A versao anterior mantinha um
+ * `requestAnimationFrame` vivo o tempo inteiro, em toda pagina, mesmo com o mouse parado:
+ * eram 60 quadros por segundo de trabalho na thread principal sem nada para animar,
+ * concorrendo com a hidratacao e com a navegacao. Agora o laco so roda enquanto ha
+ * distancia a percorrer, e o proximo `mousemove` o religa.
  */
 
 const DOT_SIZE = 10;
 const HOVER_SIZE = 64;
 const LERP_FACTOR = 0.15;
+/** abaixo de meio pixel o movimento nao e mais visivel: o laco pode dormir */
+const SETTLE_THRESHOLD = 0.5;
 
 export function HighlightCursor() {
   const dotRef = useRef<HTMLDivElement | null>(null);
@@ -37,11 +45,40 @@ export function HighlightCursor() {
   useEffect(() => {
     if (!enabled) return;
 
+    const animate = () => {
+      const node = dotRef.current;
+      if (!node) {
+        rafRef.current = null;
+        return;
+      }
+
+      const deltaX = targetRef.current.x - posRef.current.x;
+      const deltaY = targetRef.current.y - posRef.current.y;
+
+      posRef.current.x += deltaX * LERP_FACTOR;
+      posRef.current.y += deltaY * LERP_FACTOR;
+      node.style.left = `${posRef.current.x}px`;
+      node.style.top = `${posRef.current.y}px`;
+
+      // alcancou o alvo: dorme ate o proximo movimento do mouse
+      if (Math.abs(deltaX) < SETTLE_THRESHOLD && Math.abs(deltaY) < SETTLE_THRESHOLD) {
+        rafRef.current = null;
+        return;
+      }
+
+      rafRef.current = requestAnimationFrame(animate);
+    };
+
+    const wake = () => {
+      if (rafRef.current === null) rafRef.current = requestAnimationFrame(animate);
+    };
+
     const onMove = (event: MouseEvent) => {
       const node = dotRef.current;
       if (!node) return;
 
       targetRef.current = { x: event.clientX, y: event.clientY };
+      wake();
 
       const target = event.target;
       const overInteractive =
@@ -58,19 +95,7 @@ export function HighlightCursor() {
       }
     };
 
-    const animate = () => {
-      const node = dotRef.current;
-      if (node) {
-        posRef.current.x += (targetRef.current.x - posRef.current.x) * LERP_FACTOR;
-        posRef.current.y += (targetRef.current.y - posRef.current.y) * LERP_FACTOR;
-        node.style.left = `${posRef.current.x}px`;
-        node.style.top = `${posRef.current.y}px`;
-      }
-      rafRef.current = requestAnimationFrame(animate);
-    };
-
-    window.addEventListener("mousemove", onMove);
-    rafRef.current = requestAnimationFrame(animate);
+    window.addEventListener("mousemove", onMove, { passive: true });
     return () => {
       window.removeEventListener("mousemove", onMove);
       if (rafRef.current !== null) cancelAnimationFrame(rafRef.current);

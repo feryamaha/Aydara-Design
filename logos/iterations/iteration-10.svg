@@ -1,0 +1,17 @@
+<svg viewBox="0 0 1024 512" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Aydara">
+  <g id="icon" fill="#141926" transform="translate(90,148) scale(0.42)">
+    <polygon points="60,404 140,404 258,108 178,108"/>
+    <polygon points="290,146 366,146 462,256 366,366 290,366 386,256"/>
+  </g>
+  <g id="wordmark">
+    <text x="372" y="300" fill="#141926" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="132" font-weight="700" letter-spacing="-7">ay</text>
+    <g id="tag">
+      <polygon points="523,301 565,195 588,204 546,310"/>
+      <path fill="none" stroke="#141926" stroke-width="25" stroke-linecap="butt" stroke-linejoin="miter" d="M598 218 L648 258 L598 297"/>
+    </g>
+    <text x="680" y="300" fill="#141926" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="132" font-weight="700" letter-spacing="-7">ra</text>
+  </g>
+  <g id="tagline">
+    <text x="376" y="356" fill="#141926" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="27" font-weight="600" letter-spacing="8">DESIGN &amp; TECNOLOGIA</text>
+  </g>
+</svg>

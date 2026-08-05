@@ -31,13 +31,6 @@ export interface PracticeCard {
   body: string;
 }
 
-/** Item numerado de TechnicalMethod: "01" a "06". */
-export interface MethodItem {
-  number: string;
-  title: string;
-  body: string;
-}
-
 export interface ProblemContent {
   title: string;
   body: string;
@@ -49,6 +42,17 @@ export interface AboutSection {
   id: string;
   heading: string;
   paragraphs: readonly string[];
+}
+
+/**
+ * Pilar da pagina /sobre. A estrutura vem do bloco "Nossos valores" de
+ * `auclandesign.com/sobre`, lido em 05/08/2026: cinco pilares curtos e nomeados. O texto e
+ * proprio, e o que se tomou de la foi a forma, nao a redacao.
+ */
+export interface AboutPrinciple {
+  number: string;
+  title: string;
+  body: string;
 }
 
 export interface EngagementModel {

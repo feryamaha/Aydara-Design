@@ -12,20 +12,6 @@ import {
 } from "@/data";
 import type { SelectOption } from "@/types";
 
-/**
- * Formulario de contato.
- * Medidas de `claude-design-nova-ui-aydara/Contato.dc.html:31-58`.
- *
- * Duas diferencas deliberadas em relacao ao prototipo, ambas exigidas pelo perfil do repo
- * (WCAG 2.1 AA) e sem nenhum efeito visual:
- *   1. cada campo tem `<label>` associado, escondido visualmente. So placeholder nao e
- *      rotulo: leitor de tela perde a identificacao do campo assim que a pessoa digita.
- *   2. a mensagem de erro e ligada ao campo por `aria-describedby`.
- *
- * O honeypot e um campo real, fora da ordem de foco e escondido de tecnologia assistiva:
- * robo preenche, pessoa nao. O valor e lido por `ref` no envio.
- */
-
 const FIELD_CLASS =
   "w-full rounded-soft border border-line bg-neutral-25 px-4 py-3.5 font-inter text-[15px] text-ink transition-colors duration-200 focus:border-ink focus:outline-none";
 

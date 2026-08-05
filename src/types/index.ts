@@ -1,25 +1,17 @@
 export type {
-  CaseBlock,
-  CaseFact,
-  CaseFeature,
+  DeliverableItem,
   Disclosure,
-  Project,
+  ProcessStep,
   ProjectCategory,
   ProjectCategoryMeta,
   ProjectMedia,
-  SafeProject,
+  ProjectType,
+  SafeProjectType,
   ServiceFront,
 } from "./project.types";
 
 export type {
-  ExtraBlock,
-  ExtraBlockKind,
-  ExtraBlockRow,
-  Service,
-  ServiceDetail,
-} from "./service.types";
-
-export type {
+  AboutPrinciple,
   AboutSection,
   CtaLink,
   EngagementModel,
@@ -27,7 +19,6 @@ export type {
   HeroContent,
   LegalPageContent,
   LegalSectionContent,
-  MethodItem,
   NamedItem,
   NavItem,
   NumberedCard,

@@ -15,14 +15,16 @@ import {
 /**
  * Rodape no gesto lido em `insany.com.br` em 30/07/2026:
  *   1. faixa clara com contato em corpo grande, depois as colunas de navegacao;
- *   2. o wordmark da marca ocupando a largura inteira, em display gigante;
- *   3. uma barra escura estreita no fim, so com o copyright.
+ *   2. bloco escuro de fecho, com a marca e o copyright.
  *
- * O wordmark e **texto**, nao o PNG: em `fluid-display` ele acompanha a largura da
- * viewport sem perder nitidez, que e exatamente o efeito da referencia.
+ * **Rebranding de 05/08/2026, ordem literal do Fernando:** o fecho deixou de ser o
+ * wordmark em texto `fluid-display` e passou a ser a arte entregue,
+ * `aydara-lockup-descriptor-dark.png`, que ja traz simbolo, nome e descritor. O bloco 2
+ * e o 3 da estrutura anterior viraram um so, porque a arte de tinta clara exige fundo
+ * escuro para existir.
  *
  * Sem o simbolo `®` ao lado do nome: a Insany usa porque tem registro. Afirmar registro
- * de marca que nao existe e declaracao falsa, entao aqui fica so "aydara".
+ * de marca que nao existe e declaracao falsa.
  */
 
 const socialLinks = [
@@ -140,35 +142,41 @@ export function Footer() {
               </div>
             </div>
           </RevealItem>
-
-          {/* wordmark ocupando a largura, o fecho visual da referencia */}
-          <RevealItem preset="scale">
-            <Link
-              href="/"
-              aria-label="Aydara, voltar ao início"
-              className="block no-underline flex items-center"
-            >
-              <Image
-                src="/assets/img/aydara-favicon-black.png"
-                alt="Aydara, Design & Tecnologia"
-                width={194}
-                height={64}
-                priority
-              />
-              <span className="block select-none text-fluid-display font-semibold text-ink transition-colors duration-300 hover:text-primary-700">
-                aydara
-              </span>
-            </Link>
-          </RevealItem>
         </RevealGroup>
       </div>
 
+      {/*
+        Fecho escuro do rodape. A marca entrou aqui em 05/08/2026, por ordem literal do
+        Fernando de usar `aydara-lockup-descriptor-dark.png` no rodape: aquela arte e a
+        variante de tinta clara, feita para fundo escuro. Sobre a faixa `bg-surface` do
+        bloco de cima ela ficaria invisivel, entao o fecho da marca desceu para a barra
+        escura que ja existia, em vez de se criar um bloco escuro novo.
+      */}
       <div className="bg-black">
-        <div className="mx-auto flex max-w-containerLarge @UltraWide:max-w-containerXLarge flex-col gap-2 px-[5%] py-6 @mobile:flex-row @mobile:items-center @mobile:justify-between">
-          <p className="font-mono text-[12px] text-neutral-400">{siteConfig.copyright}</p>
-          <p className="font-mono text-[12px] text-neutral-500">
-            {siteConfig.positioning}
-          </p>
+        <div className="mx-auto flex max-w-containerLarge @UltraWide:max-w-containerXLarge flex-col gap-8 px-[5%] py-10">
+          <Link
+            href="/"
+            aria-label="Aydara, voltar ao início"
+            className="block w-fit self-center no-underline transition-opacity duration-300 hover:opacity-80 @mobile:self-end"
+          >
+            <Image
+              src="/assets/branding-aydara/aydara-lockup-descriptor-dark.svg"
+              alt=""
+              width={1100}
+              height={640}
+              unoptimized
+              className="h-[220px] w-auto object-contain @mobile:h-[340px]"
+            />
+          </Link>
+
+          <div className="flex flex-col gap-2 border-t border-neutral-800 pt-6 @mobile:flex-row @mobile:items-center @mobile:justify-between">
+            <p className="font-mono text-[12px] text-neutral-400">
+              {siteConfig.copyright}
+            </p>
+            <p className="font-mono text-[12px] text-neutral-500">
+              {siteConfig.positioning}
+            </p>
+          </div>
         </div>
       </div>
     </footer>

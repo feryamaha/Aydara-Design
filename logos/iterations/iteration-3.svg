@@ -1,0 +1,10 @@
+<svg viewBox="0 0 512 512" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Aydara">
+  <g id="icon" fill="#141926">
+    <g fill="none" stroke="#141926" stroke-width="62" stroke-linecap="butt" stroke-linejoin="miter">
+      <path d="M150 88 L52 424"/>
+      <path d="M150 88 L300 316 L300 440"/>
+      <path d="M446 88 L300 316"/>
+      <path d="M80 352 L300 352"/>
+    </g>
+  </g>
+</svg>

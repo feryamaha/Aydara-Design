@@ -23,10 +23,21 @@ export function proxy(request: NextRequest) {
   return response;
 }
 
+/**
+ * O boundary só precisa rodar em requisição de **documento**, que é onde o nonce da CSP é
+ * consumido. A versão anterior do matcher excluía apenas `_next/static` e `_next/image`, e
+ * por isso rodava também em tudo que mora em `public/`: as cinco imagens de projeto, os
+ * ícones e o vídeo do hero, que sozinho tem 35.432.155 bytes. Cada um desses pedidos
+ * pagava a geração de nonce e a montagem da CSP sem nenhum uso.
+ *
+ * Os cabeçalhos de segurança estáticos de `next.config.ts` continuam valendo para essas
+ * rotas, porque lá o `source` é `/(.*)`. O que sai daqui é só o trabalho por requisição.
+ */
 export const config = {
   matcher: [
     {
-      source: "/((?!api|_next/static|_next/image|favicon.ico).*)",
+      source:
+        "/((?!api|_next/static|_next/image|assets|icons|favicon.ico|icon.png|icon-dark.png|robots.txt|sitemap.xml|opengraph-image).*)",
       missing: [
         { type: "header", key: "next-router-prefetch" },
         { type: "header", key: "purpose", value: "prefetch" },

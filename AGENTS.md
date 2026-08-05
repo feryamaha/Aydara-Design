@@ -69,6 +69,11 @@ AFIRMACAO_FORTE    -> ESCRUTINIO_FORTE
 
 Regra completa: `.devin/rules/nemesis-epistemic-safety.md` (espelho `.claude/rules/`).
 
+**Verificador operacional, sempre carregado:** `.devin/rules/nemesis-execucao-literal.md`
+(espelho `.claude/rules/`). Criada em 30/07/2026 por ordem literal do Fernando, depois de
+quatro violacoes de autoridade na mesma sessao. Tem precedencia sobre qualquer juizo
+tecnico do agente e traz o checklist obrigatorio antes de responder.
+
 ## 2.2 Origens externas obrigatorias (ordem literal do Fernando, 28/07/2026)
 
 | Origem | O que se tira dela | O que **nao** se tira |
@@ -146,6 +151,7 @@ Workflows: `security-scan-pipeline.md`, `figma-pixel-audit-pipeline.md`.
 | Portao de resultado | `.devin/rules/nemesis-outcome-gate.md` |
 | Memoria de licoes | `.devin/memory/INDEX.md` |
 | Escopo | `.devin/rules/scope-integrity.md` |
+| **Execucao literal (sempre carregada)** | **`.devin/rules/nemesis-execucao-literal.md`** |
 | Epistemica | `.devin/rules/nemesis-epistemic-safety.md` |
 | Metodo Fable F1..F12 | `.devin/rules/nemesis-fable-method.md` |
 | Trust Ledger | `.devin/rules/nemesis-trust-ledger.md` + `.devin/ledger/trust-ledger.md` |

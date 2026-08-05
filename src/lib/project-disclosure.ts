@@ -1,4 +1,4 @@
-import type { Project, SafeProject } from "@/types";
+import type { ProjectType, SafeProjectType } from "@/types";
 
 /**
  * Trava de sigilo. Requisito funcional, não disciplina de escrita.
@@ -8,56 +8,52 @@ import type { Project, SafeProject } from "@/types";
  *   disclosure === "public"  E  authorizationOnFile === true
  *
  * Fora disso, `clientName` e `clientLogo` são descartados e toda mídia com
- * `showsClientBrand: true` é removida. Como `SafeProject` não declara esses
+ * `showsClientBrand: true` é removida. Como `SafeProjectType` não declara esses
  * campos, nenhum componente consegue lê-los: o vazamento vira erro de compilação.
+ *
+ * Os quatro tipos publicados hoje são `own_product` e não carregam marca nenhuma. A trava
+ * permanece porque ela precisa existir ANTES do primeiro projeto de cliente entrar, e não
+ * depois.
  */
 
-export function isBrandDisclosable(project: Project): boolean {
-  return project.disclosure === "public" && project.authorizationOnFile === true;
+export function isBrandDisclosable(type: ProjectType): boolean {
+  return type.disclosure === "public" && type.authorizationOnFile === true;
 }
 
-export function resolveProjectDisclosure(project: Project): SafeProject {
-  const disclosable = isBrandDisclosable(project);
+export function resolveProjectDisclosure(type: ProjectType): SafeProjectType {
+  const disclosable = isBrandDisclosable(type);
 
-  const media = (project.media ?? []).filter(
+  const media = (type.media ?? []).filter(
     (item) => disclosable || item.showsClientBrand === false
   );
 
-  const removedMedia = (project.media ?? []).length - media.length;
+  const removedMedia = (type.media ?? []).length - media.length;
   const removedFields =
-    (project.clientName !== undefined ? 1 : 0) +
-    (project.clientLogo !== undefined ? 1 : 0);
+    (type.clientName !== undefined ? 1 : 0) + (type.clientLogo !== undefined ? 1 : 0);
 
-  const safe: SafeProject = {
-    slug: project.slug,
-    title: project.title,
-    disclosure: project.disclosure,
-    category: project.category,
-    year: project.year,
-    front: project.front,
-    deliveryType: project.deliveryType,
-    challenge: project.challenge,
-    solution: project.solution,
-    delivery: project.delivery,
-    capabilities: project.capabilities,
+  const safe: SafeProjectType = {
+    slug: type.slug,
+    number: type.number,
+    title: type.title,
+    shortTitle: type.shortTitle,
+    disclosure: type.disclosure,
     media,
-    cover: project.cover,
-    intro: project.intro,
-    facts: project.facts,
-    scenarioTitle: project.scenarioTitle,
-    scenarioBody: project.scenarioBody,
-    challengesTitle: project.challengesTitle,
-    challenges: project.challenges,
-    blocks: project.blocks,
-    features: project.features,
-    resultsTitle: project.resultsTitle,
-    resultsBody: project.resultsBody,
+    cover: type.cover,
+    summary: type.summary,
+    disciplines: type.disciplines,
+    whatItIs: type.whatItIs,
+    purpose: type.purpose,
+    signals: type.signals,
+    applications: type.applications,
+    notIncluded: type.notIncluded,
     redacted: !disclosable && (removedFields > 0 || removedMedia > 0),
   };
 
   return safe;
 }
 
-export function resolveProjectList(projects: readonly Project[]): readonly SafeProject[] {
-  return projects.map(resolveProjectDisclosure);
+export function resolveProjectList(
+  types: readonly ProjectType[]
+): readonly SafeProjectType[] {
+  return types.map(resolveProjectDisclosure);
 }

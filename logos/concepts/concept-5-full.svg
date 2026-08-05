@@ -1,0 +1,16 @@
+<svg viewBox="0 0 1024 512" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Aydara, Design &amp; Tecnologia">
+  <g id="icon" fill="#141926" transform="translate(76,132) scale(0.48)">
+    <rect x="96" y="96" width="208" height="60"/>
+    <rect x="96" y="96" width="60" height="208"/>
+    <rect x="208" y="356" width="208" height="60"/>
+    <rect x="356" y="208" width="60" height="208"/>
+  </g>
+  <g id="wordmark">
+    <text x="388" y="282" fill="#141926" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif"
+          font-size="140" font-weight="500" letter-spacing="-2">aydara</text>
+  </g>
+  <g id="tagline">
+    <text x="394" y="352" fill="#141926" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif"
+          font-size="30" font-weight="600" letter-spacing="9">DESIGN &amp; TECNOLOGIA</text>
+  </g>
+</svg>

@@ -4,8 +4,8 @@ import { TagList } from "./TagList";
 
 /**
  * Linha editorial numerada, full-width, com seta que reage ao hover da linha inteira.
- * E a peca de Services na Home (`Home.dc.html:71-88`) e do indice de /solucoes
- * (`Solucoes.dc.html:28-37`), por isso mora em `shared/` e nao em uma das duas.
+ * E a peca de Services na Home (`Home.dc.html:71-88`), herdada do indice da antiga
+ * /solucoes (`Solucoes.dc.html:28-37`), unificada em /projetos em 05/08/2026.
  *
  * O prototipo controla o hover da seta por estado React (`hoveredService`). Aqui o
  * mesmo efeito sai de `group-hover`, que e CSS puro: sem estado, sem re-render, e
@@ -41,7 +41,7 @@ export function EditorialRow({
             ({number})
           </span>
           <Heading
-            className={`${titleSizeClass} font-semibold text-ink transition-[color,transform] duration-[250ms] ease-editorial group-hover:translate-x-1 group-hover:text-primary-700`}
+            className={`${titleSizeClass} font-semibold text-ink transition-[color,transform] duration-[250ms] ease-editorial group-hover:translate-x-1 group-hover:text-paper`}
           >
             {title}
           </Heading>
@@ -50,17 +50,17 @@ export function EditorialRow({
           name="iconArrowUpRight"
           size={22}
           aria-hidden="true"
-          className="shrink-0 text-ink2 transition-[transform,color] duration-[250ms] ease-editorial group-hover:-translate-y-[3px] group-hover:translate-x-[3px] group-hover:text-primary-600 group-focus-visible:-translate-y-[3px] group-focus-visible:translate-x-[3px] group-focus-visible:text-primary-600"
+          className="shrink-0 text-ink2 transition-[transform,color] duration-[250ms] ease-editorial group-hover:-translate-y-[3px] group-hover:translate-x-[3px] group-hover:text-paper group-focus-visible:-translate-y-[3px] group-focus-visible:translate-x-[3px] group-focus-visible:text-paper"
         />
       </div>
 
       {tags && tags.length > 0 ? (
         <div className="grid gap-6 @tablet:grid-cols-[1.3fr_1fr] @tablet:items-start">
-          <p className="max-w-[56ch] text-[16px] leading-[1.6] text-ink2">{body}</p>
+          <p className="max-w-[56ch] text-[16px] leading-[1.6] text-ink2 transition-colors duration-[250ms] ease-editorial group-hover:text-neutral-50/70">{body}</p>
           <TagList items={tags} />
         </div>
       ) : (
-        <p className="max-w-[64ch] text-[16px] leading-[1.55] text-ink2">{body}</p>
+        <p className="max-w-[64ch] text-[16px] leading-[1.55] text-ink2 transition-colors duration-[250ms] ease-editorial group-hover:text-neutral-50/70">{body}</p>
       )}
     </>
   );
@@ -69,7 +69,7 @@ export function EditorialRow({
     return (
       <Link
         href={href}
-        className="group grid gap-4 border-t border-line py-10 no-underline"
+        className="group grid gap-4 border-t border-line px-5 py-10 no-underline transition-colors duration-[250ms] ease-editorial hover:bg-ink hover:rounded-2xl hover:border-none"
       >
         {content}
       </Link>

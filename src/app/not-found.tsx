@@ -1,11 +1,16 @@
+"use client";
+
 import Link from "next/link";
 import { Button } from "@/components/ui/Button";
 import { Icon } from "@/scripts/Icon";
 import { uiStrings } from "@/data";
+import { useMagnetic } from "@/hooks/shared/useMagnetic.hook";
 
 /** Alinhada a direcao nova: indice mono em acento e CTA em pilula. */
 
 export default function NotFound() {
+  const magnetic = useMagnetic<HTMLButtonElement>();
+
   return (
     <section className="mx-auto max-w-containerLarge @UltraWide:max-w-containerXLarge px-[5%] pb-[120px] pt-[120px]">
       <div className="flex max-w-[64ch] flex-col gap-6">
@@ -20,7 +25,9 @@ export default function NotFound() {
             variant="pill"
             size="default"
             href={uiStrings.notFound.primary.href}
-            className="px-7 py-4 text-[15px]"
+            className="px-7 py-4 text-[15px] transition-transform duration-150"
+            onMouseMove={magnetic.onMouseMove}
+            onMouseLeave={magnetic.onMouseLeave}
           >
             {uiStrings.notFound.primary.label}
             <Icon name="iconArrowRight" size={18} aria-hidden="true" />

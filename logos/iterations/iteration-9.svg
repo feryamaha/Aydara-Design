@@ -1,0 +1,10 @@
+<svg viewBox="0 0 1024 512" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="aydara">
+  <g id="wordmark">
+    <text x="90" y="320" fill="#141926" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="180" font-weight="700" letter-spacing="-9">ay</text>
+    <g id="tag">
+      <polygon points="296,321 353,177 385,190 327,334"/>
+      <path fill="none" stroke="#141926" stroke-width="34" stroke-linecap="butt" stroke-linejoin="miter" d="M398 208 L466 262 L398 316"/>
+    </g>
+    <text x="509" y="320" fill="#141926" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="180" font-weight="700" letter-spacing="-9">ara</text>
+  </g>
+</svg>

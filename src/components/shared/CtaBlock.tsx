@@ -8,8 +8,9 @@ import type { CtaLink, SectionHeading } from "@/types";
 
 /**
  * Bloco escuro de chamada, o contraste invertido do resto do site.
- * `size="lg"` e o da Home (`Home.dc.html:203-213`), `size="md"` e o de /solucoes e
- * /sobre (`Solucoes.dc.html:83-86`, `Sobre.dc.html:49-53`).
+ * `size="lg"` e o da Home (`Home.dc.html:203-213`), `size="md"` e o de /projetos e
+ * /sobre (`Solucoes.dc.html:83-86`, `Sobre.dc.html:49-53`; a rota /solucoes foi unificada
+ * em /projetos em 05/08/2026, o prototipo de origem continua sendo aquele).
  *
  * O CTA usa a variante `pill-invert` de `Button.tsx` e recebe os handlers magneticos,
  * que escrevem `transform` no proprio no. Como a variante nao usa auto-icone, sobrepor

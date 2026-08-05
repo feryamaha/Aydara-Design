@@ -1,0 +1,12 @@
+<svg viewBox="0 0 1024 512" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Aydara">
+  <g id="icon" fill="#141926" transform="translate(88,128) scale(0.5)">
+    <rect x="96" y="96" width="208" height="60"/>
+    <rect x="96" y="96" width="60" height="208"/>
+    <rect x="208" y="356" width="208" height="60"/>
+    <rect x="356" y="208" width="60" height="208"/>
+  </g>
+  <g id="wordmark">
+    <text x="408" y="312" fill="#141926" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif"
+          font-size="152" font-weight="500" letter-spacing="-2">aydara</text>
+  </g>
+</svg>

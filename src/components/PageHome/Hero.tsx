@@ -4,6 +4,7 @@ import { motion } from "framer-motion";
 import { Button } from "@/components/ui/Button";
 import { RevealGroup, RevealItem } from "@/components/shared/Reveal";
 import { Icon } from "@/scripts/Icon";
+import { useDeferredMedia } from "@/hooks/shared/useDeferredMedia.hook";
 import { useMagnetic } from "@/hooks/shared/useMagnetic.hook";
 import { useParallax } from "@/hooks/shared/useParallax.hook";
 import { heroContent } from "@/data";
@@ -24,6 +25,13 @@ export function Hero() {
   const magnetic = useMagnetic<HTMLButtonElement>();
   // o video caminha mais devagar que a pagina, dando profundidade ao bloco
   const parallax = useParallax<HTMLDivElement>(70);
+  /*
+    O reel tem 35.432.155 bytes. Montado no primeiro render, ele disputava banda e thread
+    principal durante a hidratacao da home, que era a lentidao relatada pelo Fernando em
+    05/08/2026. `useDeferredMedia` monta o video assim que a pagina fica ociosa, e nao o
+    monta quando a rede ou a preferencia do usuario nao comportam o download.
+  */
+  const mostrarVideo = useDeferredMedia();
 
   return (
     <section className="bg-base p-2 pb-0">
@@ -31,24 +39,33 @@ export function Hero() {
         ref={parallax.ref}
         className="relative mx-auto flex min-h-hero max-w-containerLarge @UltraWide:max-w-containerXLarge flex-col justify-between gap-14 overflow-hidden rounded-card bg-black px-[5%] pb-10 pt-12"
       >
-        <motion.video
-          style={{ y: parallax.y }}
-          /*
-            Sem `motion-reduce:hidden`: o video de fundo e conteudo de marca, nao
-            enfeite. Com aquela classe, qualquer maquina com "reduzir movimento" ligado
-            recebia `display:none` e o banner ficava sem o reel, que foi exatamente o que
-            aconteceu na maquina do Fernando. O que responde a preferencia de movimento e
-            o parallax, neutralizado pelo `MotionConfig`, e o AOS, desligado no init.
-          */
-          className="absolute inset-0 h-[118%] w-full object-cover"
-          src={heroContent.video.src}
-          autoPlay
-          loop
-          muted
-          playsInline
-          aria-hidden="true"
-          tabIndex={-1}
-        />
+        {/*
+          Fundo do bloco enquanto o reel nao entra, e definitivo em rede fraca ou com
+          economia de dado ligada: o hero nunca fica vazio esperando 35 MB.
+        */}
+        <div aria-hidden="true" className="absolute inset-0 bg-black" />
+
+        {mostrarVideo ? (
+          <motion.video
+            style={{ y: parallax.y }}
+            /*
+              Sem `motion-reduce:hidden`: o video de fundo e conteudo de marca, nao
+              enfeite. Com aquela classe, qualquer maquina com "reduzir movimento" ligado
+              recebia `display:none` e o banner ficava sem o reel, que foi exatamente o que
+              aconteceu na maquina do Fernando. O que responde a preferencia de movimento e
+              o parallax, neutralizado pelo `MotionConfig`.
+            */
+            className="absolute inset-0 h-[118%] w-full object-cover"
+            src={heroContent.video.src}
+            autoPlay
+            loop
+            muted
+            playsInline
+            preload="none"
+            aria-hidden="true"
+            tabIndex={-1}
+          />
+        ) : null}
         {/*
           Mascara escura sobre o video, calibrada para o video CONTINUAR VISIVEL.
           A versao anterior somava tinta chapada de 55% com a trama e o veu, e o resultado

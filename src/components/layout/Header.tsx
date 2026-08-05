@@ -7,15 +7,22 @@ import { usePathname } from "next/navigation";
 import { MobileMenu } from "./MobileMenu";
 import { headerCta, mainNav, uiStrings } from "@/data";
 import { useHeaderScroll } from "@/hooks/shared/useHeaderScroll.hook";
+import { useMagnetic } from "@/hooks/shared/useMagnetic.hook";
 
 /**
  * Header que respira: 84px em repouso, 64px depois de 24px de scroll, com o fundo e a
  * borda ganhando opacidade. Medidas de
  * `claude-design-nova-ui-aydara/Header.dc.html:19-37,92-94`.
  *
- * A logo nova ja traz o wordmark "Design & Tecnologia" embutido na imagem, por isso o
- * texto que existia ao lado dela foi removido (SPEC_002 R10). O arquivo e 2400x600, e
- * `Image` recebe a proporcao real para nao causar deslocamento de layout.
+ * **Rebranding de 05/08/2026, ordem literal do Fernando:** o header passa a usar
+ * `aydara-lockup-descriptor-light.png`, que ja traz simbolo, wordmark e o descritor
+ * "DESIGN & TECNOLOGIA" na mesma arte. Por isso o simbolo solto e o texto "aydara" que
+ * ficavam lado a lado sairam: mante-los duplicaria o nome na tela e no leitor de tela.
+ *
+ * O arquivo SVG tem viewBox 1100x640 (proporcao 1,71875) com folga transparente
+ * assimetrica: a tinta ocupa cerca de 48% da altura e fica deslocada para baixo. Por isso
+ * a altura renderizada e maior do que a marca visivel, e o `-translate-y` compensa a
+ * folga para a marca ficar opticamente centrada no header.
  *
  * `useState` aqui e estado puramente visual de layout, o que a convencao de UI separation
  * admite em `layout/`.
@@ -23,6 +30,7 @@ import { useHeaderScroll } from "@/hooks/shared/useHeaderScroll.hook";
 
 export function Header() {
   const scrolled = useHeaderScroll();
+  const magnetic = useMagnetic<HTMLAnchorElement>();
   const [menuOpen, setMenuOpen] = useState(false);
   const pathname = usePathname();
 
@@ -56,34 +64,22 @@ export function Header() {
         <div
           className={`mx-auto flex max-w-containerLarge @UltraWide:max-w-containerXLarge items-center justify-between gap-6 px-[5%] transition-[height] duration-[350ms] ease-editorial ${heightClass}`}
         >
-          <Link
-            href="/"
-            aria-label="Aydara, início"
-            className="group flex items-center gap-2.5"
-          >
+          <Link href="/" aria-label="Aydara, início" className="group flex items-center">
             {/*
-              O simbolo e quadrado (256x256), por isso `width` e `height` iguais: passar
-              194x64 aqui declarava uma proporcao que o arquivo nao tem.
-              `alt` vazio de proposito: o nome ja e dito pelo wordmark ao lado e pelo
-              `aria-label` do link, e repetir faria o leitor de tela anunciar duas vezes.
+              `alt` vazio de proposito: o nome ja e dito pelo `aria-label` do link, e
+              repetir faria o leitor de tela anunciar a marca duas vezes.
             */}
             <Image
-              src="/assets/img/aydara-favicon-black.png"
+              src="/assets/branding-aydara/aydara-lockup-descriptor-light.svg"
               alt=""
-              width={64}
-              height={64}
+              width={1100}
+              height={640}
               priority
-              className="h-8 w-8 object-contain"
+              unoptimized
+              className={`w-auto -translate-y-[4px] object-contain transition-[height] duration-[350ms] ease-editorial group-hover:opacity-80 ${
+                scrolled ? "h-[88px]" : "h-[120px]"
+              }`}
             />
-            {/*
-              Tamanho fixo de 26px. Antes havia `text-fluid-display` junto de `text-2xl`
-              no mesmo elemento: sao duas classes da mesma propriedade, a display de ate
-              9rem vencia, e o wordmark saia com quase 100px de altura dentro de um header
-              de 84px.
-            */}
-            <span className="block select-none text-[26px] font-semibold leading-none tracking-[-0.05em] text-ink transition-colors duration-300 group-hover:text-primary-700">
-              aydara
-            </span>
           </Link>
 
           <nav
@@ -112,7 +108,9 @@ export function Header() {
           <div className="flex items-center gap-4">
             <Link
               href={headerCta.href}
-              className="hidden whitespace-nowrap rounded-pill bg-ink px-[22px] py-[11px] text-[14px] font-semibold text-neutral-50 no-underline transition-colors duration-[250ms] hover:bg-primary-500 @tablet:block"
+              className="hidden whitespace-nowrap rounded-pill bg-ink px-[22px] py-[11px] text-[14px] font-semibold text-neutral-50 no-underline transition-colors transition-transform duration-[250ms] hover:bg-primary-500 @tablet:block"
+              onMouseMove={magnetic.onMouseMove}
+              onMouseLeave={magnetic.onMouseLeave}
             >
               {headerCta.label}
             </Link>

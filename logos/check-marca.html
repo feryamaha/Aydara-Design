@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="UTF-8"><title>checagem da marca</title>
+<style>
+ body{margin:0;font-family:system-ui;background:#F7F8FA;color:#141926}
+ .lbl{font:600 12px ui-monospace,monospace;color:#565D6D;padding:14px 24px 6px;letter-spacing:.08em;text-transform:uppercase}
+ /* HEADER em repouso: 84px */
+ .hd{height:84px;display:flex;align-items:center;justify-content:space-between;
+     padding:0 5%;background:rgba(247,248,250,.85);border-bottom:1px solid #DADEE7}
+ .hd img{height:60px;width:auto;object-fit:contain;transform:translateY(-4px)}
+ /* HEADER com scroll: 64px */
+ .hd.sm{height:64px}
+ .hd.sm img{height:46px}
+ .nav{display:flex;gap:36px;font-size:14px;color:#565D6D}
+ .cta{background:#141926;color:#F7F8FA;border-radius:999px;padding:11px 22px;font:600 14px system-ui}
+ /* RODAPE escuro */
+ .ft{background:#080B14;padding:40px 5%}
+ .ft img{height:96px;width:auto;object-fit:contain;display:block}
+ .ftrow{display:flex;justify-content:space-between;border-top:1px solid #252B38;
+        margin-top:32px;padding-top:24px;font:400 12px ui-monospace,monospace;color:#8F97A8}
+ /* MENU MOBILE */
+ .mm{background:#fff;padding:16px 5%;display:flex;align-items:center;justify-content:space-between}
+ .mm img{height:64px;width:auto;object-fit:contain}
+ .box{border:1px dashed #BCC2D0}
+</style></head><body>
+
+<div class="lbl">header em repouso, 84px, logo 60px</div>
+<div class="hd box">
+  <img src="../public/assets/branding-aydara/aydara-lockup-descriptor-light.png" alt="">
+  <div class="nav"><span>Início</span><span>Projetos</span><span>Sobre</span><span>Contato</span></div>
+  <div class="cta">Diagnosticar meu projeto</div>
+</div>
+
+<div class="lbl">header com scroll, 64px, logo 46px</div>
+<div class="hd sm box">
+  <img src="../public/assets/branding-aydara/aydara-lockup-descriptor-light.png" alt="">
+  <div class="nav"><span>Início</span><span>Projetos</span><span>Sobre</span><span>Contato</span></div>
+  <div class="cta">Diagnosticar meu projeto</div>
+</div>
+
+<div class="lbl">menu mobile, painel branco, logo 64px</div>
+<div class="mm box">
+  <img src="../public/assets/branding-aydara/aydara-lockup-descriptor-light.png" alt="">
+  <div style="width:44px;height:44px;border:1px solid #DADEE7;border-radius:10px"></div>
+</div>
+
+<div class="lbl">rodape, bloco escuro, logo 96px</div>
+<div class="ft">
+  <img src="../public/assets/branding-aydara/aydara-lockup-descriptor-dark.png" alt="">
+  <div class="ftrow"><span>&copy; 2026 Aydara</span><span>Design &amp; Tecnologia</span></div>
+</div>
+
+</body></html>

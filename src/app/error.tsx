@@ -3,6 +3,7 @@
 import { useEffect } from "react";
 import { Button } from "@/components/ui/Button";
 import { uiStrings } from "@/data";
+import { useMagnetic } from "@/hooks/shared/useMagnetic.hook";
 
 /**
  * O log registra apenas `digest` e a mensagem, sem caminho de arquivo, sem variavel de
@@ -16,6 +17,7 @@ export default function GlobalError({
   error: Error & { digest?: string };
   reset: () => void;
 }) {
+  const magnetic = useMagnetic<HTMLButtonElement>();
   useEffect(() => {
     console.error(
       JSON.stringify({
@@ -41,7 +43,9 @@ export default function GlobalError({
             variant="pill"
             size="default"
             onClick={reset}
-            className="px-7 py-4 text-[15px]"
+            className="px-7 py-4 text-[15px] transition-transform duration-150"
+            onMouseMove={magnetic.onMouseMove}
+            onMouseLeave={magnetic.onMouseLeave}
           >
             {uiStrings.serverError.retry}
           </Button>

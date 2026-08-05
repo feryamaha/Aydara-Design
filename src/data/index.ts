@@ -13,24 +13,21 @@ export {
 export { uiStrings } from "./ui-strings";
 export { getSeoByPath, seoRoutes } from "./seo";
 export {
-  getServiceBySlug,
-  services,
-  servicesHeading,
-  solutionDetailLabels,
-  solutionIndexIntro,
-  solutionsCta,
-  solutionsPageHeading,
-} from "./services";
-export {
-  getOtherProjects,
-  getProjectBySlug,
+  deliverableItems,
+  deliverablesHeading,
+  getProjectTypeBySlug,
+  homeTypesHeading,
+  processHeading,
+  processSteps,
   projectCategories,
   projectCategoryLabel,
   projectCoverImage,
   projectDetailLabels,
-  projectFilterAllLabel,
-  projects,
+  projectsCta,
   projectsHeading,
+  projectsResponsiveNote,
+  projectTabsLabel,
+  projectTypes,
 } from "./projects";
 export { faqHeading, faqIntro, faqItems } from "./faq";
 export {
@@ -43,7 +40,6 @@ export { privacyPolicy, termsOfUse } from "./legal";
 export { heroContent } from "./PageHome/hero";
 export { whyCards, whyHeading } from "./PageHome/why-aydara";
 export { problemContent } from "./PageHome/problem";
-export { methodHeading, methodItems } from "./PageHome/technical-method";
 export { finalCta, finalCtaHeading } from "./PageHome/final-cta";
 
 export {
@@ -51,6 +47,9 @@ export {
   aboutCtaTitle,
   aboutDescriptor,
   aboutEyebrow,
+  aboutIntro,
+  aboutPrinciples,
+  aboutPrinciplesHeading,
   aboutSections,
   aboutTitle,
 } from "./PageSobre/about";

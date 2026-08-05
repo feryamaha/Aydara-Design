@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="640" viewBox="0 0 1100 640">
+<g transform="translate(60,110)">
+<path transform="translate(34,-20)" d="M 148 388 C 122 400, 96 386, 100 360 C 104 334, 138 328, 150 352 L 226 210 L 256 152 L 286 210 L 340 340 C 348 360, 332 378, 312 372" fill="none" stroke="#141926" stroke-width="58" stroke-linecap="round" stroke-linejoin="round"></path>
+</g>
+<text x="470" y="340" font-family="Inter,sans-serif" font-weight="700" font-size="176" textLength="580" lengthAdjust="spacingAndGlyphs" fill="#141926">aydara</text>
+<text x="760" y="450" text-anchor="middle" font-family="&#39;JetBrains Mono&#39;,monospace" font-weight="500" font-size="34" letter-spacing="4" fill="#565D6D">DESIGN &amp; TECNOLOGIA</text>
+</svg>

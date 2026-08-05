@@ -1,0 +1,8 @@
+<svg viewBox="0 0 512 512" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Aydara">
+  <g id="icon" fill="#141926">
+    <rect x="96" y="96" width="220" height="76"/>
+    <rect x="340" y="96" width="76" height="220"/>
+    <rect x="196" y="340" width="220" height="76"/>
+    <rect x="96" y="196" width="76" height="220"/>
+  </g>
+</svg>

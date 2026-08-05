@@ -38,12 +38,27 @@ export const metadata: Metadata = {
   },
   description: home?.description ?? siteConfig.positioning,
   alternates: { canonical: "/" },
-  // marca nova: losango geometrico. Duas entradas, uma por esquema de cor do sistema.
+  /*
+    Marca nova (rebranding de 05/08/2026): o "A" de traco continuo. Duas entradas, uma por
+    esquema de cor do sistema, apontando para os arquivos entregues em
+    `public/assets/branding-aydara/`.
+
+    As entradas anteriores apontavam para `/icon.png` e `/icon-dark.png`, que **nao
+    existem** em `public/`: eram 404 desde que a pasta foi reorganizada.
+  */
   icons: {
     icon: [
-      { url: "/icon.png", media: "(prefers-color-scheme: light)" },
-      { url: "/icon-dark.png", media: "(prefers-color-scheme: dark)" },
+      {
+        url: "/assets/branding-aydara/favicon-light.ico",
+        media: "(prefers-color-scheme: light)",
+      },
+      {
+        url: "/assets/branding-aydara/favicon-dark.ico",
+        media: "(prefers-color-scheme: dark)",
+      },
+      { url: "/assets/branding-aydara/aydara-symbol-light.png", type: "image/png" },
     ],
+    apple: "/assets/branding-aydara/aydara-symbol-light.png",
   },
   openGraph: {
     type: "website",

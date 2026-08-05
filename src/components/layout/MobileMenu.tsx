@@ -36,13 +36,17 @@ export function MobileMenu({
             className="flex items-center"
             onClick={onNavigate}
           >
+            {/*
+              Painel de fundo branco, entao a variante de tinta escura, a mesma do header.
+              Rebranding de 05/08/2026.
+            */}
             <Image
-              src="/assets/img/aydara-logo-black.png"
-              alt="Aydara, Design & Tecnologia"
-              width={276}
-              height={64}
+              src="/assets/branding-aydara/aydara-lockup-descriptor-light.png"
+              alt=""
+              width={220}
+              height={128}
               priority
-              className="h-16 w-auto object-contain"
+              className="h-[64px] w-auto object-contain"
             />
           </Link>
           <button

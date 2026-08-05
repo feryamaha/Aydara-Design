@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Logo Preview &mdash; Conceitos</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    padding: 2rem;
+    transition: background-color 0.3s, color 0.3s;
+  }
+  body.light { background: #f5f5f5; color: #333; }
+  body.dark { background: #1a1a1a; color: #eee; }
+  .header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 0.5rem;
+  }
+  h1 { font-size: 1.5rem; font-weight: 600; }
+  h2 { font-size: 1.1rem; font-weight: 600; margin: 3rem 0 1.25rem; }
+  .lede { font-size: 0.9rem; opacity: 0.7; margin-bottom: 2rem; max-width: 70ch; line-height: 1.55; }
+  .toggle {
+    padding: 0.5rem 1rem;
+    border: 1px solid currentColor;
+    border-radius: 6px;
+    background: transparent;
+    color: inherit;
+    cursor: pointer;
+    font-size: 0.875rem;
+  }
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 1.5rem;
+  }
+  .card {
+    border: 1px solid rgba(128, 128, 128, 0.3);
+    border-radius: 12px;
+    overflow: hidden;
+  }
+  .card-img {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 2rem;
+    min-height: 240px;
+  }
+  body.light .card-img { background: #fff; }
+  body.dark .card-img { background: #080B14; }
+  .card-img img { max-width: 100%; max-height: 200px; }
+  /*
+    A marca e monocromatica de proposito (uma cor chapada, decisao do Fernando).
+    No modo escuro a inversao mostra exatamente a versao reversa, que e o que vai
+    para os blocos escuros do site. Nao e efeito: e a segunda versao da marca.
+  */
+  body.dark .card-img img, body.dark .size-row img { filter: invert(1); }
+  .card-label {
+    padding: 0.75rem 1rem;
+    font-size: 0.875rem;
+    font-weight: 500;
+    border-top: 1px solid rgba(128, 128, 128, 0.3);
+  }
+  body.light .card-label { background: #fafafa; }
+  body.dark .card-label { background: #222; }
+  .sizes { display: flex; gap: 2.5rem; flex-wrap: wrap; align-items: flex-end; }
+  .size-item { display: flex; flex-direction: column; align-items: center; gap: 0.6rem; }
+  .size-name { font-size: 0.8rem; font-weight: 500; }
+  .size-row { display: flex; gap: 1rem; align-items: flex-end; }
+  .size-row > div {
+    padding: 0.6rem;
+    border: 1px solid rgba(128,128,128,0.25);
+    border-radius: 8px;
+    text-align: center;
+  }
+  body.light .size-row > div { background: #fff; }
+  body.dark .size-row > div { background: #080B14; }
+  .size-tag { font-size: 0.7rem; opacity: 0.6; margin-top: 0.35rem; }
+</style>
+</head>
+<body class="light">
+  <div class="header">
+    <h1>Aydara &mdash; conceitos de marca</h1>
+    <button class="toggle" onclick="document.body.classList.toggle('dark'); document.body.classList.toggle('light'); this.textContent = document.body.classList.contains('dark') ? 'Claro' : 'Escuro';">Escuro</button>
+  </div>
+  <p class="lede">
+    Rodada 2. Cinco monogramas de letra, quatro wordmarks ay/&gt;ra e os cinco lockups.
+    O /&gt; ocupa o lugar do d. O botao alterna para o fundo escuro do site (#080B14) e mostra a versao reversa.
+    A tira do fim testa a legibilidade em favicon antes de qualquer refino.
+  </p>
+  <div class="grid">
+  <div class="card">
+    <div class="card-img">
+      <img src="iterations/iteration-1.svg" alt="A1 · Tag /> (o d como codigo)">
+    </div>
+    <div class="card-label">A1 · Tag /> (o d como codigo)</div>
+  </div>
+  <div class="card">
+    <div class="card-img">
+      <img src="iterations/iteration-2.svg" alt="A2 · A com travessa em barra">
+    </div>
+    <div class="card-label">A2 · A com travessa em barra</div>
+  </div>
+  <div class="card">
+    <div class="card-img">
+      <img src="iterations/iteration-3.svg" alt="A3 · AY travado">
+    </div>
+    <div class="card-label">A3 · AY travado</div>
+  </div>
+  <div class="card">
+    <div class="card-img">
+      <img src="iterations/iteration-4.svg" alt="A4 · A com perna em chevron">
+    </div>
+    <div class="card-label">A4 · A com perna em chevron</div>
+  </div>
+  <div class="card">
+    <div class="card-img">
+      <img src="iterations/iteration-5.svg" alt="A5 · A com contravazado em barra">
+    </div>
+    <div class="card-label">A5 · A com contravazado em barra</div>
+  </div>
+  <div class="card">
+    <div class="card-img">
+      <img src="iterations/iteration-6.svg" alt="W1 · ay/>ra, tag no mesmo peso">
+    </div>
+    <div class="card-label">W1 · ay/>ra, tag no mesmo peso</div>
+  </div>
+  <div class="card">
+    <div class="card-img">
+      <img src="iterations/iteration-7.svg" alt="W2 · ay/>ra, tag mais fina">
+    </div>
+    <div class="card-label">W2 · ay/>ra, tag mais fina</div>
+  </div>
+  <div class="card">
+    <div class="card-img">
+      <img src="iterations/iteration-8.svg" alt="W3 · ay/>ra, tag encaixotada">
+    </div>
+    <div class="card-label">W3 · ay/>ra, tag encaixotada</div>
+  </div>
+  <div class="card">
+    <div class="card-img">
+      <img src="iterations/iteration-9.svg" alt="W4 · ay/>ara, grafia completa">
+    </div>
+    <div class="card-label">W4 · ay/>ara, grafia completa</div>
+  </div>
+  <div class="card">
+    <div class="card-img">
+      <img src="iterations/iteration-10.svg" alt="L1 · A1 + ay/>ra">
+    </div>
+    <div class="card-label">L1 · A1 + ay/>ra</div>
+  </div>
+  <div class="card">
+    <div class="card-img">
+      <img src="iterations/iteration-11.svg" alt="L2 · A2 + ay/>ra">
+    </div>
+    <div class="card-label">L2 · A2 + ay/>ra</div>
+  </div>
+  <div class="card">
+    <div class="card-img">
+      <img src="iterations/iteration-12.svg" alt="L3 · A3 + ay/>ra">
+    </div>
+    <div class="card-label">L3 · A3 + ay/>ra</div>
+  </div>
+  <div class="card">
+    <div class="card-img">
+      <img src="iterations/iteration-13.svg" alt="L4 · A4 + ay/>ra">
+    </div>
+    <div class="card-label">L4 · A4 + ay/>ra</div>
+  </div>
+  <div class="card">
+    <div class="card-img">
+      <img src="iterations/iteration-14.svg" alt="L5 · A5 + ay/>ra">
+    </div>
+    <div class="card-label">L5 · A5 + ay/>ra</div>
+  </div>
+  </div>
+
+  <h2>Checagem de favicon</h2>
+  <div class="sizes">
+  <div class="size-item">
+    <div class="size-name">A1 · Tag /> (o d como codigo)</div>
+    <div class="size-row">
+      <div><img src="iterations/iteration-1.svg" width="64" height="64"><div class="size-tag">64px</div></div>
+      <div><img src="iterations/iteration-1.svg" width="32" height="32"><div class="size-tag">32px</div></div>
+      <div><img src="iterations/iteration-1.svg" width="16" height="16"><div class="size-tag">16px</div></div>
+    </div>
+  </div>
+  <div class="size-item">
+    <div class="size-name">A2 · A com travessa em barra</div>
+    <div class="size-row">
+      <div><img src="iterations/iteration-2.svg" width="64" height="64"><div class="size-tag">64px</div></div>
+      <div><img src="iterations/iteration-2.svg" width="32" height="32"><div class="size-tag">32px</div></div>
+      <div><img src="iterations/iteration-2.svg" width="16" height="16"><div class="size-tag">16px</div></div>
+    </div>
+  </div>
+  <div class="size-item">
+    <div class="size-name">A3 · AY travado</div>
+    <div class="size-row">
+      <div><img src="iterations/iteration-3.svg" width="64" height="64"><div class="size-tag">64px</div></div>
+      <div><img src="iterations/iteration-3.svg" width="32" height="32"><div class="size-tag">32px</div></div>
+      <div><img src="iterations/iteration-3.svg" width="16" height="16"><div class="size-tag">16px</div></div>
+    </div>
+  </div>
+  <div class="size-item">
+    <div class="size-name">A4 · A com perna em chevron</div>
+    <div class="size-row">
+      <div><img src="iterations/iteration-4.svg" width="64" height="64"><div class="size-tag">64px</div></div>
+      <div><img src="iterations/iteration-4.svg" width="32" height="32"><div class="size-tag">32px</div></div>
+      <div><img src="iterations/iteration-4.svg" width="16" height="16"><div class="size-tag">16px</div></div>
+    </div>
+  </div>
+  <div class="size-item">
+    <div class="size-name">A5 · A com contravazado em barra</div>
+    <div class="size-row">
+      <div><img src="iterations/iteration-5.svg" width="64" height="64"><div class="size-tag">64px</div></div>
+      <div><img src="iterations/iteration-5.svg" width="32" height="32"><div class="size-tag">32px</div></div>
+      <div><img src="iterations/iteration-5.svg" width="16" height="16"><div class="size-tag">16px</div></div>
+    </div>
+  </div>
+  </div>
+
+  <h2>Rodada 1, descartada</h2>
+  <p class="lede">Mantida so para comparacao. Os cinco eram forma abstrata sem amarra com o nome.</p>
+  <div class="grid">
+  <div class="card">
+    <div class="card-img">
+      <img src="concepts/concept-1-icon.svg" alt="conceito 1">
+    </div>
+    <div class="card-label">rodada 1 · conceito 1</div>
+  </div>
+  <div class="card">
+    <div class="card-img">
+      <img src="concepts/concept-2-icon.svg" alt="conceito 2">
+    </div>
+    <div class="card-label">rodada 1 · conceito 2</div>
+  </div>
+  <div class="card">
+    <div class="card-img">
+      <img src="concepts/concept-3-icon.svg" alt="conceito 3">
+    </div>
+    <div class="card-label">rodada 1 · conceito 3</div>
+  </div>
+  <div class="card">
+    <div class="card-img">
+      <img src="concepts/concept-4-icon.svg" alt="conceito 4">
+    </div>
+    <div class="card-label">rodada 1 · conceito 4</div>
+  </div>
+  <div class="card">
+    <div class="card-img">
+      <img src="concepts/concept-5-icon.svg" alt="conceito 5">
+    </div>
+    <div class="card-label">rodada 1 · conceito 5</div>
+  </div>
+  </div>
+</body>
+</html>

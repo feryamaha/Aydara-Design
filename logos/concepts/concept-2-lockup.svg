@@ -1,0 +1,10 @@
+<svg viewBox="0 0 1024 512" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Aydara">
+  <g id="icon" fill="#141926" transform="translate(88,128) scale(0.5)">
+    <polygon points="256,72 452,440 348,440 256,268 164,440 60,440"/>
+    <rect x="120" y="330" width="272" height="50"/>
+  </g>
+  <g id="wordmark">
+    <text x="408" y="312" fill="#141926" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif"
+          font-size="152" font-weight="700" letter-spacing="-6">aydara</text>
+  </g>
+</svg>

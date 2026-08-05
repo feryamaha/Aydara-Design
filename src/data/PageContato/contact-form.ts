@@ -37,10 +37,8 @@ export const frontOptions: readonly SelectOption[] = [
   { value: "", label: "Qual frente te interessa?" },
   { value: "sites", label: "Sites" },
   { value: "landing-pages", label: "Landing pages" },
-  { value: "sistemas", label: "Sistemas" },
-  { value: "dashboards", label: "Dashboards" },
   { value: "app-mobile", label: "App mobile" },
-  { value: "ia", label: "Integração com IA" },
+  { value: "dashboards", label: "Dashboards" },
   { value: "nao-sei", label: "Ainda não sei" },
 ] as const;
 
