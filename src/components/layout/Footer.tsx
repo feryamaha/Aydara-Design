@@ -1,5 +1,12 @@
+"use client";
+
+import dynamic from "next/dynamic";
 import Link from "next/link";
-import Image from "next/image";
+import { SplashOnHover } from "@/components/shared/SplashOnHover";
+
+const GridDistortion = dynamic(() => import("@/components/reactbits/GridDistortion"), {
+  ssr: false,
+});
 import { Container } from "@/components/ui/Container";
 import { Icon } from "@/scripts/Icon";
 import { RevealGroup, RevealItem } from "@/components/shared/Reveal";
@@ -125,21 +132,26 @@ export function Footer() {
         </RevealGroup>
       </Container>
 
-      <div className="bg-black">
-        <Container className="flex flex-col gap-8 py-10">
+      <SplashOnHover className="relative bg-black">
+        <Container className="relative flex flex-col gap-8 py-10">
           <Link
             href="/"
             aria-label="Aydara, voltar ao início"
             className="block w-fit self-center no-underline transition-opacity duration-300 hover:opacity-80 @mobile:self-end"
           >
-            <Image
-              src="/assets/branding-aydara/aydara-lockup-descriptor-dark.svg"
-              alt=""
-              width={1100}
-              height={640}
-              unoptimized
-              className="h-[220px] w-auto object-contain @mobile:h-[340px]"
-            />
+            <span
+              aria-label="Aydara, Design e Tecnologia"
+              className="block h-[220px] w-[378px] @mobile:h-[340px] @mobile:w-[584px]"
+            >
+              <GridDistortion
+                imageSrc="/assets/branding-aydara/aydara-lockup-descriptor-dark.png"
+                grid={12}
+                mouse={0.08}
+                strength={0.09}
+                relaxation={0.94}
+                className="h-full w-full"
+              />
+            </span>
           </Link>
 
           <div className="flex flex-col gap-2 border-t border-neutral-800 pt-6 @mobile:flex-row @mobile:items-center @mobile:justify-between">
@@ -151,7 +163,7 @@ export function Footer() {
             </p>
           </div>
         </Container>
-      </div>
+      </SplashOnHover>
     </footer>
   );
 }

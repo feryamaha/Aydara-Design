@@ -1,5 +1,9 @@
+"use client";
+
+import { useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
+import { LiquidHover } from "./LiquidHover";
 import { Icon } from "@/scripts/Icon";
 import { TagList } from "./TagList";
 
@@ -22,6 +26,7 @@ export function EditorialRow({
   href,
   headingLevel = "h3",
 }: EditorialRowProps) {
+  const [fluido, setFluido] = useState(false);
   const Heading = headingLevel;
   const titleSizeClass = headingLevel === "h2" ? "text-fluid-row-lg" : "text-fluid-row";
 
@@ -76,9 +81,12 @@ export function EditorialRow({
     return (
       <Link
         href={href}
-        className="group grid gap-4 border-t border-line px-5 py-10 no-underline transition-colors duration-[250ms] ease-editorial hover:bg-ink hover:rounded-2xl hover:border-none"
+        onMouseEnter={() => setFluido(true)}
+        onMouseLeave={() => setFluido(false)}
+        className="group relative grid gap-4 border-t border-line px-5 py-10 no-underline transition-colors duration-[250ms] ease-editorial hover:rounded-2xl hover:border-none hover:bg-ink"
       >
-        {content}
+        <LiquidHover ativo={fluido} />
+        <div className="relative grid gap-4">{content}</div>
       </Link>
     );
   }

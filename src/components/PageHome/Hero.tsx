@@ -3,6 +3,7 @@
 import { motion } from "framer-motion";
 import { Button } from "@/components/ui/Button";
 import { Container } from "@/components/ui/Container";
+import MaskedHeading from "@/components/reactbits/MaskedHeading";
 import { RevealGroup, RevealItem } from "@/components/shared/Reveal";
 import { Icon } from "@/scripts/Icon";
 import { useDeferredMedia } from "@/hooks/shared/useDeferredMedia.hook";
@@ -62,13 +63,25 @@ export function Hero() {
             <div className="flex flex-col gap-10 @tablet:flex-row @tablet:items-end @tablet:justify-between">
               <div className="flex max-w-[760px] flex-col gap-7">
                 <RevealItem>
-                  <h1 className="text-6xl font-bold text-neutral-50">
-                    {heroContent.titleLines.map((line) => (
-                      <span key={line} className="block">
-                        {line}
-                      </span>
-                    ))}
-                  </h1>
+                  <MaskedHeading
+                    text={heroContent.titleLines.join(" ")}
+                    tag="h1"
+                    mediaType="video"
+                    src="/assets/movie/movie-1.mp4"
+                    align="left"
+                    weight={700}
+                    tracking={-0.05}
+                    lineHeight={1.02}
+                    textScale={0.105}
+                    reveal="rise"
+                    duration={1.1}
+                    stagger={0.08}
+                    trigger="load"
+                    brightness={1.55}
+                    saturation={1.2}
+                    parallax={18}
+                    drift={12}
+                  />
                 </RevealItem>
 
                 <RevealItem>

@@ -76,8 +76,8 @@ export function ProjectTypeTabs({ types }: ProjectTypeTabsProps) {
           transition={{ duration: 0.35, ease: EASE }}
           className="px-7 pb-12 pt-8"
         >
-          <div className="grid gap-10 @tablet:grid-cols-[minmax(0,1fr)_minmax(0,0.85fr)] @tablet:gap-14">
-            <div>
+          <div className="grid items-start gap-10 @tablet:grid-cols-[minmax(0,1fr)_minmax(0,0.85fr)] @tablet:gap-14">
+            <div className="flex flex-col">
               <span
                 className={`font-mono text-[13px] ${projectAccent[current.slug].texto}`}
               >
@@ -92,47 +92,22 @@ export function ProjectTypeTabs({ types }: ProjectTypeTabsProps) {
                 {current.summary}
               </p>
 
-              <p className="mt-6 text-[13px] text-ink2">
-                {current.disciplines.join(", ")}
-              </p>
-            </div>
+              <h3
+                className={`mt-8 ${COLUMN_HEADING} ${projectAccent[current.slug].texto}`}
+              >
+                {projectDetailLabels.whatItIs}
+              </h3>
+              <div className="flex flex-col gap-4">
+                {current.whatItIs.map((paragrafo) => (
+                  <p key={paragrafo} className="text-[17px] leading-[1.7] text-ink2">
+                    {paragrafo}
+                  </p>
+                ))}
+              </div>
 
-            <div className="relative aspect-[4/3] w-full overflow-hidden rounded-[14px] border border-line">
-              <Image
-                src={current.cover}
-                alt=""
-                fill
-                sizes="(min-width: 999px) 520px, 100vw"
-                className="object-cover"
-              />
-            </div>
-          </div>
-
-          <div className="mt-12 border-t border-line pt-10">
-            <h3 className={`${COLUMN_HEADING} ${projectAccent[current.slug].texto}`}>
-              {projectDetailLabels.whatItIs}
-            </h3>
-            <div className="flex max-w-[68ch] flex-col gap-4">
-              {current.whatItIs.map((paragrafo) => (
-                <p key={paragrafo} className="text-[17px] leading-[1.7] text-ink2">
-                  {paragrafo}
-                </p>
-              ))}
-            </div>
-          </div>
-
-          <div className="mt-10 border-t border-line pt-10">
-            <h3 className={`${COLUMN_HEADING} ${projectAccent[current.slug].texto}`}>
-              {projectDetailLabels.purpose}
-            </h3>
-            <p className="max-w-[56ch] text-[clamp(1.1rem,2.1vw,1.4rem)] font-medium leading-[1.4] tracking-[-0.02em] text-ink">
-              {current.purpose}
-            </p>
-          </div>
-
-          <div className="mt-10 grid gap-10 border-t border-line pt-10 @tablet:grid-cols-2 @tablet:gap-14">
-            <div>
-              <h3 className={`${COLUMN_HEADING} ${projectAccent[current.slug].texto}`}>
+              <h3
+                className={`mt-8 ${COLUMN_HEADING} ${projectAccent[current.slug].texto}`}
+              >
                 {projectDetailLabels.signals}
               </h3>
               <ul className="flex list-none flex-col gap-3 p-0">
@@ -146,8 +121,33 @@ export function ProjectTypeTabs({ types }: ProjectTypeTabsProps) {
                   </li>
                 ))}
               </ul>
+
+              <p className="mt-8 border-t border-line pt-6 text-[13px] text-ink2">
+                {current.disciplines.join(", ")}
+              </p>
             </div>
 
+            <div className="flex flex-col gap-6 @tablet:sticky @tablet:top-[110px]">
+              <div className="relative aspect-[4/3] w-full overflow-hidden rounded-[14px] border border-line">
+                <Image
+                  src={current.cover}
+                  alt=""
+                  fill
+                  sizes="(min-width: 999px) 520px, 100vw"
+                  className="object-cover"
+                />
+              </div>
+
+              <div className={`rounded-[14px] p-6 ${projectAccent[current.slug].fundo}`}>
+                <h3 className={`${COLUMN_HEADING} ${projectAccent[current.slug].texto}`}>
+                  {projectDetailLabels.purpose}
+                </h3>
+                <p className="text-[16px] leading-[1.55] text-ink">{current.purpose}</p>
+              </div>
+            </div>
+          </div>
+
+          <div className="mt-10 grid gap-10 border-t border-line pt-10 @tablet:grid-cols-2 @tablet:gap-14">
             <div className="flex flex-col gap-10">
               <div>
                 <h3 className={`${COLUMN_HEADING} ${projectAccent[current.slug].texto}`}>

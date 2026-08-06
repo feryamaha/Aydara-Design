@@ -1,11 +1,12 @@
 import { Container } from "@/components/ui/Container";
+import { LiquidSection } from "@/components/shared/LiquidSection";
 import { CheckList } from "@/components/shared/CheckList";
 import { RevealGroup, RevealItem, RevealLines } from "@/components/shared/Reveal";
 import { problemContent } from "@/data";
 
 export function Problem() {
   return (
-    <section className="bg-black py-[110px] text-neutral-50">
+    <LiquidSection className="bg-black py-[110px] text-neutral-50">
       <Container>
         <RevealGroup className="grid gap-14 @tablet:grid-cols-2">
           <div className="flex flex-col gap-5">
@@ -25,6 +26,6 @@ export function Problem() {
           </RevealItem>
         </RevealGroup>
       </Container>
-    </section>
+    </LiquidSection>
   );
 }

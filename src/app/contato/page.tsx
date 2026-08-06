@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Container } from "@/components/ui/Container";
 import { ContactChannels } from "@/components/PageContato/ContactChannels";
+import { ContactCursor } from "@/components/PageContato/ContactCursor";
 import { ContactForm } from "@/components/PageContato/ContactForm";
 import { RevealGroup, RevealItem } from "@/components/shared/Reveal";
 import { contactHeading, getSeoByPath } from "@/data";
@@ -16,6 +17,7 @@ export const metadata: Metadata = {
 export default function ContatoPage() {
   return (
     <>
+      <ContactCursor />
       <Container as="section" className="pb-14 pt-[100px]">
         <p className="mb-5 font-mono text-[12px] uppercase tracking-[0.1em] text-ink2">
           {contactHeading.eyebrow}

@@ -1,10 +1,11 @@
 import { Container } from "@/components/ui/Container";
+import { LiquidSection } from "@/components/shared/LiquidSection";
 import { RevealGroup, RevealItem, RevealLines } from "@/components/shared/Reveal";
 import { aboutPrinciples, aboutPrinciplesHeading } from "@/data";
 
 export function AboutPrinciples() {
   return (
-    <section className="bg-black py-[100px]">
+    <LiquidSection className="bg-black py-[100px]">
       <Container>
         <RevealGroup className="mb-14">
           <RevealItem>
@@ -45,6 +46,6 @@ export function AboutPrinciples() {
 
         <div className="border-t border-neutral-800" />
       </Container>
-    </section>
+    </LiquidSection>
   );
 }

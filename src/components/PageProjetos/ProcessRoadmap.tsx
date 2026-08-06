@@ -2,6 +2,7 @@
 
 import { AnimatePresence, motion } from "framer-motion";
 import { Container } from "@/components/ui/Container";
+import { LiquidSection } from "@/components/shared/LiquidSection";
 import { RevealGroup, RevealItem, RevealLines } from "@/components/shared/Reveal";
 import { useTabPanel } from "@/hooks/shared/useTabPanel.hook";
 import { processHeading, processSteps } from "@/data";
@@ -38,7 +39,11 @@ export function ProcessRoadmap() {
           </RevealItem>
         </RevealGroup>
 
-        <div className="overflow-hidden rounded-[18px] border border-line bg-black">
+        <LiquidSection
+          as="div"
+          raio="rounded-[18px]"
+          className="overflow-hidden rounded-[18px] border border-line bg-black"
+        >
           <div
             role="tablist"
             aria-label="Etapas do processo"
@@ -123,7 +128,7 @@ export function ProcessRoadmap() {
               </ul>
             </motion.div>
           </AnimatePresence>
-        </div>
+        </LiquidSection>
       </Container>
     </section>
   );
