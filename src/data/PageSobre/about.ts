@@ -46,9 +46,7 @@ export const aboutSections: readonly AboutSection[] = [
   {
     id: "onde-estamos",
     heading: "Onde estamos",
-    paragraphs: [
-      "Marília, São Paulo. Fora da cidade, o atendimento é remoto.",
-    ],
+    paragraphs: ["Marília, São Paulo. Fora da cidade, o atendimento é remoto."],
   },
 ] as const;
 

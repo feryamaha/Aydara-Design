@@ -15,14 +15,14 @@ export default {
     extend: {
       colors: {
         primary: {
-          25: "#F3F5F9",
-          50: "#E6EAF2",
-          100: "#C7D0E2",
-          200: "#9EACC9",
-          300: "#7086AE",
-          400: "#46608E",
-          500: "#24406B",
-          600: "#1A3054",
+          25: "#F4F7FC",
+          50: "#E7EEFA",
+          100: "#CBDCF4",
+          200: "#A8C0E8",
+          300: "#7FA3DC",
+          400: "#4A7FCB",
+          500: "#2A5CAB",
+          600: "#21467F",
           700: "#12233E",
           800: "#0C182C",
           900: "#070F1C",
@@ -46,22 +46,22 @@ export default {
         },
 
         accent2: {
-          25: "#F2F8F7",
-          50: "#E2F0EF",
-          100: "#C2DFDC",
-          200: "#97C6C2",
-          300: "#6AACA7",
-          400: "#40908B",
-          500: "#1F5F5B",
-          600: "#1A514E",
-          700: "#154240",
-          800: "#103331",
+          25: "#F1FAF8",
+          50: "#DDF2EE",
+          100: "#BCE4DE",
+          200: "#9ED2CC",
+          300: "#6BBAB2",
+          400: "#3E9C93",
+          500: "#2C7A73",
+          600: "#225F59",
+          700: "#1A4A45",
+          800: "#123330",
           900: "#0B2423",
           950: "#061514",
         },
 
         base: "#F7F8FA",
-        surface: "#ECEEF3",
+        surface: "#E2E7F0",
         line: "#DADEE7",
         ink: "#141926",
         ink2: "#565D6D",
@@ -70,9 +70,9 @@ export default {
 
         black: "#080B14",
         accent: {
-          DEFAULT: "#24406B",
-          default: "#24406B",
-          light: "#E6EAF2",
+          DEFAULT: "#2A5CAB",
+          default: "#2A5CAB",
+          light: "#E7EEFA",
         },
 
         secondary: {
@@ -299,6 +299,14 @@ export default {
   },
 
   plugins: [
+    plugin(({ addVariant }) => {
+      addVariant("hover", ["&:hover", "&[data-scroll-hover='on']"]);
+      addVariant("group-hover", [
+        ":merge(.group):hover &",
+        ":merge(.group)[data-scroll-hover='on'] &",
+      ]);
+      addVariant("scroll-hover", "&[data-scroll-hover='on']");
+    }),
     plugin(({ addUtilities, theme }) => {
       const ink = theme("colors.ink") as string;
       const ink2 = theme("colors.ink2") as string;

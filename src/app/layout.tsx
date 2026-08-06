@@ -4,6 +4,7 @@ import { Footer } from "@/components/layout/Footer";
 import { Header } from "@/components/layout/Header";
 import { HighlightCursor } from "@/components/layout/HighlightCursor";
 import { MotionProvider } from "@/components/layout/MotionProvider";
+import { ScrollHover } from "@/components/layout/ScrollHover";
 import { SkipLink } from "@/components/layout/SkipLink";
 import { getSeoByPath, siteConfig, uiStrings } from "@/data";
 import "./globals.css";
@@ -86,6 +87,7 @@ export default function RootLayout({
     <html lang="pt-BR" className={`${inter.variable} ${fragmentMono.variable}`}>
       <body>
         <MotionProvider>
+          <ScrollHover />
           <SkipLink />
           <HighlightCursor />
           <Header />

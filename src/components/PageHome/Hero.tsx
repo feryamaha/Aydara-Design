@@ -54,7 +54,7 @@ export function Hero() {
         <Container className="relative">
           <RevealGroup className="flex flex-col justify-between gap-14">
             <RevealItem>
-              <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-white/55">
+              <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-primary-200">
                 {heroContent.eyebrow}
               </p>
             </RevealItem>

@@ -1,7 +1,7 @@
 import { Container } from "@/components/ui/Container";
 import { EditorialRow } from "@/components/shared/EditorialRow";
 import { RevealGroup, RevealItem, RevealLines } from "@/components/shared/Reveal";
-import { homeTypesHeading, projectTypes } from "@/data";
+import { homeTypesHeading, projectCoverImage, projectTypes } from "@/data";
 
 export function Services() {
   return (
@@ -26,6 +26,7 @@ export function Services() {
                 title={type.title}
                 body={type.purpose}
                 tags={type.applications.slice(0, 4)}
+                image={projectCoverImage[type.slug]}
                 href={`/projetos#${type.slug}`}
               />
             </RevealItem>

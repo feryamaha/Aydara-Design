@@ -18,6 +18,7 @@ export {
   processHeading,
   processSteps,
   projectCategories,
+  projectAccent,
   projectCategoryLabel,
   projectCoverImage,
   projectDetailLabels,

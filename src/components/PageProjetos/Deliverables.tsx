@@ -33,7 +33,7 @@ export function Deliverables() {
                 name="iconCheck"
                 size={18}
                 aria-hidden="true"
-                className="mb-5 text-primary-600"
+                className="mb-5 text-accent2-500"
               />
               <h3 className="mb-3 text-[17px] font-semibold leading-[1.3] tracking-[-0.02em] text-ink">
                 {item.title}

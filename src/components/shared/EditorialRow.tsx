@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import { Icon } from "@/scripts/Icon";
 import { TagList } from "./TagList";
@@ -7,7 +8,7 @@ interface EditorialRowProps {
   title: string;
   body: string;
   tags?: readonly string[];
-
+  image?: string;
   href?: string;
   headingLevel?: "h2" | "h3";
 }
@@ -17,6 +18,7 @@ export function EditorialRow({
   title,
   body,
   tags,
+  image,
   href,
   headingLevel = "h3",
 }: EditorialRowProps) {
@@ -27,7 +29,7 @@ export function EditorialRow({
     <>
       <div className="flex items-baseline justify-between gap-4">
         <div className="flex items-baseline gap-5">
-          <span className="font-mono text-[14px] text-primary-600 transition-colors duration-[250ms] group-hover:text-primary-400">
+          <span className="font-mono text-[14px] text-primary-500 transition-colors duration-[250ms] group-hover:text-accent2-400">
             ({number})
           </span>
           <Heading
@@ -45,7 +47,18 @@ export function EditorialRow({
       </div>
 
       {tags && tags.length > 0 ? (
-        <div className="grid gap-6 @tablet:grid-cols-[1.3fr_1fr] @tablet:items-start">
+        <div className="grid gap-6 @tablet:grid-cols-[auto_1.3fr_1fr] @tablet:items-start">
+          {image ? (
+            <div className="relative hidden aspect-[4/3] w-[168px] shrink-0 overflow-hidden rounded-[10px] border border-line transition-[border-color,transform] duration-[350ms] ease-editorial group-hover:-translate-y-1 group-hover:border-primary-400 @tablet:block">
+              <Image
+                src={image}
+                alt=""
+                fill
+                sizes="168px"
+                className="object-cover transition-transform duration-[600ms] ease-editorial group-hover:scale-105"
+              />
+            </div>
+          ) : null}
           <p className="max-w-[56ch] text-[16px] leading-[1.6] text-ink2 transition-colors duration-[250ms] ease-editorial group-hover:text-neutral-50/70">
             {body}
           </p>

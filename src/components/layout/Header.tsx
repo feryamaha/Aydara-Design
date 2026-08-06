@@ -71,7 +71,7 @@ export function Header() {
                   key={item.href}
                   href={item.href}
                   aria-current={isActive ? "page" : undefined}
-                  className={`text-[14px] font-medium tracking-[-0.01em] no-underline transition-colors duration-200 hover:text-ink ${
+                  className={`text-[14px] font-medium tracking-[-0.01em] no-underline transition-colors duration-200 hover:text-primary-500 ${
                     isActive ? "text-ink" : "text-ink2"
                   }`}
                 >

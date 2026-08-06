@@ -22,9 +22,9 @@ const columnHeadingClass =
   "mb-5 font-mono text-[11px] uppercase tracking-[0.08em] text-ink2";
 
 const columnLinkClass =
-  "relative inline-block w-fit text-[15px] text-ink2 no-underline transition-colors duration-300 hover:text-ink " +
+  "relative inline-block w-fit text-[15px] text-ink2 no-underline transition-colors duration-300 hover:text-primary-500 " +
   "after:absolute after:-bottom-0.5 after:left-0 after:h-px after:w-full after:origin-left after:scale-x-0 " +
-  "after:bg-ink after:transition-transform after:duration-300 after:ease-editorial hover:after:scale-x-100 " +
+  "after:bg-primary-500 after:transition-transform after:duration-300 after:ease-editorial hover:after:scale-x-100 " +
   "focus-visible:after:scale-x-100";
 
 export function Footer() {
@@ -36,13 +36,13 @@ export function Footer() {
             <div className="flex flex-col gap-3">
               <a
                 href={`tel:+${siteConfig.whatsapp}`}
-                className="group w-fit text-[clamp(1.5rem,3.4vw,2.4rem)] font-semibold tracking-[-0.03em] text-ink no-underline transition-[color,transform] duration-300 ease-editorial hover:translate-x-1 hover:text-primary-600"
+                className="group w-fit text-[clamp(1.5rem,3.4vw,2.4rem)] font-semibold tracking-[-0.03em] text-ink no-underline transition-[color,transform] duration-300 ease-editorial hover:translate-x-1 hover:text-primary-500"
               >
                 {siteConfig.phone}
               </a>
               <a
                 href={`mailto:${siteConfig.email}`}
-                className="group w-fit text-[clamp(1.5rem,3.4vw,2.4rem)] font-semibold tracking-[-0.03em] text-ink no-underline transition-[color,transform] duration-300 ease-editorial hover:translate-x-1 hover:text-primary-600"
+                className="group w-fit text-[clamp(1.5rem,3.4vw,2.4rem)] font-semibold tracking-[-0.03em] text-ink no-underline transition-[color,transform] duration-300 ease-editorial hover:translate-x-1 hover:text-primary-500"
               >
                 {siteConfig.email}
               </a>

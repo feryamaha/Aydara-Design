@@ -28,12 +28,12 @@ export function Button({
       variant === "primary" &&
       (disabled
         ? "bg-secondary-200 text-secondary-400 gap-[8px] cursor-not-allowed justify-center"
-        : "bg-primary-600 text-white hover:bg-primary-700 gap-[8px] justify-center"),
+        : "bg-primary-500 text-white hover:bg-primary-600 gap-[8px] justify-center"),
 
       variant === "primary-icon" &&
       (disabled
         ? "bg-secondary-200 text-secondary-400 gap-[8px] cursor-not-allowed justify-between"
-        : "bg-primary-600 text-white hover:bg-primary-700 gap-[8px] justify-between"),
+        : "bg-primary-500 text-white hover:bg-primary-600 gap-[8px] justify-between"),
 
       variant === "secondary" &&
       (disabled
@@ -43,7 +43,7 @@ export function Button({
       variant === "tertiary" &&
       (disabled
         ? "text-secondary-200 gap-[12px] cursor-not-allowed justify-center"
-        : "text-primary-500 hover:text-primary-700 gap-[8px] shadow-none justify-center"),
+        : "text-primary-500 hover:text-primary-600 gap-[8px] shadow-none justify-center"),
 
       variant === "link" &&
       (disabled
@@ -53,7 +53,7 @@ export function Button({
       variant === "pill" &&
       (disabled
         ? "rounded-pill w-auto justify-center gap-[8px] bg-line text-neutral-400 cursor-not-allowed"
-        : "rounded-pill w-auto justify-center gap-[8px] bg-ink text-paper hover:bg-primary-600 duration-[250ms]"),
+        : "rounded-pill w-auto justify-center gap-[8px] bg-ink text-paper hover:bg-primary-500 duration-[250ms]"),
 
       variant === "pill-invert" &&
       (disabled

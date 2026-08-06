@@ -6,7 +6,7 @@ import { AnimatePresence, motion } from "framer-motion";
 import { Tab, Tabs } from "@/components/ui/Tab";
 import { TagList } from "@/components/shared/TagList";
 import { useTabPanel } from "@/hooks/shared/useTabPanel.hook";
-import { projectDetailLabels, projectTabsLabel } from "@/data";
+import { projectAccent, projectDetailLabels, projectTabsLabel } from "@/data";
 import type { ProjectCategory, SafeProjectType } from "@/types";
 
 interface ProjectTypeTabsProps {
@@ -15,8 +15,7 @@ interface ProjectTypeTabsProps {
 
 const EASE: [number, number, number, number] = [0.16, 1, 0.3, 1];
 
-const COLUMN_HEADING =
-  "mb-4 font-mono text-[12px] uppercase tracking-[0.08em] text-primary-600";
+const COLUMN_HEADING = "mb-4 font-mono text-[12px] uppercase tracking-[0.08em]";
 
 export function ProjectTypeTabs({ types }: ProjectTypeTabsProps) {
   const slugs = types.map((type) => type.slug);
@@ -52,7 +51,11 @@ export function ProjectTypeTabs({ types }: ProjectTypeTabsProps) {
                 tabIndex={active ? 0 : -1}
                 isActive={active}
                 onClick={() => selecionar(type.slug)}
-                className="whitespace-nowrap pb-4 text-[15px] font-semibold tracking-[-0.01em]"
+                className={`whitespace-nowrap pb-4 text-[15px] font-semibold tracking-[-0.01em] ${
+                  active
+                    ? `${projectAccent[type.slug].texto} ${projectAccent[type.slug].borda}`
+                    : ""
+                }`}
               >
                 {type.shortTitle}
               </Tab>
@@ -75,7 +78,9 @@ export function ProjectTypeTabs({ types }: ProjectTypeTabsProps) {
         >
           <div className="grid gap-10 @tablet:grid-cols-[minmax(0,1fr)_minmax(0,0.85fr)] @tablet:gap-14">
             <div>
-              <span className="font-mono text-[13px] text-primary-600">
+              <span
+                className={`font-mono text-[13px] ${projectAccent[current.slug].texto}`}
+              >
                 ({current.number})
               </span>
 
@@ -104,7 +109,9 @@ export function ProjectTypeTabs({ types }: ProjectTypeTabsProps) {
           </div>
 
           <div className="mt-12 border-t border-line pt-10">
-            <h3 className={COLUMN_HEADING}>{projectDetailLabels.whatItIs}</h3>
+            <h3 className={`${COLUMN_HEADING} ${projectAccent[current.slug].texto}`}>
+              {projectDetailLabels.whatItIs}
+            </h3>
             <div className="flex max-w-[68ch] flex-col gap-4">
               {current.whatItIs.map((paragrafo) => (
                 <p key={paragrafo} className="text-[17px] leading-[1.7] text-ink2">
@@ -115,7 +122,9 @@ export function ProjectTypeTabs({ types }: ProjectTypeTabsProps) {
           </div>
 
           <div className="mt-10 border-t border-line pt-10">
-            <h3 className={COLUMN_HEADING}>{projectDetailLabels.purpose}</h3>
+            <h3 className={`${COLUMN_HEADING} ${projectAccent[current.slug].texto}`}>
+              {projectDetailLabels.purpose}
+            </h3>
             <p className="max-w-[56ch] text-[clamp(1.1rem,2.1vw,1.4rem)] font-medium leading-[1.4] tracking-[-0.02em] text-ink">
               {current.purpose}
             </p>
@@ -123,13 +132,15 @@ export function ProjectTypeTabs({ types }: ProjectTypeTabsProps) {
 
           <div className="mt-10 grid gap-10 border-t border-line pt-10 @tablet:grid-cols-2 @tablet:gap-14">
             <div>
-              <h3 className={COLUMN_HEADING}>{projectDetailLabels.signals}</h3>
+              <h3 className={`${COLUMN_HEADING} ${projectAccent[current.slug].texto}`}>
+                {projectDetailLabels.signals}
+              </h3>
               <ul className="flex list-none flex-col gap-3 p-0">
                 {current.signals.map((item) => (
                   <li key={item} className="flex items-start gap-3">
                     <span
                       aria-hidden="true"
-                      className="mt-[9px] h-[7px] w-[7px] shrink-0 rotate-45 rounded-[1px] bg-primary-600"
+                      className={`mt-[9px] h-[7px] w-[7px] shrink-0 rotate-45 rounded-[1px] ${projectAccent[current.slug].ponto}`}
                     />
                     <span className="text-[16px] leading-[1.6] text-ink">{item}</span>
                   </li>
@@ -139,12 +150,16 @@ export function ProjectTypeTabs({ types }: ProjectTypeTabsProps) {
 
             <div className="flex flex-col gap-10">
               <div>
-                <h3 className={COLUMN_HEADING}>{projectDetailLabels.applications}</h3>
+                <h3 className={`${COLUMN_HEADING} ${projectAccent[current.slug].texto}`}>
+                  {projectDetailLabels.applications}
+                </h3>
                 <TagList items={current.applications} />
               </div>
 
               <div>
-                <h3 className={COLUMN_HEADING}>{projectDetailLabels.notIncluded}</h3>
+                <h3 className={`${COLUMN_HEADING} text-ink2`}>
+                  {projectDetailLabels.notIncluded}
+                </h3>
                 <ul className="flex list-none flex-col gap-2.5 p-0">
                   {current.notIncluded.map((item) => (
                     <li key={item} className="flex items-start gap-3">

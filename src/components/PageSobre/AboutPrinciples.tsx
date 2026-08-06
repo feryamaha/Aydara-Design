@@ -8,7 +8,7 @@ export function AboutPrinciples() {
       <Container>
         <RevealGroup className="mb-14">
           <RevealItem>
-            <p className="mb-4 font-mono text-[12px] uppercase tracking-[0.1em] text-primary-300">
+            <p className="mb-4 font-mono text-[12px] uppercase tracking-[0.1em] text-accent2-300">
               {aboutPrinciplesHeading.eyebrow}
             </p>
           </RevealItem>

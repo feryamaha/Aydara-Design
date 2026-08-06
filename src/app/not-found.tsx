@@ -34,7 +34,7 @@ export default function NotFound() {
 
           <Link
             href={uiStrings.notFound.secondary.href}
-            className="text-[14px] font-medium text-ink2 underline underline-offset-4 transition-colors hover:text-ink"
+            className="text-[14px] font-medium text-ink2 underline underline-offset-4 transition-colors hover:text-primary-500"
           >
             {uiStrings.notFound.secondary.label}
           </Link>

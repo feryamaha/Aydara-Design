@@ -58,12 +58,12 @@ export function ProcessRoadmap() {
                   tabIndex={active ? 0 : -1}
                   onClick={() => tabs.select(step.number)}
                   className={`group relative border-neutral-800 p-7 text-left transition-colors duration-300 [&:not(:last-child)]:border-b @tablet:[&:not(:last-child)]:border-b-0 @tablet:[&:not(:last-child)]:border-r ${
-                    active ? "bg-neutral-900" : "hover:bg-neutral-900/50"
+                    active ? "bg-neutral-900" : "hover:bg-primary-900/60"
                   }`}
                 >
                   <span
                     className={`font-mono text-[13px] transition-colors duration-300 ${
-                      active ? "text-primary-300" : "text-neutral-500"
+                      active ? "text-accent2-300" : "text-primary-300/60"
                     }`}
                   >
                     {step.number}
@@ -84,7 +84,7 @@ export function ProcessRoadmap() {
                   <span
                     aria-hidden="true"
                     className={`absolute inset-x-0 bottom-0 h-[2px] transition-colors duration-300 ${
-                      active ? "bg-primary-300" : "bg-transparent"
+                      active ? "bg-accent2-300" : "bg-transparent"
                     }`}
                   />
                 </button>
@@ -104,7 +104,7 @@ export function ProcessRoadmap() {
               transition={{ duration: 0.32, ease: EASE }}
               className="px-7 py-10"
             >
-              <p className="mb-6 font-mono text-[12px] uppercase tracking-[0.1em] text-primary-300">
+              <p className="mb-6 font-mono text-[12px] uppercase tracking-[0.1em] text-accent2-300">
                 O que sai da etapa {current.number}
               </p>
 
@@ -113,7 +113,7 @@ export function ProcessRoadmap() {
                   <li key={output} className="flex items-start gap-3">
                     <span
                       aria-hidden="true"
-                      className="mt-[9px] h-[7px] w-[7px] shrink-0 rotate-45 rounded-[1px] bg-primary-300"
+                      className="mt-[9px] h-[7px] w-[7px] shrink-0 rotate-45 rounded-[1px] bg-accent2-300"
                     />
                     <span className="text-[16px] leading-[1.6] text-neutral-200">
                       {output}

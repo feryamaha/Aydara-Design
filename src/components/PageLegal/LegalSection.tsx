@@ -24,7 +24,7 @@ export function LegalSection({ content, currentHref }: LegalSectionProps) {
               className={`rounded-pill border px-[18px] py-2.5 text-[14px] font-semibold no-underline transition-colors duration-200 ${
                 isActive
                   ? "border-ink bg-ink text-neutral-50"
-                  : "border-line bg-transparent text-ink2 hover:border-ink hover:text-ink"
+                  : "border-line bg-transparent text-ink2 hover:border-primary-500 hover:text-primary-500"
               }`}
             >
               {item.label}

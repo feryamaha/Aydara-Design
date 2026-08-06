@@ -20,7 +20,7 @@ export function CheckList({ items, tone = "light", className = "" }: CheckListPr
           <span
             aria-hidden="true"
             className={`mt-[7px] h-[7px] w-[7px] shrink-0 rotate-45 rounded-[1px] ${
-              isDark ? "bg-primary-300" : "bg-primary-600"
+              isDark ? "bg-accent2-300" : "bg-accent2-500"
             }`}
           />
           <p

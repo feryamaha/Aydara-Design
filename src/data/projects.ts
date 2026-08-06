@@ -55,6 +55,35 @@ export const projectCategoryLabel: Readonly<Record<ProjectCategory, string>> = {
   dashboards: "Dashboards",
 };
 
+export const projectAccent: Readonly<
+  Record<ProjectCategory, { texto: string; borda: string; fundo: string; ponto: string }>
+> = {
+  sites: {
+    texto: "text-primary-500",
+    borda: "border-primary-500",
+    fundo: "bg-primary-25",
+    ponto: "bg-primary-500",
+  },
+  "landing-pages": {
+    texto: "text-accent2-500",
+    borda: "border-accent2-500",
+    fundo: "bg-accent2-25",
+    ponto: "bg-accent2-500",
+  },
+  "app-mobile": {
+    texto: "text-primary-600",
+    borda: "border-primary-600",
+    fundo: "bg-primary-50",
+    ponto: "bg-primary-600",
+  },
+  dashboards: {
+    texto: "text-accent2-600",
+    borda: "border-accent2-600",
+    fundo: "bg-accent2-50",
+    ponto: "bg-accent2-600",
+  },
+};
+
 export const projectCoverImage: Readonly<Record<ProjectCategory, string>> = {
   sites: "/assets/img/img-site-example-1.jpeg",
   "landing-pages": "/assets/img/img-site-exemple-2.jpg",

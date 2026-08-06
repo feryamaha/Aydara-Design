@@ -73,7 +73,7 @@ export function TabbedPanel({ entries, label, renderExtra }: TabbedPanelProps) {
           className="flex flex-col gap-4 px-7 pb-9 pt-8"
         >
           {current.kicker ? (
-            <span className="font-mono text-[12px] tracking-[0.08em] text-primary-600">
+            <span className="font-mono text-[12px] tracking-[0.08em] text-primary-500">
               {current.kicker}
             </span>
           ) : null}
@@ -99,7 +99,7 @@ export function TabbedPanel({ entries, label, renderExtra }: TabbedPanelProps) {
                 <li key={item} className="flex items-start gap-3">
                   <span
                     aria-hidden="true"
-                    className="mt-[7px] h-[7px] w-[7px] shrink-0 rotate-45 rounded-[1px] bg-primary-600"
+                    className="mt-[7px] h-[7px] w-[7px] shrink-0 rotate-45 rounded-[1px] bg-primary-500"
                   />
                   <span className="text-[15px] leading-[1.5] text-ink2">{item}</span>
                 </li>

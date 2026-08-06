@@ -38,7 +38,7 @@ export function CtaBlock({ heading, cta, size = "lg", className = "" }: CtaBlock
     >
       <div className="flex max-w-[640px] flex-col gap-4">
         {heading.eyebrow ? (
-          <p className="font-mono text-[12px] uppercase tracking-[0.1em] text-neutral-50/50">
+          <p className="font-mono text-[12px] uppercase tracking-[0.1em] text-primary-300">
             {heading.eyebrow}
           </p>
         ) : null}
